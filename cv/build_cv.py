@@ -849,14 +849,31 @@ def main():
             cropped = prepare_photo(photo_src, CROPPED_PHOTO)
 
         v["docx_out"].parent.mkdir(parents=True, exist_ok=True)
-        build_docx(data, cropped, v["docx_out"])
-        build_html_and_pdf(data, cropped, v["html_out"], v["pdf_out"])
-        verify_pdf(v["pdf_out"], v["label"])
+        docx_ok = True
+        try:
+            build_docx(data, cropped, v["docx_out"])
+        except PermissionError:
+            docx_ok = False
+            print(
+                f"[{v['label'].upper()}] WARNING: {v['docx_out'].name} is open in another app (Word) — close it to overwrite DOCX."
+            )
+
+        pdf_ok = True
+        try:
+            build_html_and_pdf(data, cropped, v["html_out"], v["pdf_out"])
+            verify_pdf(v["pdf_out"], v["label"])
+        except PermissionError:
+            pdf_ok = False
+            print(
+                f"[{v['label'].upper()}] WARNING: {v['pdf_out'].name} is open in another app — close it to overwrite PDF."
+            )
 
         if v["sync_to_website"]:
-            shutil.copy2(v["pdf_out"], PUBLIC_DIR / "Md_Daud_Ibrahim_CV.pdf")
-            shutil.copy2(v["docx_out"], PUBLIC_DIR / "Md_Daud_Ibrahim_CV.docx")
-            print(f"[{v['label'].upper()}] Synced public PDF & DOCX to {PUBLIC_DIR}")
+            if pdf_ok:
+                shutil.copy2(v["pdf_out"], PUBLIC_DIR / "Md_Daud_Ibrahim_CV.pdf")
+            if docx_ok:
+                shutil.copy2(v["docx_out"], PUBLIC_DIR / "Md_Daud_Ibrahim_CV.docx")
+            print(f"[{v['label'].upper()}] Synced public CV files to {PUBLIC_DIR}")
 
 
 if __name__ == "__main__":

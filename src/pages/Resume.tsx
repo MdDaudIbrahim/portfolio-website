@@ -209,9 +209,9 @@ const Resume = memo(() => {
               </div>
 
               <img
-                src="/assets/profile.jpg"
+                src="/assets/cv-photo.jpg"
                 alt="Md. Daud Ibrahim"
-                className="w-16 h-20 sm:w-20 sm:h-24 rounded-lg object-cover object-top border border-subtle shrink-0"
+                className="w-16 h-20 sm:w-20 sm:h-24 rounded-lg object-cover object-top border border-subtle shrink-0 bg-white"
                 loading="eager"
               />
             </div>
