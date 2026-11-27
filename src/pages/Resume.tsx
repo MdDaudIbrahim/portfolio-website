@@ -466,23 +466,24 @@ const Resume = memo(() => {
                 <li className="flex items-start gap-2.5">
                   <span className="w-1 h-1 rounded-full bg-fg-muted mt-2.5 shrink-0" />
                   <span>
-                    Extract operational data from distribution web portals and compile structured
-                    hourly technical and performance reports across daily 12-hour operational
-                    cycles.
+                    Manage end-to-end operational data reporting by extracting technical datasets
+                    from distribution web portals, cleaning, sorting, and structuring spreadsheets
+                    in Microsoft Excel, and delivering hourly performance summaries across daily
+                    12-hour cycles.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="w-1 h-1 rounded-full bg-fg-muted mt-2.5 shrink-0" />
                   <span>
-                    Support distribution marketing campaigns with timely data tracking, report
-                    compilation, and operational coordination.
+                    Support telecom distribution marketing campaigns through accurate data tracking,
+                    structured report preparation, and timely operational visibility.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="w-1 h-1 rounded-full bg-fg-muted mt-2.5 shrink-0" />
                   <span>
-                    Handle day-to-day technical tasks, routine system maintenance, and IT
-                    troubleshooting to support uninterrupted distribution workflows.
+                    Maintain day-to-day IT operations, routine system checks, and technical
+                    troubleshooting to keep distribution workflows running reliably.
                   </span>
                 </li>
               </ul>
