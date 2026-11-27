@@ -1,191 +1,131 @@
 <!doctype html>
-<html lang="en" prefix="og: http://ogp.me/ns#">
+<html lang="en" class="dark" prefix="og: http://ogp.me/ns#">
   <head>
     <meta charset="UTF-8" />
-    
-    <!-- Favicon and app icons - Updated paths to assets folder -->
-    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    
-    <!-- Additional favicon formats for better browser support -->
-    <link rel="shortcut icon" href="/assets/favicon.ico">
-    <link rel="apple-touch-icon-precomposed" href="/assets/apple-touch-icon.png">
-    <meta name="msapplication-TileImage" content="/assets/apple-touch-icon.png">
-    <meta name="msapplication-TileColor" content="#1f2937">
-    
+
+    <!-- Prevent dark/light flash on initial load -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('portfolio-theme');
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+          var root = document.documentElement;
+          root.classList.remove('light', 'dark');
+          root.classList.add(theme);
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Favicon and app icons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
+    <link rel="shortcut icon" href="/assets/favicon.ico" />
+    <link rel="icon" type="image/png" href="/assets/logo.png" />
+    <link rel="apple-touch-icon" href="/assets/logo.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="msapplication-TileColor" content="#0a0a0a" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- Primary SEO Meta Tags - Focus on Daud Ibrahim as Learning Developer -->
-    <title>Daud Ibrahim - Passionate Full Stack Developer | Learning AI/ML | Dhaka</title>
-    <meta name="title" content="Daud Ibrahim - Passionate Full Stack Developer | Learning AI/ML | Dhaka" />
-    <meta name="description" content="Daud Ibrahim is a passionate and continuously learning Full Stack Developer specializing in React.js, Node.js, and exploring AI/ML and Cybersecurity. Building digital experiences that make a difference in Dhaka, Bangladesh." />
-    <meta name="keywords" content="Daud Ibrahim, daud ibrahim aiub, Md Daud Ibrahim, Full Stack Developer Bangladesh, React Developer Dhaka, Node.js Developer, JavaScript Developer, Web Developer Bangladesh, Software Developer Dhaka, AI ML Learner, Machine Learning Student, Cybersecurity Student, Frontend Developer, Backend Developer, Learning Developer" />
+
+    <!-- Editorial Typography: Inter Tight (Display) + Inter (Body) + Instrument Serif (Accent) + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Primary SEO Meta Tags -->
+    <title>Daud Ibrahim — Full-Stack Developer &amp; Applied AI Builder</title>
+    <meta name="title" content="Daud Ibrahim — Full-Stack Developer & Applied AI Builder" />
+    <meta
+      name="description"
+      content="Daud Ibrahim is a Full-Stack Developer and Applied AI Builder in Dhaka, Bangladesh—focused on React, TypeScript, Node.js, Python, Data Science, Machine Learning, and Data Analysis."
+    />
+    <meta
+      name="keywords"
+      content="Daud Ibrahim, Md Daud Ibrahim, daud ibrahim aiub, Full Stack Developer Bangladesh, Applied AI Builder, Data Science, Machine Learning, Data Analysis, React Developer Dhaka, TypeScript Developer, Node.js Developer, Python, Quantitative Finance, Software Engineer Dhaka"
+    />
     <meta name="author" content="Daud Ibrahim" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="language" content="en" />
-    <meta name="revisit-after" content="7 days" />
-    
+
     <!-- Geographic SEO -->
     <meta name="geo.region" content="BD-C" />
     <meta name="geo.placename" content="Dhaka, Bangladesh" />
     <meta name="geo.position" content="23.8103;90.4125" />
-    <meta name="ICBM" content="23.8103, 90.4125" />
-    
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Daud Ibrahim Portfolio" />
-    <meta property="og:title" content="Daud Ibrahim - Passionate Full Stack Developer | Learning AI/ML" />
-    <meta property="og:description" content="Daud Ibrahim - Passionate and continuously learning Full Stack Developer specializing in React.js, Node.js, and exploring AI/ML and Cybersecurity. Building digital experiences that make a difference in Dhaka, Bangladesh." />
-    <meta property="og:image" content="/assets/profile.jpg" />
-    <meta property="og:image:alt" content="Daud Ibrahim - Full Stack Developer" />
-    <meta property="og:url" content="https://mddaudibrahim.vercel.app" />
+    <meta property="og:site_name" content="Daud Ibrahim" />
+    <meta property="og:title" content="Daud Ibrahim — Full-Stack Developer & Applied AI Builder" />
+    <meta
+      property="og:description"
+      content="Full-Stack Developer & Applied AI Builder crafting reliable web applications across Full-Stack Development, Data Science, Machine Learning, and Data Analysis."
+    />
+    <meta property="og:image" content="https://daudibrahim.com/assets/profile.jpg" />
+    <meta property="og:image:alt" content="Daud Ibrahim — Full-Stack Developer & Applied AI Builder" />
+    <meta property="og:url" content="https://daudibrahim.com" />
     <meta property="og:locale" content="en_US" />
-    
+
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:creator" content="@Daud_1brahim" />
-    <meta property="twitter:title" content="Daud Ibrahim - Passionate Full Stack Developer | Learning AI/ML" />
-    <meta property="twitter:description" content="Daud Ibrahim - Passionate and continuously learning Full Stack Developer specializing in React.js, Node.js, and exploring AI/ML and Cybersecurity in Dhaka, Bangladesh." />
-    <meta property="twitter:image" content="/assets/profile.jpg" />
-    
-    <!-- Additional SEO Tags -->
-    <meta name="format-detection" content="telephone=+8801600004544" />
-    <meta name="theme-color" content="#1f2937" />
-    
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://mddaudibrahim.vercel.app" />
-    
-    <!-- Preconnect for Performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    
-    <!-- Enhanced JSON-LD for Google Search Results -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Daud Ibrahim",
-      "alternateName": ["Md. Daud Ibrahim", "Muhammad Daud Ibrahim", "Md Daud Ibrahim"],
-      "url": "https://mddaudibrahim.vercel.app",
-      "image": {
-        "@type": "ImageObject",
-        "url": "https://mddaudibrahim.vercel.app/assets/profile.jpg",
-        "width": 400,
-        "height": 400
-      },
-      "logo": {
-        "@type": "ImageObject", 
-        "url": "https://mddaudibrahim.vercel.app/favicon-32x32.png",
-        "width": 32,
-        "height": 32
-      },
-      "sameAs": [
-        "https://github.com/MdDaudIbrahim",
-        "https://linkedin.com/in/mddaudibrahim",
-        "https://facebook.com/md.daud05",
-        "https://twitter.com/Daud_1brahim"
-      ],
-      "jobTitle": "Full Stack Developer",
-      "description": "Passionate and continuously learning Full Stack Developer specializing in React.js, Node.js, and exploring AI & Machine Learning. Building digital experiences that make a difference through innovative solutions.",
-      "email": "ur.daudibrahim@gmail.com",
-      "telephone": "+8801600004544",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Dhaka",
-        "addressCountry": "Bangladesh"
-      },
-      "knowsAbout": [
-        "React.js",
-        "Node.js", 
-        "JavaScript",
-        "TypeScript",
-        "Python",
-        "Machine Learning (Learning)",
-        "Artificial Intelligence (Learning)",
-        "Cybersecurity",
-        "Full Stack Development",
-        "Web Development"
-      ]
-    }
-    </script>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@Daud_1brahim" />
+    <meta name="twitter:title" content="Daud Ibrahim — Full-Stack Developer & Applied AI Builder" />
+    <meta
+      name="twitter:description"
+      content="Full-Stack Developer & Applied AI/ML Builder crafting reliable web applications and intelligent software in Dhaka, Bangladesh."
+    />
+    <meta name="twitter:image" content="https://daudibrahim.com/assets/profile.jpg" />
 
-    <!-- Enhanced Website Structured Data -->
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="canonical" href="https://daudibrahim.com" />
+
+    <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Daud Ibrahim Portfolio",
-      "url": "https://mddaudibrahim.vercel.app",
-      "description": "Portfolio website of Daud Ibrahim - Passionate Full Stack Developer",
-      "author": {
+      {
+        "@context": "https://schema.org",
         "@type": "Person",
-        "name": "Daud Ibrahim"
-      },
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://mddaudibrahim.vercel.app/?q={search_term_string}"
+        "name": "Daud Ibrahim",
+        "alternateName": ["Md. Daud Ibrahim", "Muhammad Daud Ibrahim", "Md Daud Ibrahim"],
+        "url": "https://daudibrahim.com",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://daudibrahim.com/assets/profile.jpg",
+          "width": 400,
+          "height": 400
         },
-        "query-input": "required name=search_term_string"
-      }
-    }
-    </script>
-
-    <!-- Professional Service Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Daud Ibrahim - Web Development Services",
-      "image": "https://mddaudibrahim.vercel.app/assets/profile.jpg",
-      "description": "Passionate web development services by Daud Ibrahim. Continuously learning and growing expertise in React.js, Node.js, AI/ML, and modern web technologies.",
-      "provider": {
-        "@type": "Person",
-        "name": "Daud Ibrahim"
-      },
-      "areaServed": {
-        "@type": "Country",
-        "name": "Bangladesh"
-      },
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Web Development Services",
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Full Stack Web Development"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "React.js Development"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Node.js Development"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "AI/ML Solutions"
-            }
-          }
+        "sameAs": [
+          "https://github.com/MdDaudIbrahim",
+          "https://linkedin.com/in/mddaudibrahim",
+          "https://facebook.com/md.daud05",
+          "https://twitter.com/Daud_1brahim"
+        ],
+        "jobTitle": "Full-Stack Developer & Applied AI Builder",
+        "description": "Full-Stack Developer and Applied AI/ML Builder based in Dhaka, Bangladesh, shipping React, TypeScript, Node.js, and Python applications with an interest in Quantitative Finance.",
+        "email": "ur.daudibrahim@gmail.com",
+        "telephone": "+8801600004544",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Dhaka",
+          "addressCountry": "Bangladesh"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "American International University-Bangladesh (AIUB)"
+        },
+        "knowsAbout": [
+          "Full-Stack Web Development",
+          "React",
+          "TypeScript",
+          "Node.js",
+          "PostgreSQL",
+          "Supabase",
+          "Python",
+          "Applied Artificial Intelligence",
+          "Machine Learning",
+          "Quantitative Finance"
         ]
       }
-    }
     </script>
   </head>
   <body>

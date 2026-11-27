@@ -1,36 +1,68 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { X, Image, Plus } from 'lucide-react';
+import { X, Image as ImageIcon, Plus } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 
-const ProjectModal = ({ project, onClose, onSave }) => {
+interface EditableProject {
+  id?: number;
+  title?: string;
+  description?: string;
+  image_url?: string;
+  tags?: string[];
+  demo_link?: string;
+  code_link?: string;
+}
+
+interface ProjectModalProps {
+  project: EditableProject;
+  onClose: () => void;
+  onSave: () => void | Promise<void>;
+}
+
+const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, onSave }) => {
   const [formData, setFormData] = useState({
     title: project?.title || '',
     description: project?.description || '',
     image_url: project?.image_url || '',
-    tags: project?.tags || [],
+    tags: project?.tags || ([] as string[]),
     demo_link: project?.demo_link || '',
-    code_link: project?.code_link || ''
+    code_link: project?.code_link || '',
   });
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [imageFile, setImageFile] = useState(null);
+  const [imageFile, setImageFile] = useState<File | null>(null);
   const [newTag, setNewTag] = useState('');
 
-  const handleSubmit = async (e) => {
+  const uploadImage = async (file: File) => {
+    setUploading(true);
+    try {
+      const fileExt = file.name.split('.').pop();
+      const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
+      const filePath = `project-images/${fileName}`;
+
+      const { error } = await supabase.storage.from('images').upload(filePath, file);
+      if (error) throw error;
+
+      const {
+        data: { publicUrl },
+      } = supabase.storage.from('images').getPublicUrl(filePath);
+      return publicUrl;
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
-    
+
     try {
       let imageUrl = formData.image_url;
-      
-      // Upload image if a new file was selected
       if (imageFile) {
         imageUrl = await uploadImage(imageFile);
       }
-      
+
       const projectData = { ...formData, image_url: imageUrl };
-      
+
       if (project?.id) {
         const { error } = await supabase
           .from('projects')
@@ -38,13 +70,11 @@ const ProjectModal = ({ project, onClose, onSave }) => {
           .eq('id', project.id);
         if (error) throw error;
       } else {
-        const { error } = await supabase
-          .from('projects')
-          .insert([projectData]);
+        const { error } = await supabase.from('projects').insert([projectData]);
         if (error) throw error;
       }
-      
-      onSave();
+
+      await onSave();
     } catch (error) {
       console.error('Error saving project:', error);
       alert('Error saving project. Please try again.');
@@ -53,158 +83,97 @@ const ProjectModal = ({ project, onClose, onSave }) => {
     }
   };
 
-  const uploadImage = async (file) => {
-    setUploading(true);
-    try {
-      const fileExt = file.name.split('.').pop();
-      const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
-      const filePath = `project-images/${fileName}`;
-
-      const { data, error } = await supabase.storage
-        .from('images')
-        .upload(filePath, file);
-
-      if (error) throw error;
-
-      const { data: { publicUrl } } = supabase.storage
-        .from('images')
-        .getPublicUrl(filePath);
-
-      return publicUrl;
-    } catch (error) {
-      console.error('Error uploading image:', error);
-      alert('Error uploading image. Please try again.');
-      throw error;
-    } finally {
-      setUploading(false);
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      alert('Image size should be less than 5MB');
+      return;
     }
-  };
-
-  const handleImageChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
-      if (!validTypes.includes(file.type)) {
-        alert('Please select a valid image file (JPEG, PNG, or WebP)');
-        return;
-      }
-      
-      if (file.size > 5 * 1024 * 1024) {
-        alert('Image size should be less than 5MB');
-        return;
-      }
-      
-      setImageFile(file);
-      
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        setFormData({ ...formData, image_url: e.target.result });
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  const removeImage = () => {
-    setImageFile(null);
-    setFormData({ ...formData, image_url: '' });
+    setImageFile(file);
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      setFormData((prev) => ({ ...prev, image_url: (ev.target?.result as string) || '' }));
+    };
+    reader.readAsDataURL(file);
   };
 
   const addTag = () => {
-    if (newTag.trim() && !formData.tags.includes(newTag.trim())) {
-      setFormData({ ...formData, tags: [...formData.tags, newTag.trim()] });
+    const trimmed = newTag.trim();
+    if (trimmed && !formData.tags.includes(trimmed)) {
+      setFormData((prev) => ({ ...prev, tags: [...prev.tags, trimmed] }));
       setNewTag('');
     }
   };
 
-  const removeTag = (tagToRemove) => {
-    setFormData({ 
-      ...formData, 
-      tags: formData.tags.filter(tag => tag !== tagToRemove) 
-    });
-  };
-
-  const handleKeyPress = (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      addTag();
-    }
-  };
-
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-      <div className="bg-gray-800 rounded-xl p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-        <div className="flex justify-between items-center mb-6">
-          <h3 className="text-xl font-bold text-white">
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <div className="rounded-2xl border border-subtle bg-surface p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto space-y-5">
+        <div className="flex justify-between items-center">
+          <h3 className="font-display text-lg font-bold text-fg">
             {project?.id ? 'Edit Project' : 'Create Project'}
           </h3>
-          <button
-            onClick={onClose}
-            className="p-2 text-gray-400 hover:text-white transition-colors"
-          >
+          <button onClick={onClose} className="p-1.5 text-fg-muted hover:text-fg">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Title *</label>
+          <div className="space-y-1.5">
+            <label className="block font-mono text-[11px] uppercase tracking-[0.12em] text-fg-muted">
+              Title *
+            </label>
             <input
               type="text"
+              required
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-              required
-              placeholder="Enter project title..."
+              className="w-full px-3.5 py-2 rounded-lg border border-subtle bg-bg text-sm text-fg focus:border-strong focus:outline-none"
             />
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Description *</label>
+          <div className="space-y-1.5">
+            <label className="block font-mono text-[11px] uppercase tracking-[0.12em] text-fg-muted">
+              Description *
+            </label>
             <textarea
+              required
+              rows={4}
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white h-24 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              required
-              placeholder="Describe your project..."
+              className="w-full px-3.5 py-2 rounded-lg border border-subtle bg-bg text-sm text-fg focus:border-strong focus:outline-none"
             />
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Project Image</label>
-            
+          <div className="space-y-1.5">
+            <label className="block font-mono text-[11px] uppercase tracking-[0.12em] text-fg-muted">
+              Project Image
+            </label>
             {!formData.image_url ? (
-              <div className="border-2 border-dashed border-white/20 rounded-lg p-8 text-center">
+              <label className="border border-dashed border-strong rounded-xl p-6 flex flex-col items-center gap-2 cursor-pointer hover:bg-surface-hover transition-colors">
                 <input
                   type="file"
                   accept="image/*"
                   onChange={handleImageChange}
                   className="hidden"
-                  id="project-image-upload"
                 />
-                <label
-                  htmlFor="project-image-upload"
-                  className="cursor-pointer flex flex-col items-center gap-4"
-                >
-                  <div className="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center">
-                    <Image className="w-8 h-8 text-blue-400" />
-                  </div>
-                  <div>
-                    <p className="text-white font-medium">Click to upload image</p>
-                    <p className="text-gray-400 text-sm">PNG, JPG, WebP up to 5MB</p>
-                  </div>
-                </label>
-              </div>
+                <ImageIcon className="w-5 h-5 text-fg-muted" />
+                <span className="text-xs text-fg-secondary">Click to upload (PNG, JPG, WebP)</span>
+              </label>
             ) : (
               <div className="relative">
                 <img
                   src={formData.image_url}
                   alt="Preview"
-                  className="w-full h-48 object-cover rounded-lg"
+                  className="w-full h-44 object-cover rounded-xl border border-subtle"
                 />
                 <button
                   type="button"
-                  onClick={removeImage}
-                  className="absolute top-2 right-2 bg-red-500 text-white p-2 rounded-full hover:bg-red-600 transition-colors"
+                  onClick={() => {
+                    setImageFile(null);
+                    setFormData({ ...formData, image_url: '' });
+                  }}
+                  className="absolute top-2 right-2 p-1.5 rounded-lg bg-bg/90 border border-subtle text-fg"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -212,36 +181,45 @@ const ProjectModal = ({ project, onClose, onSave }) => {
             )}
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Tags</label>
-            <div className="flex gap-2 mb-2">
+          <div className="space-y-2">
+            <label className="block font-mono text-[11px] uppercase tracking-[0.12em] text-fg-muted">
+              Tags
+            </label>
+            <div className="flex gap-2">
               <input
                 type="text"
                 value={newTag}
                 onChange={(e) => setNewTag(e.target.value)}
-                onKeyDown={handleKeyPress}
-                className="flex-1 px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder="Add a tag..."
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addTag();
+                  }
+                }}
+                placeholder="Add technology tag..."
+                className="flex-1 px-3.5 py-2 rounded-lg border border-subtle bg-bg text-sm text-fg focus:border-strong focus:outline-none"
               />
               <button
                 type="button"
                 onClick={addTag}
-                className="px-4 py-2 bg-blue-500/20 text-blue-400 rounded-lg hover:bg-blue-500/30 transition-colors"
+                className="px-3.5 py-2 rounded-lg border border-subtle bg-bg hover:bg-surface-hover text-fg"
               >
                 <Plus className="w-4 h-4" />
               </button>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {formData.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm flex items-center gap-2"
+                  className="px-2.5 py-1 rounded-md border border-subtle bg-bg font-mono text-xs text-fg-secondary inline-flex items-center gap-1.5"
                 >
                   {tag}
                   <button
                     type="button"
-                    onClick={() => removeTag(tag)}
-                    className="hover:text-red-400 transition-colors"
+                    onClick={() =>
+                      setFormData({ ...formData, tags: formData.tags.filter((t) => t !== tag) })
+                    }
+                    className="hover:text-fg"
                   >
                     <X className="w-3 h-3" />
                   </button>
@@ -250,52 +228,46 @@ const ProjectModal = ({ project, onClose, onSave }) => {
             </div>
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Demo Link</label>
-            <input
-              type="url"
-              value={formData.demo_link}
-              onChange={(e) => setFormData({ ...formData, demo_link: e.target.value })}
-              className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="https://your-demo.com"
-            />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="space-y-1.5">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.12em] text-fg-muted">
+                Demo Link
+              </label>
+              <input
+                type="url"
+                value={formData.demo_link}
+                onChange={(e) => setFormData({ ...formData, demo_link: e.target.value })}
+                className="w-full px-3.5 py-2 rounded-lg border border-subtle bg-bg text-sm text-fg focus:border-strong focus:outline-none"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.12em] text-fg-muted">
+                Code Link
+              </label>
+              <input
+                type="url"
+                value={formData.code_link}
+                onChange={(e) => setFormData({ ...formData, code_link: e.target.value })}
+                className="w-full px-3.5 py-2 rounded-lg border border-subtle bg-bg text-sm text-fg focus:border-strong focus:outline-none"
+              />
+            </div>
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Code Link</label>
-            <input
-              type="url"
-              value={formData.code_link}
-              onChange={(e) => setFormData({ ...formData, code_link: e.target.value })}
-              className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="https://github.com/username/repo"
-            />
-          </div>
-
-          <div className="flex gap-4 pt-4">
-            <button
-              type="submit"
-              disabled={saving || uploading}
-              className="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {uploading ? (
-                <div className="flex items-center justify-center gap-2">
-                  <div className="w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin" />
-                  Uploading Image...
-                </div>
-              ) : saving ? (
-                'Saving...'
-              ) : (
-                'Save Project'
-              )}
-            </button>
+          <div className="flex justify-end gap-2 pt-3">
             <button
               type="button"
               onClick={onClose}
-              disabled={saving || uploading}
-              className="px-6 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors disabled:opacity-50"
+              className="px-4 py-2 rounded-lg border border-subtle bg-bg text-xs font-mono text-fg-secondary"
             >
               Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={saving || uploading}
+              className="px-5 py-2 rounded-lg bg-fg text-bg text-xs font-medium disabled:opacity-50"
+            >
+              {uploading ? 'Uploading...' : saving ? 'Saving...' : 'Save Project'}
             </button>
           </div>
         </form>

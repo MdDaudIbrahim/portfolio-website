@@ -1,244 +1,213 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import { useScrollDetection } from '../hooks/useScrollDetection';
+import { useLocation, useNavigate, Link } from 'react-router-dom';
+import { Menu, X, Sun, Moon, Search, FileText, ArrowUpRight } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
 
-const Navigation = () => {
+interface NavigationProps {
+  onOpenCommandPalette: () => void;
+}
+
+const NAV_ITEMS = [
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Work' },
+  { id: 'stack', label: 'Skills' },
+  { id: 'blog', label: 'Writing' },
+  { id: 'contact', label: 'Contact' },
+];
+
+const Navigation: React.FC<NavigationProps> = ({ onOpenCommandPalette }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
   const location = useLocation();
   const navigate = useNavigate();
-  
-  // Use our custom scroll detection hook
-  const { scrolled, isMobile, isDesktop } = useScrollDetection(20);
+  const { theme, toggleTheme } = useTheme();
 
-  const navItems = [
-    { href: 'home', label: 'Home' },
-    { href: 'about', label: 'About' },
-    { href: 'projects', label: 'Projects' },
-    { href: 'blog', label: 'Blog' },
-    { href: 'contact', label: 'Contact' }
-  ];
-
-  // Get responsive navigation background classes
-  const getNavBackgroundClasses = useCallback(() => {
-    if (isMobile) {
-      // Mobile: ALWAYS solid background - never transparent
-      return 'bg-gray-900 shadow-lg';
-    } else if (isDesktop) {
-      // Desktop: Transparent when not scrolled, solid when scrolled
-      return scrolled 
-        ? 'bg-gray-900/95 backdrop-blur-md shadow-lg' 
-        : 'bg-transparent';
-    } else {
-      // Tablet: Solid background for better UX
-      return 'bg-gray-900/90 backdrop-blur-sm shadow-md';
-    }
-  }, [isMobile, isDesktop, scrolled]);
+  const isAdminRoute = location.pathname.startsWith('/admin');
 
   useEffect(() => {
-    const observerOptions = {
-      threshold: 0.3,
-      rootMargin: '-20% 0px -20% 0px'
-    };
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
-      });
-    }, observerOptions);
-
-    // Observe all sections
-    navItems.forEach(item => {
-      const element = document.getElementById(item.href);
-      if (element) observer.observe(element);
-    });
-
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
-
-  useEffect(() => {
-    setIsMenuOpen(false);
-  }, [location.pathname]);
-
-  // Scroll spy functionality
-  useEffect(() => {
-    const handleScroll = () => {
-      if (location.pathname !== '/') return;
-
-      const sections = ['home', 'about', 'projects', 'blog', 'contact'];
-      const scrollPosition = window.scrollY + 100;
-
-      // Check home section first
-      if (scrollPosition < 200) {
-        setActiveSection('home');
+      if (location.pathname !== '/') {
+        setActiveSection('');
         return;
       }
-
-      // Check other sections
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sections[i]);
-        if (section) {
-          const sectionTop = section.offsetTop;
-          const sectionHeight = section.offsetHeight;
-          
-          if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-            setActiveSection(sections[i]);
-            break;
-          }
+      if (window.scrollY < 240) {
+        setActiveSection('');
+        return;
+      }
+      for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
+        const el = document.getElementById(NAV_ITEMS[i].id);
+        if (el && el.getBoundingClientRect().top <= 180) {
+          setActiveSection(NAV_ITEMS[i].id);
+          return;
         }
       }
     };
 
-    handleScroll(); // Initial check
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, [location.pathname]);
 
-  const scrollToSection = useCallback((sectionId: string) => {
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.pathname]);
+
+  const scrollToSection = useCallback(
+    (sectionId: string) => {
+      setIsMenuOpen(false);
+      if (location.pathname !== '/') {
+        navigate('/');
+        setTimeout(() => {
+          document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      } else {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      }
+    },
+    [location.pathname, navigate]
+  );
+
+  const handleBrandClick = useCallback(() => {
+    setIsMenuOpen(false);
     if (location.pathname !== '/') {
       navigate('/');
-      setTimeout(() => {
-        if (sectionId === 'home') {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else {
-          const element = document.getElementById(sectionId);
-          if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
-          }
-        }
-      }, 100);
     } else {
-      if (sectionId === 'home') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
-      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    setIsMenuOpen(false);
   }, [location.pathname, navigate]);
 
+  if (isAdminRoute) return null;
+
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${getNavBackgroundClasses()}`}
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-150 no-print ${
+        scrolled
+          ? 'bg-bg/95 backdrop-blur-md border-b border-subtle'
+          : 'bg-bg/80 backdrop-blur-sm border-b border-transparent'
+      }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-12 md:h-14">
-          {/* Logo Section */}
-          <div className="flex-shrink-0">
-            <motion.button
-              onClick={() => scrollToSection('home')}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="flex items-center gap-3 group"
-            >
-              {/* Enhanced logo visibility for all backgrounds */}
-              <div className={`text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent drop-shadow-sm ${
-                !scrolled && isDesktop ? 'drop-shadow-lg' : ''
-              }`}>
-                DI
-              </div>
-            </motion.button>
-          </div>
+      <div className="max-w-5xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
+        {/* Minimal Typographic Brand */}
+        <button
+          onClick={handleBrandClick}
+          className="flex items-center gap-2.5 group focus:outline-none"
+          aria-label="Daud Ibrahim Home"
+        >
+          <span className="w-7 h-7 rounded-md bg-fg text-bg font-mono text-[11px] font-medium flex items-center justify-center tracking-tight group-hover:opacity-85 transition-opacity">
+            DI
+          </span>
+          <span className="font-display font-semibold text-sm tracking-[-0.01em] text-fg hidden sm:inline">
+            Daud Ibrahim
+          </span>
+        </button>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:block">
-            <div className="ml-6 flex items-baseline space-x-6">
-              {navItems.map((item) => (
-                <motion.button
-                  key={item.label}
-                  onClick={() => scrollToSection(item.href)}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className={`px-2 py-1 rounded-md text-sm font-medium transition-all duration-200 ${
-                    activeSection === item.href
-                      ? 'text-blue-400 bg-blue-400/10'
-                      : `text-gray-300 hover:text-white hover:bg-white/10 ${
-                          !scrolled && isDesktop ? 'drop-shadow-lg' : ''
-                        }`
-                  }`}
-                >
-                  {item.label}
-                </motion.button>
-              ))}
-            </div>
-          </div>
+        {/* Desktop Nav */}
+        <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
+          {NAV_ITEMS.map((item) => {
+            const isActive =
+              (location.pathname === '/' && activeSection === item.id) ||
+              (location.pathname.startsWith('/projects') && item.id === 'projects') ||
+              (location.pathname.startsWith('/blogs') && item.id === 'blog');
 
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <motion.button
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-1.5 rounded-md text-gray-300 hover:text-white hover:bg-white/10 transition-colors"
-            >
-              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </motion.button>
-          </div>
+            return (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className={`px-3 py-1.5 rounded-md text-[13px] transition-colors ${
+                  isActive
+                    ? 'text-fg font-medium bg-surface-hover'
+                    : 'text-fg-muted hover:text-fg'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Right Controls */}
+        <div className="flex items-center gap-2">
+          <Link
+            to="/resume"
+            className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border transition-colors ${
+              location.pathname === '/resume'
+                ? 'bg-fg text-bg border-transparent'
+                : 'border-subtle bg-surface text-fg hover:border-strong hover:bg-surface-hover'
+            }`}
+          >
+            <FileText className="w-3.5 h-3.5" />
+            <span>Resume</span>
+            <ArrowUpRight className="w-3 h-3 opacity-60" />
+          </Link>
+
+          <button
+            onClick={onOpenCommandPalette}
+            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-subtle bg-surface hover:border-strong hover:bg-surface-hover text-fg-muted hover:text-fg transition-colors font-mono text-[11px]"
+            aria-label="Open command palette"
+            title="Quick Jump (Ctrl+K)"
+          >
+            <Search className="w-3.5 h-3.5" />
+            <span>⌘K</span>
+          </button>
+
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-md border border-subtle bg-surface hover:border-strong hover:bg-surface-hover text-fg-secondary hover:text-fg transition-colors"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+
+          <button
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            className="md:hidden p-2 rounded-md border border-subtle bg-surface text-fg-secondary hover:text-fg transition-colors"
+            aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          >
+            {isMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile menu - Always solid */}
-      <AnimatePresence>
-        {isMenuOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsMenuOpen(false)}
-              className="fixed inset-0 bg-black/50 z-40 md:hidden"
-            />
-            <motion.div
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 20 }}
-              className="fixed right-0 top-0 h-full w-64 shadow-xl z-50 md:hidden border-l border-white/20"
-              style={{ 
-                backgroundColor: '#111827',
-                borderLeft: '1px solid rgba(255, 255, 255, 0.2)',
-                backdropFilter: 'none'
-              }}
+      {/* Mobile Drawer */}
+      {isMenuOpen && (
+        <div className="md:hidden border-t border-subtle bg-bg/98 backdrop-blur-xl px-5 py-4 space-y-1">
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => scrollToSection(item.id)}
+              className="w-full text-left px-3 py-2.5 rounded-md text-sm text-fg-secondary hover:text-fg hover:bg-surface-hover transition-colors"
             >
-              <div 
-                className="flex flex-col h-full pt-4" 
-                style={{ 
-                  backgroundColor: '#111827',
-                  backdropFilter: 'none'
-                }}
-              >
-                <div className="px-4 py-4 space-y-2">
-                  {navItems.map((item) => (
-                    <motion.button
-                      key={item.href}
-                      onClick={() => scrollToSection(item.href)}
-                      whileTap={{ scale: 0.95 }}
-                      className={`w-full text-left px-4 py-3 rounded-lg transition-colors ${
-                        activeSection === item.href
-                          ? 'text-blue-400 bg-blue-400/20'
-                          : 'text-gray-200 hover:bg-white/10 hover:text-white'
-                      }`}
-                    >
-                      {item.label}
-                    </motion.button>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+              {item.label}
+            </button>
+          ))}
+          <div className="pt-3 mt-2 border-t border-subtle flex items-center gap-2">
+            <Link
+              to="/resume"
+              onClick={() => setIsMenuOpen(false)}
+              className="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-md bg-fg text-bg text-sm font-medium"
+            >
+              <FileText className="w-4 h-4" />
+              Resume / CV
+            </Link>
+            <button
+              onClick={() => {
+                setIsMenuOpen(false);
+                onOpenCommandPalette();
+              }}
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md border border-subtle bg-surface text-fg-secondary text-sm font-mono"
+            >
+              <Search className="w-4 h-4" />
+              ⌘K
+            </button>
+          </div>
+        </div>
+      )}
+    </header>
   );
 };
 

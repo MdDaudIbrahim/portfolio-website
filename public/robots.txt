@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mddaudibrahim.vercel.app/sitemap.xml
+Sitemap: https://daudibrahim.com/sitemap.xml

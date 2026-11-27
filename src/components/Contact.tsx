@@ -1,124 +1,275 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Mail, MapPin, Github, Linkedin, Twitter, Phone, ExternalLink, Facebook } from 'lucide-react';
+import React, { memo, useState } from 'react';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Github,
+  Linkedin,
+  Twitter,
+  Facebook,
+  Copy,
+  Check,
+  Send,
+  ArrowUpRight,
+} from 'lucide-react';
+import { supabase } from '../lib/supabase';
+import { ScrollReveal, SectionHeading } from './ScrollReveal';
 
-const Contact = () => {
-  const contactLinks = [
-    {
-      icon: Mail,
-      label: 'Email Me',
-      value: 'ur.daudibrahim@gmail.com',
-      href: 'mailto:ur.daudibrahim@gmail.com',
-      color: 'from-blue-400 to-blue-600'
-    },
-    {
-      icon: Phone,
-      label: 'Call Me',
-      value: '+880 1600004544',
-      href: 'tel:+8801600004544',
-      color: 'from-green-400 to-green-600'
-    },
-    {
-      icon: Linkedin,
-      label: 'LinkedIn',
-      value: 'Connect with me',
-      href: 'https://www.linkedin.com/in/mddaudibrahim/',
-      color: 'from-blue-500 to-blue-700'
-    },
-    {
-      icon: Github,
-      label: 'GitHub',
-      value: 'See my code',
-      href: 'https://github.com/MdDaudIbrahim',
-      color: 'from-gray-600 to-gray-800'
-    },
-    {
-      icon: Facebook,
-      label: 'Facebook',
-      value: 'Follow me',
-      href: 'https://www.facebook.com/md.daud05',
-      color: 'from-blue-600 to-blue-800'
-    },
-    {
-      icon: Twitter,
-      label: 'X (Twitter)',
-      value: 'Follow me',
-      href: 'https://x.com/Daud_1brahim',
-      color: 'from-gray-800 to-black'
+const SOCIAL_LINKS = [
+  { icon: Github, label: 'GitHub', handle: '@MdDaudIbrahim', href: 'https://github.com/MdDaudIbrahim' },
+  {
+    icon: Linkedin,
+    label: 'LinkedIn',
+    handle: '/in/mddaudibrahim',
+    href: 'https://www.linkedin.com/in/mddaudibrahim/',
+  },
+  { icon: Twitter, label: 'X (Twitter)', handle: '@Daud_1brahim', href: 'https://x.com/Daud_1brahim' },
+  { icon: Facebook, label: 'Facebook', handle: 'md.daud05', href: 'https://www.facebook.com/md.daud05' },
+];
+
+const Contact = memo(() => {
+  const [copied, setCopied] = useState(false);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'saved' | 'mailto'>('idle');
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('ur.daudibrahim@gmail.com');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = 'mailto:ur.daudibrahim@gmail.com';
     }
-  ];
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!name.trim() || !email.trim() || !message.trim()) return;
+
+    setSubmitting(true);
+    setStatus('idle');
+
+    try {
+      const { error } = await supabase.from('contact_messages').insert([
+        {
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+        },
+      ]);
+
+      if (error) throw error;
+
+      setStatus('saved');
+      setName('');
+      setEmail('');
+      setMessage('');
+    } catch {
+      // Graceful fallback to pre-filled mailto if contact_messages table is not created yet
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name.trim()}`);
+      const body = encodeURIComponent(
+        `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
+      );
+      window.location.href = `mailto:ur.daudibrahim@gmail.com?subject=${subject}&body=${body}`;
+      setStatus('mailto');
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
-    <section className="relative py-20 px-4 bg-gradient-to-b from-gray-900 to-gray-800" id="contact">
-      {/* Background elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute w-96 h-96 -top-48 -right-48 rounded-full bg-blue-500/10 blur-3xl" />
-        <div className="absolute w-96 h-96 -bottom-48 -left-48 rounded-full bg-purple-500/10 blur-3xl" />
-      </div>
+    <section id="contact" className="py-24 sm:py-28 border-t border-subtle">
+      <div className="max-w-5xl mx-auto px-5 sm:px-6">
+        <SectionHeading
+          index="07"
+          label="Contact"
+          title={
+            <>
+              Let&apos;s build something{' '}
+              <span className="editorial-italic font-normal text-[1.12em]">worthwhile</span>.
+            </>
+          }
+        />
 
-      <div className="relative max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-            Let's Connect
-          </h2>
-          <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-            I'm always open to new opportunities and interesting projects.
-            Choose your preferred way to get in touch!
-          </p>
-        </motion.div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Left Direct Contact Info */}
+          <ScrollReveal className="lg:col-span-5 flex flex-col justify-between gap-6">
+            <div className="space-y-6">
+              <p className="text-[15px] text-fg-secondary leading-relaxed">
+                Looking for a Full-Stack Developer or Applied AI/ML intern/junior engineer? Reach
+                out directly—I respond quickly to hiring teams, founders, and collaborators.
+              </p>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-6">
-          {contactLinks.map((link, index) => (
-            <motion.a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="group relative overflow-hidden rounded-2xl bg-white/5 p-8 transition-all hover:bg-white/10"
-            >
-              <div className="relative z-10 flex flex-col items-center text-center">
-                <div className={`mb-4 rounded-full bg-gradient-to-r ${link.color} p-3 text-white ring-8 ring-white/10 transition-all group-hover:scale-110`}>
-                  <link.icon className="h-6 w-6" />
+              {/* Copy Email Card */}
+              <div className="card-surface rounded-2xl p-5 space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-muted">
+                      Direct Email
+                    </div>
+                    <a
+                      href="mailto:ur.daudibrahim@gmail.com"
+                      className="text-sm font-medium text-fg hover:opacity-75 transition-opacity break-all block mt-1"
+                    >
+                      ur.daudibrahim@gmail.com
+                    </a>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="p-2.5 rounded-lg border border-subtle bg-bg hover:bg-surface-hover text-fg transition-colors shrink-0"
+                    title="Copy email address"
+                    aria-label="Copy email address"
+                  >
+                    {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                  </button>
                 </div>
-                <h3 className="mb-2 text-lg font-semibold text-white">{link.label}</h3>
-                <p className="mb-4 text-sm text-gray-400">{link.value}</p>
-                <span className="flex items-center text-sm text-blue-400 opacity-0 transition-opacity group-hover:opacity-100">
-                  Connect <ExternalLink className="ml-1 h-4 w-4" />
-                </span>
-              </div>
-              <div className="absolute inset-0 z-0 bg-gradient-to-br from-blue-500/0 via-blue-500/0 to-blue-500/20 opacity-0 transition-opacity group-hover:opacity-100" />
-            </motion.a>
-          ))}
-        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="mt-16 text-center"
-        >
-          <p className="text-gray-400">
-            Based in <span className="text-white">Dhaka, Bangladesh</span>
-            <span className="mx-2">•</span>
-            Open to <span className="text-white">Remote Work</span>
-            <span className="mx-2">•</span>
-            Available for <span className="text-white">Freelance</span>
-          </p>
-        </motion.div>
+                <div className="pt-3 border-t border-subtle space-y-2.5 text-xs text-fg-secondary">
+                  <a
+                    href="tel:+8801600004544"
+                    className="flex items-center gap-2.5 hover:text-fg transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-fg-muted" />
+                    <span className="font-mono">+880 1600-004544</span>
+                  </a>
+                  <div className="flex items-center gap-2.5">
+                    <MapPin className="w-3.5 h-3.5 text-fg-muted" />
+                    <span>Dhaka, Bangladesh · Open to Remote &amp; Relocation</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Social Links Grid */}
+              <div className="grid grid-cols-2 gap-2.5">
+                {SOCIAL_LINKS.map(({ icon: Icon, label, handle, href }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="card-surface rounded-xl p-3.5 flex items-center justify-between gap-2 group hover:bg-surface-hover/60"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <Icon className="w-4 h-4 text-fg shrink-0" />
+                      <div className="min-w-0">
+                        <div className="text-xs font-medium text-fg truncate">{label}</div>
+                        <div className="font-mono text-[10px] text-fg-muted truncate">{handle}</div>
+                      </div>
+                    </div>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-fg-muted group-hover:text-fg shrink-0 transition-colors" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+
+          {/* Right Message Form */}
+          <ScrollReveal className="lg:col-span-7" delay={0.08}>
+            <form
+              onSubmit={handleSubmit}
+              className="card-surface rounded-2xl p-6 sm:p-8 space-y-5 h-full flex flex-col justify-between"
+            >
+              <div className="space-y-5">
+                <div className="flex items-center justify-between pb-4 border-b border-subtle">
+                  <div>
+                    <h3 className="font-display text-lg font-semibold text-fg">Send a message</h3>
+                    <p className="text-xs text-fg-muted mt-0.5">
+                      Roles, collaborations, or technical questions.
+                    </p>
+                  </div>
+                  <Mail className="w-4 h-4 text-fg-muted" />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="contact-name"
+                      className="block font-mono text-[11px] uppercase tracking-[0.12em] text-fg-muted"
+                    >
+                      Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Your name"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-subtle bg-bg text-sm text-fg placeholder:text-fg-muted focus:border-strong focus:outline-none transition-colors"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="contact-email"
+                      className="block font-mono text-[11px] uppercase tracking-[0.12em] text-fg-muted"
+                    >
+                      Email
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@company.com"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-subtle bg-bg text-sm text-fg placeholder:text-fg-muted focus:border-strong focus:outline-none transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="contact-message"
+                    className="block font-mono text-[11px] uppercase tracking-[0.12em] text-fg-muted"
+                  >
+                    Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    required
+                    rows={5}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Tell me about the role, team, or project..."
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-subtle bg-bg text-sm text-fg placeholder:text-fg-muted focus:border-strong focus:outline-none transition-colors resize-none"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-3 pt-2">
+                {status === 'saved' && (
+                  <p className="text-xs font-mono text-emerald-500">
+                    Message received — thank you! I&apos;ll get back to you shortly.
+                  </p>
+                )}
+                {status === 'mailto' && (
+                  <p className="text-xs font-mono text-fg-secondary">
+                    Opened your mail app to send directly to ur.daudibrahim@gmail.com.
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-fg text-bg text-sm font-medium hover:opacity-85 transition-opacity disabled:opacity-50"
+                >
+                  <Send className="w-4 h-4" />
+                  <span>{submitting ? 'Sending...' : 'Send Message'}</span>
+                </button>
+              </div>
+            </form>
+          </ScrollReveal>
+        </div>
       </div>
     </section>
   );
-};
+});
+
+Contact.displayName = 'Contact';
 
 export default Contact;

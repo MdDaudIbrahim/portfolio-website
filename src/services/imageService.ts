@@ -44,7 +44,7 @@ export const uploadImage = async (file: File, type: 'blog' | 'project' = 'projec
     // Upload file with retry logic
     let uploadAttempts = 0;
     const maxAttempts = 3;
-    let uploadError: any = null;
+    let uploadError: Error | null = null;
 
     while (uploadAttempts < maxAttempts) {
       try {
@@ -58,7 +58,7 @@ export const uploadImage = async (file: File, type: 'blog' | 'project' = 'projec
 
         if (error) {
           console.error(`Upload attempt ${uploadAttempts + 1} failed:`, error);
-          uploadError = error;
+          uploadError = new Error(error.message);
           uploadAttempts++;
           
           if (uploadAttempts < maxAttempts) {
@@ -73,7 +73,7 @@ export const uploadImage = async (file: File, type: 'blog' | 'project' = 'projec
         }
       } catch (err) {
         console.error(`Upload attempt ${uploadAttempts + 1} exception:`, err);
-        uploadError = err;
+        uploadError = err instanceof Error ? err : new Error(String(err));
         uploadAttempts++;
         
         if (uploadAttempts < maxAttempts) {
@@ -165,13 +165,17 @@ export const validateImageUrl = async (url: string): Promise<UploadResult> => {
   }
 };
 
-// Function to generate a fallback image URL
+// Function to generate a monochrome editorial fallback image URL
 export const getFallbackImageUrl = (type: 'blog' | 'project' = 'project'): string => {
-  const colors = {
-    blog: '8B5CF6/ffffff',
-    project: '4F46E5/ffffff'
-  };
-  
-  const text = type === 'blog' ? 'Blog+Post' : 'Project';
-  return `https://via.placeholder.com/600x400/${colors[type]}?text=${text}`;
+  const label = type === 'blog' ? 'Engineering Note' : 'Project';
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="${label}">
+      <rect width="1200" height="800" fill="#111111"/>
+      <rect x="80" y="80" width="1040" height="640" rx="24" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+      <text x="120" y="380" fill="#f5f5f5" font-family="Georgia, serif" font-style="italic" font-size="64">${label}</text>
+      <text x="120" y="450" fill="#737373" font-family="monospace" font-size="22" letter-spacing="4">DAUD IBRAHIM // ARCHIVE</text>
+    </svg>
+  `;
+
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 };

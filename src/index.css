@@ -1,3 +1,226 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  /* Warm Architectural Paper — Pure Monochrome Light */
+  :root {
+    --bg: #f9f9f7;
+    --surface: #ffffff;
+    --surface-hover: #f2f2ee;
+    --surface-muted: #f4f4f0;
+    --border: rgba(10, 10, 10, 0.1);
+    --border-hover: rgba(10, 10, 10, 0.28);
+    --fg: #0a0a0a;
+    --fg-secondary: #404040;
+    --fg-muted: #737373;
+    --accent: #0a0a0a;
+    --accent-soft: rgba(10, 10, 10, 0.06);
+    --grid-line: rgba(10, 10, 10, 0.05);
+  }
+
+  /* Deep Editorial Ink — Pure Monochrome Dark */
+  .dark {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface-hover: #181818;
+    --surface-muted: #141414;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-hover: rgba(255, 255, 255, 0.26);
+    --fg: #fafafa;
+    --fg-secondary: #a3a3a3;
+    --fg-muted: #737373;
+    --accent: #fafafa;
+    --accent-soft: rgba(255, 255, 255, 0.08);
+    --grid-line: rgba(255, 255, 255, 0.04);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--fg);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+  }
+
+  ::selection {
+    background-color: var(--fg);
+    color: var(--bg);
+  }
+}
+
+/* Subtle architectural grid for editorial depth (strictly monochrome, zero color cast) */
+.bg-editorial-grid {
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Hairline monochrome surface */
+.card-surface {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 150ms ease, background-color 150ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-surface:hover {
+  border-color: var(--border-hover);
+}
+
+/* Editorial serif italic display contrast */
+.editorial-italic {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* GitHub contribution heatmap monochrome levels (explicit rgba for Tailwind v3 compatibility) */
+.contrib-level-0 {
+  background-color: rgba(10, 10, 10, 0.07);
+}
+.contrib-level-1 {
+  background-color: rgba(10, 10, 10, 0.25);
+}
+.contrib-level-2 {
+  background-color: rgba(10, 10, 10, 0.48);
+}
+.contrib-level-3 {
+  background-color: rgba(10, 10, 10, 0.72);
+}
+.contrib-level-4 {
+  background-color: rgba(10, 10, 10, 0.96);
+}
+
+.dark .contrib-level-0 {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+.dark .contrib-level-1 {
+  background-color: rgba(255, 255, 255, 0.28);
+}
+.dark .contrib-level-2 {
+  background-color: rgba(255, 255, 255, 0.52);
+}
+.dark .contrib-level-3 {
+  background-color: rgba(255, 255, 255, 0.76);
+}
+.dark .contrib-level-4 {
+  background-color: rgba(255, 255, 255, 0.98);
+}
+
+/* Smooth infinite tech stack marquee */
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 34s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 38s linear infinite;
+}
+
+.marquee-group:hover .animate-marquee-left,
+.marquee-group:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+}
+
+/* Refined monochrome scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hover);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fg-muted);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--fg);
+  outline-offset: 3px;
+}
+
+/* Print-ready ATS Resume styles */
+@media print {
+  @page {
+    margin: 0.55in;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0a0a0a !important;
+  }
+
+  .no-print,
+  header,
+  nav,
+  footer {
+    display: none !important;
+  }
+
+  .print-clean {
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #0a0a0a !important;
+    padding: 0 !important;
+  }
+
+  .print-clean * {
+    color: #171717 !important;
+    border-color: #d4d4d4 !important;
+    background: transparent !important;
+  }
+}

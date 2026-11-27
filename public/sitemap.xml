@@ -1,40 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  
-  <!-- Homepage -->
   <url>
-    <loc>https://mddaudibrahim.vercel.app/</loc>
-    <lastmod>2024-01-15</lastmod>
+    <loc>https://daudibrahim.com/</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://mddaudibrahim.vercel.app/assets/profile.jpg</image:loc>
-      <image:title>Md. Daud Ibrahim - Full Stack Developer</image:title>
-      <image:caption>Professional photo of Md. Daud Ibrahim, Full Stack Developer and AIUB student</image:caption>
+      <image:loc>https://daudibrahim.com/assets/profile.jpg</image:loc>
+      <image:title>Md. Daud Ibrahim — Full-Stack Developer &amp; Applied AI Builder</image:title>
+      <image:caption>Md. Daud Ibrahim, Full-Stack Developer and Applied AI Builder in Dhaka, Bangladesh</image:caption>
     </image:image>
   </url>
-
-  <!-- Projects Page -->
   <url>
-    <loc>https://mddaudibrahim.vercel.app/projects</loc>
-    <lastmod>2024-01-15</lastmod>
+    <loc>https://daudibrahim.com/projects</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- Blog Page -->
   <url>
-    <loc>https://mddaudibrahim.vercel.app/blogs</loc>
-    <lastmod>2024-01-15</lastmod>
+    <loc>https://daudibrahim.com/blogs</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- Resume Page -->
   <url>
-    <loc>https://mddaudibrahim.vercel.app/resume</loc>
-    <lastmod>2024-01-15</lastmod>
+    <loc>https://daudibrahim.com/resume</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
