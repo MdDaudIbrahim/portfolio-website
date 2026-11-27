@@ -475,8 +475,8 @@ const Resume = memo(() => {
                 <li className="flex items-start gap-2.5">
                   <span className="w-1 h-1 rounded-full bg-fg-muted mt-2.5 shrink-0" />
                   <span>
-                    Support telecom distribution marketing campaigns through accurate data tracking,
-                    structured report preparation, and timely operational visibility.
+                    Support telecom distribution marketing campaigns through promotional poster
+                    design, structured report generation, and timely operational visibility.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">

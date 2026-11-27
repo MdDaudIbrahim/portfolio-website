@@ -81,7 +81,7 @@ const EXPERIENCE_ITEMS: BackgroundItem[] = [
       'Part-time IT department role handling hourly portal data reporting, marketing campaign support, and daily technical operations.',
     highlights: [
       'Manage end-to-end operational data reporting by extracting technical datasets from distribution web portals, cleaning, sorting, and structuring spreadsheets in Microsoft Excel, and delivering hourly performance summaries across daily 12-hour cycles.',
-      'Support telecom distribution marketing campaigns through accurate data tracking, structured report preparation, and timely operational visibility.',
+      'Support telecom distribution marketing campaigns through promotional poster design, structured report generation, and timely operational visibility.',
       'Maintain day-to-day IT operations, routine system checks, and technical troubleshooting to keep distribution workflows running reliably.',
     ],
     tags: ['Part-Time', 'Microsoft Excel', 'Hourly Reporting', 'Portal Data Extraction', 'Campaign Support', 'IT Maintenance'],
