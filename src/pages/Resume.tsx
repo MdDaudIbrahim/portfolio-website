@@ -317,7 +317,7 @@ const Resume = memo(() => {
                 </p>
                 <p className="inline-flex items-center gap-1.5 font-mono text-[11px] sm:text-xs text-fg-muted">
                   <Calendar className="w-3.5 h-3.5 text-accent shrink-0" />
-                  <span>Available for Internship from January 2027</span>
+                  <span>Available for Internship / Job Opportunities from January 2027</span>
                 </p>
               </div>
 
