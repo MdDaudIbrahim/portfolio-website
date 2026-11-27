@@ -211,10 +211,7 @@ const ExpandableRow = ({ item, isOpen, onToggle }: ExpandableRowProps) => {
 };
 
 const Experience = memo(() => {
-  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
-    aiub: false,
-    'dada-trading': true,
-  });
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
   const toggleItem = (id: string) => {
     setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
