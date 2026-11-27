@@ -299,7 +299,8 @@ const Resume = memo(() => {
                     BSc in Computer Science &amp; Engineering
                   </h3>
                   <p className="text-sm text-fg-secondary">
-                    American International University-Bangladesh (AIUB) · Dhaka, Bangladesh
+                    American International University-Bangladesh (AIUB) · Dhaka, Bangladesh · CGPA
+                    3.30 / 4.00
                   </p>
                 </div>
                 <span className="font-mono text-xs text-fg-muted tabular-nums">
@@ -313,7 +314,7 @@ const Resume = memo(() => {
                     Higher Secondary Certificate (HSC), Science
                   </h3>
                   <p className="text-sm text-fg-secondary">
-                    Giasuddin Islamic Model College, Narayangonj · GPA 5.00
+                    Giasuddin Islamic Model College, Narayangonj · GPA 5.00 / 5.00
                   </p>
                 </div>
                 <span className="font-mono text-xs text-fg-muted tabular-nums">2019 — 2021</span>
@@ -325,7 +326,7 @@ const Resume = memo(() => {
                     Secondary School Certificate (SSC), Science
                   </h3>
                   <p className="text-sm text-fg-secondary">
-                    Siddhirganj Reboti Mohan Pilot School and College, Narayangonj
+                    Siddhirganj Reboti Mohan Pilot School and College, Narayangonj · GPA 4.83 / 5.00
                   </p>
                 </div>
                 <span className="font-mono text-xs text-fg-muted tabular-nums">2011 — 2019</span>
