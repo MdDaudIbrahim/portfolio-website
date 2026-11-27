@@ -389,12 +389,12 @@ const Resume = memo(() => {
               Professional Summary
             </h2>
             <p className="text-sm sm:text-[15px] text-fg-secondary leading-[1.75]">
-              BSc in Computer Science &amp; Engineering undergraduate at AIUB (Expected 2027)
-              focused on Software Engineering, Full-Stack &amp; Frontend Web Development, and AI/ML
-              &amp; Data Analysis. Built and deployed 10+ web applications, AI-powered tools, and
-              desktop utilities using TypeScript, React.js, Next.js, Node.js, NestJS, Python, SQL,
-              and Supabase. Combines hands-on software engineering with real-world discipline from
-              part-time IT operations and structured hourly operational reporting.
+              Computer Science &amp; Engineering undergraduate at AIUB (Expected 2027) focused on
+              Software Engineering, Full-Stack &amp; Frontend Web Development, and AI/ML &amp; Data
+              Analysis. Built and deployed 10+ web applications, AI-powered tools, and desktop
+              utilities using React.js, Next.js, TypeScript, Node.js, NestJS, Python, SQL, and
+              Supabase. Experienced in IT operations, technical support, and structured hourly
+              operational reporting using Microsoft Excel.
             </p>
           </section>
 
