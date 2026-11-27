@@ -2,9 +2,12 @@ import { useEffect, useState, memo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
+  Calendar,
   Check,
   Copy,
+  Download,
   ExternalLink,
+  FileText,
   Github,
   Linkedin,
   Mail,
@@ -12,8 +15,6 @@ import {
   Phone,
   Printer,
 } from 'lucide-react';
-import { supabase } from '../lib/supabase';
-import type { ProjectItem } from '../components/Projects';
 
 const SKILL_GROUPS = [
   {
@@ -22,58 +23,110 @@ const SKILL_GROUPS = [
   },
   {
     label: 'Frontend',
-    items: 'HTML5, CSS3, React.js, Next.js, Tailwind CSS',
+    items: 'React.js, Next.js, HTML, CSS, Tailwind CSS',
   },
   {
     label: 'Backend',
-    items: 'Node.js, NestJS, REST API Development',
+    items: 'Node.js, NestJS',
   },
   {
-    label: 'Databases & Services',
-    items: 'Supabase, Firebase, SQL',
+    label: 'Databases',
+    items: 'Supabase, Firebase',
   },
   {
-    label: 'AI / Machine Learning',
-    items:
-      'Machine Learning, Deep Learning, Data Science, Explainable AI (XAI), LLM Integration, Model Training & Evaluation',
+    label: 'AI / ML, Data & Tools',
+    items: 'Machine Learning, Data Analysis, Explainable AI (SHAP), MATLAB, Git, GitHub',
+  },
+];
+
+const HIGHLIGHTED_PROJECTS = [
+  {
+    name: 'PocketPerfumer',
+    stack: 'Web E-Commerce',
+    linkLabel: 'pocketperfumer.com',
+    linkUrl: 'https://pocketperfumer.com/',
+    description:
+      'Online storefront for authentic designer and niche perfume decants (5ml, 10ml, 15ml) in Bangladesh, featuring catalog browsing and checkout support for Dhaka delivery, nationwide COD, bKash, and Nagad.',
   },
   {
-    label: 'Data Visualization',
-    items: 'Recharts, Data Analysis, Exploratory Data Analysis (EDA)',
+    name: 'VoiceMenu',
+    stack: 'AI-Powered Voice Ordering Web App',
+    linkLabel: 'voicemenu.app',
+    linkUrl: 'https://voicemenu.app/',
+    description:
+      'Browser-based conversational QR menu platform that turns restaurant tables into AI-powered voice ordering stations without requiring dedicated hardware or mobile app installation.',
   },
   {
-    label: 'Tools & Platforms',
-    items: 'Git, GitHub, Netlify, MATLAB, Cisco Packet Tracer, LM Studio',
+    name: "Chef's Rooftop",
+    stack: 'Responsive Web Application',
+    linkLabel: 'chefs-rooftop.netlify.app',
+    linkUrl: 'https://chefs-rooftop.netlify.app/',
+    description:
+      'Responsive restaurant web application designed to present rooftop dining menus, visual ambiance, and brand experience across desktop and mobile devices.',
+  },
+  {
+    name: 'DNet Meter for Windows',
+    stack: 'Windows 10/11 Desktop Utility',
+    linkLabel: 'github.com/MdDaudIbrahim/DNet-Meter',
+    linkUrl: 'https://github.com/MdDaudIbrahim/DNet-Meter',
+    description:
+      'Lightweight real-time internet speed monitor and bandwidth tracker docked directly on the Windows taskbar, built as a free desktop utility for Windows 10 and 11.',
+  },
+  {
+    name: 'Daily-Life-Tracker',
+    stack: 'TypeScript, HTML, CSS, JavaScript',
+    linkLabel: 'daily-life-trackers.netlify.app',
+    linkUrl: 'https://daily-life-trackers.netlify.app/',
+    description:
+      'Responsive web application for organizing daily tasks, tracking expenses, and monitoring personal routines with clean client-side interaction.',
+  },
+  {
+    name: 'Generate Professional Medical Documents (BMDS)',
+    stack: 'Web Application',
+    linkLabel: 'bd-medical-document-generator.netlify.app',
+    linkUrl: 'https://bd-medical-document-generator.netlify.app/',
+    description:
+      'Bilingual medical prescription documentation generator tailored for Bangladeshi healthcare professionals, offering structured templates and smart auto-fill for 20+ common medical conditions.',
+  },
+  {
+    name: 'Movie-Anime-Picker',
+    stack: 'TypeScript, JavaScript',
+    linkLabel: 'mddaudibrahim.github.io/Movie-Anime-Picker',
+    linkUrl: 'https://mddaudibrahim.github.io/Movie-Anime-Picker/',
+    description:
+      'Interactive mood-based movie and anime selector web application that recommends titles based on user preferences.',
+  },
+  {
+    name: 'AI README Generator',
+    stack: 'React, TypeScript, LLM APIs (Gemini, OpenAI, Anthropic)',
+    linkLabel: 'ai-readme-generator-github.netlify.app',
+    linkUrl: 'https://ai-readme-generator-github.netlify.app/',
+    description:
+      'Developer documentation tool that reads public GitHub repository URLs and generates structured Markdown README files using user-supplied Gemini, OpenAI, or Anthropic API keys kept strictly client-side.',
+  },
+  {
+    name: 'Excel Data Filter Report Tool',
+    stack: 'HTML, JavaScript',
+    linkLabel: 'excle-data-management.netlify.app',
+    linkUrl: 'https://excle-data-management.netlify.app/',
+    description:
+      'Mobile-friendly browser utility for filtering and copying Excel report data directly on smartphones without needing to open the native Excel application.',
+  },
+  {
+    name: 'PDFs to Markdown Converter',
+    stack: 'HTML, CSS, JavaScript, Python, PDF.js',
+    linkLabel: 'pdf-to-markdown.netlify.app',
+    linkUrl: 'https://pdf-to-markdown.netlify.app/',
+    description:
+      '100% client-side offline PDF-to-Markdown converter that extracts text, detects headings, formats lists, and reconstructs tables inside the browser for LLM and note-taking workflows.',
   },
 ];
 
 const Resume = memo(() => {
-  const [projects, setProjects] = useState<ProjectItem[]>([]);
-  const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    let active = true;
-    const fetchProjects = async () => {
-      try {
-        const { data, error } = await supabase
-          .from('projects')
-          .select('*')
-          .order('created_at', { ascending: false })
-          .limit(6);
-        if (error) throw error;
-        if (active) setProjects(data || []);
-      } catch (err) {
-        console.error('Error fetching resume projects:', err);
-      } finally {
-        if (active) setLoading(false);
-      }
-    };
-    fetchProjects();
-    return () => {
-      active = false;
-    };
   }, []);
 
   const copyEmail = async () => {
@@ -89,7 +142,7 @@ const Resume = memo(() => {
   return (
     <main className="min-h-screen bg-bg text-fg pt-24 sm:pt-28 pb-20 sm:pb-24 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto">
-        {/* Top Utility Bar */}
+        {/* Top Utility & Direct CV Download Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 sm:mb-8 no-print">
           <Link
             to="/"
@@ -99,43 +152,66 @@ const Resume = memo(() => {
             <span>Back home</span>
           </Link>
 
-          <div className="grid grid-cols-2 sm:flex items-center gap-2.5">
-            <button
-              onClick={copyEmail}
-              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-subtle bg-surface hover:bg-surface-hover text-xs font-mono text-fg transition-colors"
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+            <a
+              href="/Md_Daud_Ibrahim_CV.pdf"
+              download="Md_Daud_Ibrahim_CV.pdf"
+              className="col-span-2 sm:col-span-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg btn-primary text-xs font-medium"
             >
-              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copied ? 'Email copied' : 'Copy email'}</span>
-            </button>
+              <Download className="w-3.5 h-3.5" />
+              <span>Download ATS CV (PDF)</span>
+            </a>
+
+            <a
+              href="/Md_Daud_Ibrahim_CV.docx"
+              download="Md_Daud_Ibrahim_CV.docx"
+              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-subtle bg-surface hover:bg-surface-hover hover:border-strong text-xs font-mono text-fg transition-colors"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>DOCX</span>
+            </a>
 
             <button
               onClick={() => window.print()}
-              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-fg text-bg text-xs font-medium hover:opacity-85 transition-opacity"
+              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-subtle bg-surface hover:bg-surface-hover hover:border-strong text-xs font-mono text-fg transition-colors"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>Print / Save PDF</span>
+              <span>Print</span>
+            </button>
+
+            <button
+              onClick={copyEmail}
+              className="col-span-2 sm:col-span-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-subtle bg-surface hover:bg-surface-hover hover:border-strong text-xs font-mono text-fg-secondary hover:text-fg transition-colors"
+            >
+              {copied ? <Check className="w-3.5 h-3.5 text-fg" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copied ? 'Email copied' : 'Copy email'}</span>
             </button>
           </div>
         </div>
 
         {/* Clean ATS-Friendly Editorial Resume Sheet */}
-        <article className="card-surface rounded-2xl p-5 sm:p-11 space-y-8 sm:space-y-10 print-clean">
-          {/* Header (Clean portrait beside name on mobile & desktop) */}
+        <article className="card-surface rounded-2xl p-5 sm:p-11 space-y-8 sm:space-y-9 print-clean">
+          {/* Header with Actual Photograph */}
           <header className="pb-7 sm:pb-8 border-b border-subtle space-y-4">
-            <div className="flex items-center justify-between gap-4">
-              <div className="space-y-1 min-w-0">
+            <div className="flex items-start justify-between gap-4">
+              <div className="space-y-1.5 min-w-0">
                 <h1 className="font-display text-2xl sm:text-4xl font-bold tracking-[-0.03em] text-fg">
                   Md. Daud Ibrahim
                 </h1>
                 <p className="text-sm sm:text-base text-fg-secondary font-medium">
-                  Full-Stack Developer &amp; Applied AI Builder · BSc CSE Student
+                  Software Engineer · Full-Stack &amp; Frontend Developer · AI/ML &amp; Data
+                  Analysis
+                </p>
+                <p className="inline-flex items-center gap-1.5 font-mono text-[11px] sm:text-xs text-fg-muted">
+                  <Calendar className="w-3.5 h-3.5 text-accent shrink-0" />
+                  <span>Available for Internship from January 2027</span>
                 </p>
               </div>
 
               <img
                 src="/assets/profile.jpg"
                 alt="Md. Daud Ibrahim"
-                className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover object-top border border-subtle shrink-0 no-print"
+                className="w-16 h-20 sm:w-20 sm:h-24 rounded-lg object-cover object-top border border-subtle shrink-0"
                 loading="eager"
               />
             </div>
@@ -194,139 +270,20 @@ const Resume = memo(() => {
             </div>
           </header>
 
-          {/* Summary */}
+          {/* Professional Summary */}
           <section className="space-y-3">
             <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-fg-muted">
-              Profile Summary
+              Professional Summary
             </h2>
             <p className="text-sm sm:text-[15px] text-fg-secondary leading-[1.75]">
-              Computer Science &amp; Engineering undergraduate at AIUB focused on Full-Stack
-              Development (React, TypeScript, Node.js, PostgreSQL/Supabase) alongside Data Science,
-              Machine Learning, and Data Analysis. Experienced in part-time IT operations and hourly
-              operational reporting.
+              Computer Science &amp; Engineering undergraduate at American International
+              University-Bangladesh (AIUB, expected graduation 2027) with primary focus in Software
+              Engineering, Full-Stack &amp; Frontend Web Development, and AI/ML &amp; Data Analysis.
+              Experienced in shipping browser-based and desktop applications using TypeScript,
+              React.js, Next.js, Node.js, Python, and Supabase, alongside part-time IT operations
+              and hourly operational reporting. Available for internship opportunities starting
+              January 2027.
             </p>
-          </section>
-
-          {/* Experience */}
-          <section className="space-y-4">
-            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-fg-muted pb-2 border-b border-subtle">
-              Experience
-            </h2>
-
-            <div className="space-y-2">
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-                <h3 className="font-display text-base sm:text-lg font-semibold text-fg">
-                  IT Operations &amp; Reporting Associate (Part-Time)
-                </h3>
-                <span className="font-mono text-xs text-fg-muted">Part-Time · Dhaka, BD</span>
-              </div>
-              <p className="text-sm text-fg-secondary font-medium">
-                Dada Trading House (Official Distributor of Robi Axiata Limited)
-              </p>
-              <ul className="space-y-1.5 pt-1 text-sm text-fg-secondary">
-                <li className="flex items-start gap-2.5">
-                  <span className="w-1 h-1 rounded-full bg-fg-muted mt-2.5 shrink-0" />
-                  <span>
-                    Extract operational reports from distribution portals and submit structured
-                    hourly technical and performance reports across daily 12-hour operational
-                    cycles.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="w-1 h-1 rounded-full bg-fg-muted mt-2.5 shrink-0" />
-                  <span>
-                    Support distribution marketing campaigns with data tracking, reporting, and
-                    operational visibility.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="w-1 h-1 rounded-full bg-fg-muted mt-2.5 shrink-0" />
-                  <span>
-                    Handle day-to-day technical tasks, system maintenance, and IT troubleshooting
-                    for Robi Axiata Limited&apos;s distribution operations.
-                  </span>
-                </li>
-              </ul>
-            </div>
-          </section>
-
-          {/* Technical Skills */}
-          <section className="space-y-4">
-            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-fg-muted pb-2 border-b border-subtle">
-              Technical Skills
-            </h2>
-
-            <div className="space-y-3">
-              {SKILL_GROUPS.map((group) => (
-                <div
-                  key={group.label}
-                  className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 text-sm"
-                >
-                  <div className="sm:col-span-3 font-medium text-fg">{group.label}</div>
-                  <div className="sm:col-span-9 text-fg-secondary">{group.items}</div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Selected Projects (Live from Supabase) */}
-          <section className="space-y-4">
-            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-fg-muted pb-2 border-b border-subtle">
-              Selected Projects
-            </h2>
-
-            {loading ? (
-              <div className="space-y-3 animate-pulse">
-                <div className="h-4 w-1/3 rounded bg-surface-hover" />
-                <div className="h-3 w-full rounded bg-surface-hover" />
-              </div>
-            ) : (
-              <div className="space-y-5">
-                {projects.map((project) => (
-                  <div key={project.id} className="space-y-1.5">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="font-display text-base font-semibold text-fg">
-                        {project.title}
-                      </h3>
-                      <div className="flex items-center gap-2 font-mono text-xs text-fg-muted shrink-0">
-                        {project.demo_link && (
-                          <a
-                            href={project.demo_link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="min-h-[36px] px-2 rounded-md inline-flex items-center gap-1 hover:text-fg hover:bg-surface-hover"
-                          >
-                            <ExternalLink className="w-3 h-3" />
-                            Demo
-                          </a>
-                        )}
-                        {project.code_link && (
-                          <a
-                            href={project.code_link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="min-h-[36px] px-2 rounded-md inline-flex items-center gap-1 hover:text-fg hover:bg-surface-hover"
-                          >
-                            <Github className="w-3 h-3" />
-                            Code
-                          </a>
-                        )}
-                      </div>
-                    </div>
-
-                    <p className="text-sm text-fg-secondary leading-relaxed">
-                      {project.description}
-                    </p>
-
-                    {project.tags && project.tags.length > 0 && (
-                      <div className="font-mono text-[11px] text-fg-muted">
-                        Stack: {project.tags.join(' · ')}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
           </section>
 
           {/* Education */}
@@ -339,22 +296,24 @@ const Resume = memo(() => {
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
                 <div>
                   <h3 className="font-display text-base font-semibold text-fg">
-                    American International University-Bangladesh (AIUB)
+                    BSc in Computer Science &amp; Engineering
                   </h3>
                   <p className="text-sm text-fg-secondary">
-                    BSc in Computer Science &amp; Engineering · Dhaka, Bangladesh
+                    American International University-Bangladesh (AIUB) · Dhaka, Bangladesh
                   </p>
                 </div>
-                <span className="font-mono text-xs text-fg-muted tabular-nums">2022 — Present</span>
+                <span className="font-mono text-xs text-fg-muted tabular-nums">
+                  2022 — Expected 2027
+                </span>
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
                 <div>
                   <h3 className="font-display text-base font-semibold text-fg">
-                    Giasuddin Islamic Model College, Narayangonj
+                    Higher Secondary Certificate (HSC), Science
                   </h3>
                   <p className="text-sm text-fg-secondary">
-                    Higher Secondary Certificate (HSC) · GPA 5.00
+                    Giasuddin Islamic Model College, Narayangonj · GPA 5.00
                   </p>
                 </div>
                 <span className="font-mono text-xs text-fg-muted tabular-nums">2019 — 2021</span>
@@ -363,26 +322,154 @@ const Resume = memo(() => {
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
                 <div>
                   <h3 className="font-display text-base font-semibold text-fg">
-                    Siddhirganj Reboti Mohan Pilot School &amp; College
+                    Secondary School Certificate (SSC), Science
                   </h3>
-                  <p className="text-sm text-fg-secondary">Secondary School Certificate (SSC)</p>
+                  <p className="text-sm text-fg-secondary">
+                    Siddhirganj Reboti Mohan Pilot School and College, Narayangonj
+                  </p>
                 </div>
                 <span className="font-mono text-xs text-fg-muted tabular-nums">2011 — 2019</span>
               </div>
             </div>
           </section>
 
-          {/* Leadership & Activities */}
+          {/* Research / Thesis */}
           <section className="space-y-3">
             <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-fg-muted pb-2 border-b border-subtle">
-              Leadership &amp; Extracurriculars
+              Research / Thesis
+            </h2>
+
+            <div className="space-y-1.5">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <h3 className="font-display text-base font-semibold text-fg">
+                  Probabilistic Regime-Aware Explainable AI for Detecting Structural Instability in
+                  the Bangladesh Stock Market
+                </h3>
+                <span className="font-mono text-xs text-fg-muted shrink-0">
+                  Ongoing Undergraduate Thesis
+                </span>
+              </div>
+              <p className="text-sm text-fg-secondary leading-relaxed">
+                Investigating probabilistic regime-switching and explainable machine learning
+                methods (combining Hidden Markov Models, LightGBM, LSTM, and SHAP) to detect and
+                interpret structural instability in the Bangladesh stock market.
+              </p>
+              <p className="font-mono text-xs text-fg-muted pt-0.5">
+                Technologies &amp; Methods: Python, Machine Learning, HMM, LightGBM, LSTM, SHAP,
+                Explainable AI
+              </p>
+            </div>
+          </section>
+
+          {/* Work Experience */}
+          <section className="space-y-4">
+            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-fg-muted pb-2 border-b border-subtle">
+              Work Experience
+            </h2>
+
+            <div className="space-y-2">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <h3 className="font-display text-base sm:text-lg font-semibold text-fg">
+                  IT Operations &amp; Reporting Associate (Part-Time)
+                </h3>
+                <span className="font-mono text-xs text-fg-muted">Dhaka, Bangladesh</span>
+              </div>
+              <p className="text-sm text-fg-secondary font-medium">
+                Dada Trading House (Official Distributor of Robi Axiata Limited)
+              </p>
+              <ul className="space-y-1.5 pt-1 text-sm text-fg-secondary">
+                <li className="flex items-start gap-2.5">
+                  <span className="w-1 h-1 rounded-full bg-fg-muted mt-2.5 shrink-0" />
+                  <span>
+                    Extract operational data from distribution web portals and compile structured
+                    hourly technical and performance reports across daily 12-hour operational
+                    cycles.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="w-1 h-1 rounded-full bg-fg-muted mt-2.5 shrink-0" />
+                  <span>
+                    Support distribution marketing campaigns with timely data tracking, report
+                    compilation, and operational coordination.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="w-1 h-1 rounded-full bg-fg-muted mt-2.5 shrink-0" />
+                  <span>
+                    Handle day-to-day technical tasks, routine system maintenance, and IT
+                    troubleshooting to support uninterrupted distribution workflows.
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          {/* Technical Skills */}
+          <section className="space-y-4">
+            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-fg-muted pb-2 border-b border-subtle">
+              Technical Skills
+            </h2>
+
+            <div className="space-y-2.5">
+              {SKILL_GROUPS.map((group) => (
+                <div
+                  key={group.label}
+                  className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 text-sm"
+                >
+                  <div className="sm:col-span-3 font-medium text-fg">{group.label}</div>
+                  <div className="sm:col-span-9 text-fg-secondary">{group.items}</div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Selected Projects */}
+          <section className="space-y-4">
+            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-fg-muted pb-2 border-b border-subtle">
+              Selected Projects
+            </h2>
+
+            <div className="space-y-4">
+              {HIGHLIGHTED_PROJECTS.map((project) => (
+                <div key={project.name} className="space-y-1">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                    <div className="flex flex-wrap items-baseline gap-x-2">
+                      <h3 className="font-display text-base font-semibold text-fg">
+                        {project.name}
+                      </h3>
+                      <span className="font-mono text-[11px] text-fg-muted">
+                        — {project.stack}
+                      </span>
+                    </div>
+                    <a
+                      href={project.linkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono text-xs text-fg-muted hover:text-fg transition-colors shrink-0"
+                    >
+                      <span>{project.linkLabel}</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
+                  <p className="text-sm text-fg-secondary leading-relaxed">
+                    {project.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Leadership & Extracurricular Activities */}
+          <section className="space-y-3">
+            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-fg-muted pb-2 border-b border-subtle">
+              Leadership &amp; Extracurricular Activities
             </h2>
             <ul className="space-y-1.5 text-sm text-fg-secondary">
               <li>
                 · Active Member — Engineering Students Association of Bangladesh (ESAB AIUB)
               </li>
               <li>· Former Member — Institute of Electrical and Electronics Engineers (IEEE)</li>
-              <li>· Volunteer at university technical events and workshops</li>
+              <li>· Volunteer at university technical events and engineering workshops</li>
             </ul>
           </section>
         </article>
