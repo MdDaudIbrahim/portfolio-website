@@ -35,7 +35,7 @@ const SKILL_GROUPS = [
   },
   {
     label: 'AI / ML, Data & Tools',
-    items: 'Machine Learning, Data Analysis, Explainable AI (SHAP), MATLAB, Git, GitHub',
+    items: 'Machine Learning, Data Analysis, Explainable AI, MATLAB, Git, GitHub',
   },
 ];
 
@@ -333,7 +333,7 @@ const Resume = memo(() => {
             </div>
           </section>
 
-          {/* Research / Thesis */}
+          {/* Research / Thesis (Public IP-Protected Summary) */}
           <section className="space-y-3">
             <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-fg-muted pb-2 border-b border-subtle">
               Research / Thesis
@@ -342,21 +342,23 @@ const Resume = memo(() => {
             <div className="space-y-1.5">
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
                 <h3 className="font-display text-base font-semibold text-fg">
-                  Probabilistic Regime-Aware Explainable AI for Detecting Structural Instability in
-                  the Bangladesh Stock Market
+                  Ongoing Undergraduate Thesis — Financial Time-Series &amp; Explainable AI
                 </h3>
                 <span className="font-mono text-xs text-fg-muted shrink-0">
-                  Ongoing Undergraduate Thesis
+                  BSc in CSE, AIUB
                 </span>
               </div>
+              <p className="text-xs font-mono text-fg-muted">
+                Full title &amp; methodology confidential prior to publication (details available upon
+                interview)
+              </p>
               <p className="text-sm text-fg-secondary leading-relaxed">
-                Investigating probabilistic regime-switching and explainable machine learning
-                methods (combining Hidden Markov Models, LightGBM, LSTM, and SHAP) to detect and
-                interpret structural instability in the Bangladesh stock market.
+                Researching regime-aware machine learning and explainable AI methods to analyze
+                structural instability in emerging equity markets.
               </p>
               <p className="font-mono text-xs text-fg-muted pt-0.5">
-                Technologies &amp; Methods: Python, Machine Learning, HMM, LightGBM, LSTM, SHAP,
-                Explainable AI
+                Technologies &amp; Methods: Python, Machine Learning, Time-Series Modeling, Gradient
+                Boosting, Deep Sequence Models, Explainable AI
               </p>
             </div>
           </section>

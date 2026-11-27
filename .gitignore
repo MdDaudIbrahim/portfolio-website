@@ -29,3 +29,8 @@ dist-ssr
 .env.development.local
 .env.test.local
 .env.production.local
+
+# Private local CV copy (contains unpublished thesis details) & build previews
+cv/private/
+cv/preview_*.png
+cv/profile_cv_crop.jpg

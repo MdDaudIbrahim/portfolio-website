@@ -25,12 +25,26 @@ from docx.shared import Inches, Mm, Pt, RGBColor
 ROOT = Path(__file__).resolve().parent.parent
 CV_DIR = ROOT / "cv"
 PUBLIC_DIR = ROOT / "public"
-DATA_PATH = CV_DIR / "cv_data.json"
-
-DOCX_OUT = CV_DIR / "Md_Daud_Ibrahim_CV.docx"
-HTML_OUT = CV_DIR / "Md_Daud_Ibrahim_CV.html"
-PDF_OUT = CV_DIR / "Md_Daud_Ibrahim_CV.pdf"
 CROPPED_PHOTO = CV_DIR / "profile_cv_crop.jpg"
+
+VARIANTS = [
+    {
+        "label": "public",
+        "data_path": CV_DIR / "public" / "cv_data_public.json",
+        "docx_out": CV_DIR / "public" / "Md_Daud_Ibrahim_CV_Public.docx",
+        "html_out": CV_DIR / "public" / "Md_Daud_Ibrahim_CV_Public.html",
+        "pdf_out": CV_DIR / "public" / "Md_Daud_Ibrahim_CV_Public.pdf",
+        "sync_to_website": True,
+    },
+    {
+        "label": "private",
+        "data_path": CV_DIR / "private" / "cv_data_private.json",
+        "docx_out": CV_DIR / "private" / "Md_Daud_Ibrahim_CV_Private_Full_Thesis.docx",
+        "html_out": CV_DIR / "private" / "Md_Daud_Ibrahim_CV_Private_Full_Thesis.html",
+        "pdf_out": CV_DIR / "private" / "Md_Daud_Ibrahim_CV_Private_Full_Thesis.pdf",
+        "sync_to_website": False,
+    },
+]
 
 
 def prepare_photo(src: Path, dest: Path) -> Path:
@@ -797,48 +811,52 @@ def build_html_and_pdf(data: dict, photo_file: Path, html_path: Path, pdf_path: 
         raise RuntimeError(f"PDF export failed: {res_proc.stderr}")
 
 
-def verify_pdf(pdf_path: Path):
+def verify_pdf(pdf_path: Path, tag: str):
     import pymupdf as fitz
     import pdfplumber
 
     doc = fitz.open(str(pdf_path))
-    print(f"PDF Pages: {len(doc)}")
+    link_count = 0
     for idx, page in enumerate(doc, start=1):
-        pix = page.get_pixmap(dpi=150)
-        out_img = CV_DIR / f"preview_page_{idx}.png"
-        pix.save(str(out_img))
-        print(f"Rendered {out_img} ({pix.width}x{pix.height})")
+        link_count += len([l for l in page.get_links() if l.get("uri")])
+        if tag == "public":
+            pix = page.get_pixmap(dpi=150)
+            out_img = CV_DIR / f"preview_{tag}_page_{idx}.png"
+            pix.save(str(out_img))
 
     with pdfplumber.open(str(pdf_path)) as pdf:
-        total_chars = 0
-        for idx, page in enumerate(pdf.pages, start=1):
-            text = page.extract_text() or ""
-            total_chars += len(text)
-            lines = [ln for ln in text.splitlines() if ln.strip()]
-            print(f"ATS Page {idx}: {len(lines)} lines, {len(text)} chars | first: {lines[0] if lines else ''}")
-        print(f"Total ATS-extractable chars: {total_chars}")
+        total_chars = sum(len(page.extract_text() or "") for page in pdf.pages)
+
+    print(
+        f"[{tag.upper()}] Pages: {len(doc)} | Clickable links: {link_count} | ATS chars: {total_chars}"
+    )
 
 
 def main():
-    data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
-    photo_src = ROOT / data["photo_path"]
-    if not photo_src.exists():
-        print(f"Photo missing: {photo_src}", file=sys.stderr)
-        sys.exit(1)
+    cropped = None
+    for v in VARIANTS:
+        data_path: Path = v["data_path"]
+        if not data_path.exists():
+            print(f"[{v['label'].upper()}] Skipped (missing {data_path})")
+            continue
 
-    cropped = prepare_photo(photo_src, CROPPED_PHOTO)
-    build_docx(data, cropped, DOCX_OUT)
-    print(f"Generated DOCX: {DOCX_OUT} ({DOCX_OUT.stat().st_size} bytes)")
+        data = json.loads(data_path.read_text(encoding="utf-8"))
+        if cropped is None:
+            photo_src = ROOT / data["photo_path"]
+            if not photo_src.exists():
+                print(f"Photo missing: {photo_src}", file=sys.stderr)
+                sys.exit(1)
+            cropped = prepare_photo(photo_src, CROPPED_PHOTO)
 
-    build_html_and_pdf(data, cropped, HTML_OUT, PDF_OUT)
-    print(f"Generated PDF:  {PDF_OUT} ({PDF_OUT.stat().st_size} bytes)")
+        v["docx_out"].parent.mkdir(parents=True, exist_ok=True)
+        build_docx(data, cropped, v["docx_out"])
+        build_html_and_pdf(data, cropped, v["html_out"], v["pdf_out"])
+        verify_pdf(v["pdf_out"], v["label"])
 
-    verify_pdf(PDF_OUT)
-
-    # Sync final downloadable files into public/ for direct website downloads
-    shutil.copy2(PDF_OUT, PUBLIC_DIR / PDF_OUT.name)
-    shutil.copy2(DOCX_OUT, PUBLIC_DIR / DOCX_OUT.name)
-    print(f"Copied final PDF & DOCX into {PUBLIC_DIR}")
+        if v["sync_to_website"]:
+            shutil.copy2(v["pdf_out"], PUBLIC_DIR / "Md_Daud_Ibrahim_CV.pdf")
+            shutil.copy2(v["docx_out"], PUBLIC_DIR / "Md_Daud_Ibrahim_CV.docx")
+            print(f"[{v['label'].upper()}] Synced public PDF & DOCX to {PUBLIC_DIR}")
 
 
 if __name__ == "__main__":
