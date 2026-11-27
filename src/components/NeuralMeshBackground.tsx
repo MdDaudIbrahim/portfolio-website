@@ -183,16 +183,16 @@ const NeuralMeshBackground = memo(() => {
         }
       }
 
-      // Soft white radial aura on canvas to illuminate nearby blurred neural nodes
+      // Whisper-soft radial aura on canvas to subtly wake nearby blurred neural nodes
       if (finePointer && pointer.active) {
         const sx = pointer.smoothX > -1000 ? pointer.smoothX : pointer.x;
         const sy = pointer.smoothY > -1000 ? pointer.smoothY : pointer.y;
-        const spot = ctx.createRadialGradient(sx, sy, 0, sx, sy, 290);
-        spot.addColorStop(0, `rgba(${ink}, ${isDark ? 0.055 : 0.032})`);
-        spot.addColorStop(0.5, `rgba(${ink}, ${isDark ? 0.02 : 0.01})`);
+        const spot = ctx.createRadialGradient(sx, sy, 0, sx, sy, 250);
+        spot.addColorStop(0, `rgba(${ink}, ${isDark ? 0.02 : 0.014})`);
+        spot.addColorStop(0.55, `rgba(${ink}, ${isDark ? 0.007 : 0.005})`);
         spot.addColorStop(1, `rgba(${ink}, 0)`);
         ctx.fillStyle = spot;
-        ctx.fillRect(sx - 290, sy - 290, 580, 580);
+        ctx.fillRect(sx - 250, sy - 250, 500, 500);
       }
 
       const renderPos: Array<{ x: number; y: number; focus: number }> = new Array(nodes.length);
@@ -470,7 +470,7 @@ const NeuralMeshBackground = memo(() => {
           opacity: 0.42,
         }}
       />
-      {/* Interactive cursor spotlight (pure white in Dark, warm editorial tint in Light) */}
+      {/* Interactive cursor spotlight (subtle sheen in Dark, delicate crimson tint in Light) */}
       <div
         ref={spotlightRef}
         className="fixed top-0 left-0 w-[540px] h-[540px] rounded-full pointer-events-none will-change-transform transition-opacity duration-300"
@@ -478,8 +478,8 @@ const NeuralMeshBackground = memo(() => {
           opacity: 0,
           background:
             theme === 'dark'
-              ? 'radial-gradient(circle, rgba(255,255,255,0.125) 0%, rgba(255,255,255,0.06) 30%, rgba(255,255,255,0.018) 58%, rgba(255,255,255,0) 76%)'
-              : 'radial-gradient(circle, rgba(var(--accent-rgb), 0.11) 0%, rgba(var(--accent-rgb), 0.045) 34%, rgba(var(--accent-rgb), 0) 72%)',
+              ? 'radial-gradient(circle, rgba(255,255,255,0.052) 0%, rgba(255,255,255,0.022) 32%, rgba(255,255,255,0.006) 58%, rgba(255,255,255,0) 76%)'
+              : 'radial-gradient(circle, rgba(var(--accent-rgb), 0.048) 0%, rgba(var(--accent-rgb), 0.018) 34%, rgba(var(--accent-rgb), 0) 70%)',
         }}
       />
     </div>
