@@ -1,4 +1,4 @@
-import { useEffect, useState, memo } from 'react';
+import { useEffect, useRef, useState, memo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -15,6 +15,14 @@ import {
   Phone,
   Printer,
 } from 'lucide-react';
+import {
+  DEFAULT_CV_DOCX_URL,
+  DEFAULT_CV_PDF_URL,
+  DEFAULT_CV_PRINT_HTML_URL,
+  getActiveCV,
+  triggerFileDownload,
+  type ActiveCVInfo,
+} from '../services/cvService';
 
 const SKILL_GROUPS = [
   {
@@ -124,10 +132,112 @@ const HIGHLIGHTED_PROJECTS = [
 
 const Resume = memo(() => {
   const [copied, setCopied] = useState(false);
+  const [printing, setPrinting] = useState(false);
+  const [downloading, setDownloading] = useState<'pdf' | 'docx' | null>(null);
+  const [cvInfo, setCvInfo] = useState<ActiveCVInfo>({
+    pdfUrl: DEFAULT_CV_PDF_URL,
+    pdfFileName: 'Md_Daud_Ibrahim_CV.pdf',
+    pdfUpdatedAt: null,
+    isCustomPdf: false,
+    docxUrl: DEFAULT_CV_DOCX_URL,
+    docxFileName: 'Md_Daud_Ibrahim_CV.docx',
+    docxUpdatedAt: null,
+    isCustomDocx: false,
+  });
+  const printFrameRef = useRef<HTMLIFrameElement | null>(null);
+  const printBlobUrlRef = useRef<string | null>(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    let active = true;
+    getActiveCV().then((info) => {
+      if (active) setCvInfo(info);
+    });
+    return () => {
+      active = false;
+      if (printFrameRef.current && printFrameRef.current.parentNode) {
+        printFrameRef.current.parentNode.removeChild(printFrameRef.current);
+        printFrameRef.current = null;
+      }
+      if (printBlobUrlRef.current) {
+        URL.revokeObjectURL(printBlobUrlRef.current);
+        printBlobUrlRef.current = null;
+      }
+    };
   }, []);
+
+  const handleDownload = async (kind: 'pdf' | 'docx') => {
+    if (downloading) return;
+    setDownloading(kind);
+    try {
+      if (kind === 'pdf') {
+        await triggerFileDownload(cvInfo.pdfUrl, cvInfo.pdfFileName);
+      } else {
+        await triggerFileDownload(cvInfo.docxUrl, cvInfo.docxFileName);
+      }
+    } finally {
+      setDownloading(null);
+    }
+  };
+
+  const handlePrintCV = async () => {
+    if (printing) return;
+    setPrinting(true);
+
+    try {
+      if (printFrameRef.current && printFrameRef.current.parentNode) {
+        printFrameRef.current.parentNode.removeChild(printFrameRef.current);
+      }
+      if (printBlobUrlRef.current) {
+        URL.revokeObjectURL(printBlobUrlRef.current);
+        printBlobUrlRef.current = null;
+      }
+
+      // If Admin uploaded a custom PDF, fetch it as a same-origin Blob so printing prints the exact uploaded PDF;
+      // otherwise print the pixel-identical built-in ATS CV HTML template.
+      let srcUrl = DEFAULT_CV_PRINT_HTML_URL;
+      if (cvInfo.isCustomPdf) {
+        const res = await fetch(cvInfo.pdfUrl);
+        if (!res.ok) throw new Error('Could not fetch uploaded CV PDF');
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        printBlobUrlRef.current = blobUrl;
+        srcUrl = blobUrl;
+      }
+
+      const iframe = document.createElement('iframe');
+      iframe.style.position = 'fixed';
+      iframe.style.right = '0';
+      iframe.style.bottom = '0';
+      iframe.style.width = '0';
+      iframe.style.height = '0';
+      iframe.style.border = '0';
+      iframe.style.visibility = 'hidden';
+      iframe.title = 'Print Md. Daud Ibrahim CV';
+      iframe.src = srcUrl;
+
+      iframe.onload = () => {
+        setPrinting(false);
+        try {
+          iframe.contentWindow?.focus();
+          iframe.contentWindow?.print();
+        } catch {
+          window.open(cvInfo.pdfUrl, '_blank', 'noopener,noreferrer');
+        }
+      };
+
+      iframe.onerror = () => {
+        setPrinting(false);
+        window.open(cvInfo.pdfUrl, '_blank', 'noopener,noreferrer');
+      };
+
+      printFrameRef.current = iframe;
+      document.body.appendChild(iframe);
+    } catch {
+      setPrinting(false);
+      window.open(cvInfo.pdfUrl, '_blank', 'noopener,noreferrer');
+    }
+  };
 
   const copyEmail = async () => {
     try {
@@ -153,30 +263,33 @@ const Resume = memo(() => {
           </Link>
 
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
-            <a
-              href="/Md_Daud_Ibrahim_CV.pdf"
-              download="Md_Daud_Ibrahim_CV.pdf"
-              className="col-span-2 sm:col-span-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg btn-primary text-xs font-medium"
+            <button
+              type="button"
+              onClick={() => handleDownload('pdf')}
+              disabled={downloading !== null}
+              className="col-span-2 sm:col-span-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg btn-primary text-xs font-medium disabled:opacity-60"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Download ATS CV (PDF)</span>
-            </a>
-
-            <a
-              href="/Md_Daud_Ibrahim_CV.docx"
-              download="Md_Daud_Ibrahim_CV.docx"
-              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-subtle bg-surface hover:bg-surface-hover hover:border-strong text-xs font-mono text-fg transition-colors"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span>DOCX</span>
-            </a>
+              <span>{downloading === 'pdf' ? 'Downloading...' : 'Download ATS CV (PDF)'}</span>
+            </button>
 
             <button
-              onClick={() => window.print()}
-              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-subtle bg-surface hover:bg-surface-hover hover:border-strong text-xs font-mono text-fg transition-colors"
+              type="button"
+              onClick={() => handleDownload('docx')}
+              disabled={downloading !== null}
+              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-subtle bg-surface hover:bg-surface-hover hover:border-strong text-xs font-mono text-fg transition-colors disabled:opacity-60"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>{downloading === 'docx' ? 'Saving...' : 'DOCX'}</span>
+            </button>
+
+            <button
+              onClick={handlePrintCV}
+              disabled={printing}
+              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-subtle bg-surface hover:bg-surface-hover hover:border-strong text-xs font-mono text-fg transition-colors disabled:opacity-60"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>Print</span>
+              <span>{printing ? 'Preparing...' : 'Print CV'}</span>
             </button>
 
             <button

@@ -13,10 +13,22 @@ import {
   Copy,
   ExternalLink,
   Image as ImageIcon,
+  Upload,
+  Download,
+  RotateCcw,
+  CheckCircle2,
+  AlertCircle,
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useNavigate, Link } from 'react-router-dom';
 import ProjectModal from './admin/ProjectModal';
+import {
+  getActiveCV,
+  resetCVToDefault,
+  triggerFileDownload,
+  uploadCVFile,
+  type ActiveCVInfo,
+} from '../services/cvService';
 
 interface Project {
   id: number;
@@ -50,10 +62,15 @@ interface ContactMessage {
 
 const AdminPanel = () => {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<'projects' | 'blogs' | 'messages'>('projects');
+  const [activeTab, setActiveTab] = useState<'projects' | 'blogs' | 'messages' | 'cv'>('projects');
   const [projects, setProjects] = useState<Project[]>([]);
   const [blogs, setBlogs] = useState<Blog[]>([]);
   const [messages, setMessages] = useState<ContactMessage[]>([]);
+  const [cvInfo, setCvInfo] = useState<ActiveCVInfo | null>(null);
+  const [cvUploading, setCvUploading] = useState<'pdf' | 'docx' | null>(null);
+  const [cvFeedback, setCvFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(
+    null
+  );
   const [loading, setLoading] = useState(true);
   const [editingProject, setEditingProject] = useState<Partial<Project> | null>(null);
   const [editingBlog, setEditingBlog] = useState<Partial<Blog> | null>(null);
@@ -105,15 +122,17 @@ const AdminPanel = () => {
 
   const fetchData = useCallback(async () => {
     try {
-      const [projectsData, blogsData, messagesData] = await Promise.all([
+      const [projectsData, blogsData, messagesData, activeCv] = await Promise.all([
         supabase.from('projects').select('*').order('created_at', { ascending: false }),
         supabase.from('blogs').select('*').order('created_at', { ascending: false }),
         supabase.from('contact_messages').select('*').order('created_at', { ascending: false }),
+        getActiveCV(),
       ]);
 
       if (projectsData.data) setProjects(projectsData.data);
       if (blogsData.data) setBlogs(blogsData.data);
       if (messagesData.data) setMessages(messagesData.data);
+      setCvInfo(activeCv);
     } catch (error) {
       console.error('Error fetching admin data:', error);
     } finally {
@@ -205,6 +224,50 @@ const AdminPanel = () => {
     }
   }, []);
 
+  const handleUploadCV = async (e: React.ChangeEvent<HTMLInputElement>, kind: 'pdf' | 'docx') => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    setCvUploading(kind);
+    setCvFeedback(null);
+    try {
+      const updated = await uploadCVFile(file, kind);
+      setCvInfo(updated);
+      setCvFeedback({
+        type: 'success',
+        text: `Uploaded "${file.name}"! Visitors clicking Download ATS CV on the main website will now automatically receive this file.`,
+      });
+    } catch (err) {
+      setCvFeedback({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Failed to upload CV.',
+      });
+    } finally {
+      setCvUploading(null);
+    }
+  };
+
+  const handleResetCV = async (kind: 'pdf' | 'docx') => {
+    if (!window.confirm(`Revert ${kind.toUpperCase()} download back to the built-in default CV?`)) {
+      return;
+    }
+    setCvFeedback(null);
+    try {
+      const updated = await resetCVToDefault(kind);
+      setCvInfo(updated);
+      setCvFeedback({
+        type: 'success',
+        text: `Reverted ${kind.toUpperCase()} back to the built-in default CV.`,
+      });
+    } catch (err) {
+      setCvFeedback({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Failed to reset CV.',
+      });
+    }
+  };
+
   if (authChecking) {
     return (
       <div className="min-h-screen bg-bg text-fg flex items-center justify-center">
@@ -251,11 +314,12 @@ const AdminPanel = () => {
         </header>
 
         {/* Tabs */}
-        <div className="inline-flex rounded-lg border border-subtle bg-surface p-1">
+        <div className="inline-flex flex-wrap rounded-lg border border-subtle bg-surface p-1">
           {[
             { id: 'projects' as const, label: 'Projects', icon: Layout, count: projects.length },
             { id: 'blogs' as const, label: 'Writing', icon: FileText, count: blogs.length },
             { id: 'messages' as const, label: 'Messages', icon: Mail, count: messages.length },
+            { id: 'cv' as const, label: 'Upload CV', icon: Upload, count: null },
           ].map(({ id, label, icon: Icon, count }) => (
             <button
               key={id}
@@ -266,7 +330,7 @@ const AdminPanel = () => {
             >
               <Icon className="w-3.5 h-3.5" />
               <span>{label}</span>
-              <span className="opacity-70">({count})</span>
+              {count !== null && <span className="opacity-70">({count})</span>}
             </button>
           ))}
         </div>
@@ -402,7 +466,7 @@ const AdminPanel = () => {
                 ))}
               </div>
             </div>
-          ) : (
+          ) : activeTab === 'messages' ? (
             <div className="space-y-4">
               <h2 className="font-display text-lg font-semibold">Inbox Messages</h2>
               {messages.length === 0 ? (
@@ -437,6 +501,191 @@ const AdminPanel = () => {
                   ))}
                 </div>
               )}
+            </div>
+          ) : (
+            <div className="space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-subtle">
+                <div>
+                  <h2 className="font-display text-lg font-semibold">CV File Manager</h2>
+                  <p className="text-xs text-fg-muted mt-0.5">
+                    Upload a new PDF (or DOCX) here—the main website&apos;s{' '}
+                    <span className="font-mono text-fg">/cv</span> Download &amp; Print buttons will
+                    automatically serve your latest uploaded file from Supabase.
+                  </p>
+                </div>
+                <Link
+                  to="/cv"
+                  target="_blank"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-subtle bg-bg hover:bg-surface-hover text-xs font-mono text-fg w-fit"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>Open /cv</span>
+                </Link>
+              </div>
+
+              {cvFeedback && (
+                <div
+                  className={`flex items-start gap-2.5 p-3.5 rounded-xl border text-xs ${
+                    cvFeedback.type === 'success'
+                      ? 'border-emerald-500/30 bg-emerald-500/10 text-fg'
+                      : 'border-red-500/30 bg-red-500/10 text-fg'
+                  }`}
+                >
+                  {cvFeedback.type === 'success' ? (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                  ) : (
+                    <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                  )}
+                  <span className="leading-relaxed">{cvFeedback.text}</span>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* PDF Upload Card */}
+                <div className="rounded-xl border border-subtle bg-bg p-5 space-y-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-muted">
+                        Primary Download · PDF
+                      </div>
+                      <h3 className="font-display text-base font-semibold text-fg mt-1">
+                        {cvInfo?.pdfFileName || 'Md_Daud_Ibrahim_CV.pdf'}
+                      </h3>
+                      <p className="font-mono text-[11px] text-fg-muted mt-1">
+                        {cvInfo?.isCustomPdf
+                          ? `Custom Supabase PDF · Updated ${
+                              cvInfo.pdfUpdatedAt
+                                ? new Date(cvInfo.pdfUpdatedAt).toLocaleString()
+                                : 'recently'
+                            }`
+                          : 'Using built-in default ATS PDF'}
+                      </p>
+                    </div>
+                    <span
+                      className={`px-2 py-0.5 rounded font-mono text-[10px] border ${
+                        cvInfo?.isCustomPdf
+                          ? 'border-emerald-500/40 text-emerald-500'
+                          : 'border-subtle text-fg-muted'
+                      }`}
+                    >
+                      {cvInfo?.isCustomPdf ? 'Database' : 'Default'}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <label className="cursor-pointer min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-fg text-bg text-xs font-medium hover:opacity-85 transition-opacity">
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>{cvUploading === 'pdf' ? 'Uploading PDF...' : 'Upload the CV (PDF)'}</span>
+                      <input
+                        type="file"
+                        accept=".pdf,application/pdf"
+                        disabled={cvUploading !== null}
+                        onChange={(e) => handleUploadCV(e, 'pdf')}
+                        className="sr-only"
+                      />
+                    </label>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        cvInfo && triggerFileDownload(cvInfo.pdfUrl, cvInfo.pdfFileName)
+                      }
+                      className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-subtle bg-surface hover:bg-surface-hover text-xs font-mono text-fg"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Test Download</span>
+                    </button>
+
+                    {cvInfo?.isCustomPdf && (
+                      <button
+                        type="button"
+                        onClick={() => handleResetCV('pdf')}
+                        className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-subtle bg-surface hover:bg-surface-hover text-xs font-mono text-fg-muted hover:text-fg"
+                        title="Revert to built-in default PDF"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                        <span>Reset</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Optional DOCX Upload Card */}
+                <div className="rounded-xl border border-subtle bg-bg p-5 space-y-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-muted">
+                        Editable Copy · Word DOCX
+                      </div>
+                      <h3 className="font-display text-base font-semibold text-fg mt-1">
+                        {cvInfo?.docxFileName || 'Md_Daud_Ibrahim_CV.docx'}
+                      </h3>
+                      <p className="font-mono text-[11px] text-fg-muted mt-1">
+                        {cvInfo?.isCustomDocx
+                          ? `Custom Supabase DOCX · Updated ${
+                              cvInfo.docxUpdatedAt
+                                ? new Date(cvInfo.docxUpdatedAt).toLocaleString()
+                                : 'recently'
+                            }`
+                          : 'Using built-in default ATS DOCX'}
+                      </p>
+                    </div>
+                    <span
+                      className={`px-2 py-0.5 rounded font-mono text-[10px] border ${
+                        cvInfo?.isCustomDocx
+                          ? 'border-emerald-500/40 text-emerald-500'
+                          : 'border-subtle text-fg-muted'
+                      }`}
+                    >
+                      {cvInfo?.isCustomDocx ? 'Database' : 'Default'}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <label className="cursor-pointer min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-subtle bg-surface hover:bg-surface-hover text-xs font-medium text-fg transition-colors">
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>{cvUploading === 'docx' ? 'Uploading DOCX...' : 'Upload DOCX'}</span>
+                      <input
+                        type="file"
+                        accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                        disabled={cvUploading !== null}
+                        onChange={(e) => handleUploadCV(e, 'docx')}
+                        className="sr-only"
+                      />
+                    </label>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        cvInfo && triggerFileDownload(cvInfo.docxUrl, cvInfo.docxFileName)
+                      }
+                      className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-subtle bg-surface hover:bg-surface-hover text-xs font-mono text-fg"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Test Download</span>
+                    </button>
+
+                    {cvInfo?.isCustomDocx && (
+                      <button
+                        type="button"
+                        onClick={() => handleResetCV('docx')}
+                        className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-subtle bg-surface hover:bg-surface-hover text-xs font-mono text-fg-muted hover:text-fg"
+                        title="Revert to built-in default DOCX"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                        <span>Reset</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-xs font-mono text-fg-muted leading-relaxed">
+                Note: Before your first upload, run the updated{' '}
+                <code className="text-fg">supabase/migrations/setup.sql</code> once in your Supabase
+                SQL Editor to create the <code className="text-fg">site_settings</code> table and{' '}
+                <code className="text-fg">documents</code> storage bucket.
+              </p>
             </div>
           )}
         </div>

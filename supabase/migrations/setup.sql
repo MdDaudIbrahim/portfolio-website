@@ -8,9 +8,10 @@
 --       1. public.projects
 --       2. public.blogs
 --       3. public.contact_messages
---       4. updated_at triggers & indexes
---       5. Row Level Security (RLS) policies & grants
---       6. Public `images` Storage bucket & policies (10MB limit)
+--       4. public.site_settings (dynamic CV download URLs & site config)
+--       5. updated_at triggers & indexes
+--       6. Row Level Security (RLS) policies & grants
+--       7. Public `images` (10MB) & `documents` (15MB PDF/DOCX) Storage buckets & policies
 --
 -- How to use:
 --   Open Supabase Dashboard -> SQL Editor -> New Query -> Paste all -> Run.
@@ -49,6 +50,12 @@ CREATE TABLE IF NOT EXISTS public.contact_messages (
   created_at timestamptz NOT NULL DEFAULT timezone('utc'::text, now())
 );
 
+CREATE TABLE IF NOT EXISTS public.site_settings (
+  key text PRIMARY KEY,
+  value text,
+  updated_at timestamptz NOT NULL DEFAULT timezone('utc'::text, now())
+);
+
 -- Ensure optional columns exist on pre-existing databases
 ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS tags text[] DEFAULT '{}'::text[];
 ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS demo_link text;
@@ -84,6 +91,12 @@ CREATE TRIGGER trg_blogs_updated_at
   FOR EACH ROW
   EXECUTE FUNCTION public.set_updated_at();
 
+DROP TRIGGER IF EXISTS trg_site_settings_updated_at ON public.site_settings;
+CREATE TRIGGER trg_site_settings_updated_at
+  BEFORE UPDATE ON public.site_settings
+  FOR EACH ROW
+  EXECUTE FUNCTION public.set_updated_at();
+
 -- 3. INDEXES -----------------------------------------------------------------
 
 CREATE INDEX IF NOT EXISTS projects_created_at_idx ON public.projects (created_at DESC);
@@ -96,8 +109,9 @@ CREATE INDEX IF NOT EXISTS contact_messages_created_at_idx ON public.contact_mes
 ALTER TABLE public.projects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.blogs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.contact_messages ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
 
--- Clear any legacy conflicting policies on these 3 tables
+-- Clear any legacy conflicting policies on these 4 tables
 DO $$
 DECLARE
   pol record;
@@ -106,7 +120,7 @@ BEGIN
     SELECT tablename, policyname
     FROM pg_policies
     WHERE schemaname = 'public'
-      AND tablename IN ('projects', 'blogs', 'contact_messages')
+      AND tablename IN ('projects', 'blogs', 'contact_messages', 'site_settings')
   LOOP
     EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', pol.policyname, pol.tablename);
   END LOOP;
@@ -134,11 +148,19 @@ CREATE POLICY "portfolio_contact_messages_all"
   USING (true)
   WITH CHECK (true);
 
+CREATE POLICY "portfolio_site_settings_all"
+  ON public.site_settings
+  FOR ALL
+  TO anon, authenticated
+  USING (true)
+  WITH CHECK (true);
+
 -- Table & sequence privileges
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.projects TO anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.blogs TO anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.contact_messages TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.site_settings TO anon, authenticated;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
 
 -- 5. STORAGE BUCKET (`images`) & POLICIES ------------------------------------
@@ -249,6 +271,74 @@ BEGIN
   END IF;
 END $$;
 
+-- 5B. STORAGE BUCKET (`documents` for CV PDF / DOCX uploads) & POLICIES -------
+
+INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+VALUES (
+  'documents',
+  'documents',
+  true,
+  15728640, -- 15 MB
+  ARRAY[
+    'application/pdf',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    'application/msword'
+  ]
+)
+ON CONFLICT (id) DO UPDATE
+SET
+  public = true,
+  file_size_limit = EXCLUDED.file_size_limit,
+  allowed_mime_types = EXCLUDED.allowed_mime_types;
+
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'storage' AND tablename = 'objects' AND policyname = 'portfolio_documents_select'
+  ) THEN
+    CREATE POLICY "portfolio_documents_select"
+      ON storage.objects
+      FOR SELECT
+      TO public
+      USING (bucket_id = 'documents');
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'storage' AND tablename = 'objects' AND policyname = 'portfolio_documents_insert'
+  ) THEN
+    CREATE POLICY "portfolio_documents_insert"
+      ON storage.objects
+      FOR INSERT
+      TO anon, authenticated
+      WITH CHECK (bucket_id = 'documents');
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'storage' AND tablename = 'objects' AND policyname = 'portfolio_documents_update'
+  ) THEN
+    CREATE POLICY "portfolio_documents_update"
+      ON storage.objects
+      FOR UPDATE
+      TO anon, authenticated
+      USING (bucket_id = 'documents')
+      WITH CHECK (bucket_id = 'documents');
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'storage' AND tablename = 'objects' AND policyname = 'portfolio_documents_delete'
+  ) THEN
+    CREATE POLICY "portfolio_documents_delete"
+      ON storage.objects
+      FOR DELETE
+      TO anon, authenticated
+      USING (bucket_id = 'documents');
+  END IF;
+END $$;
+
 -- 6. VERIFICATION SUMMARY ----------------------------------------------------
 
 SELECT
@@ -256,4 +346,5 @@ SELECT
   (SELECT count(*) FROM public.projects) AS projects_count,
   (SELECT count(*) FROM public.blogs) AS blogs_count,
   (SELECT count(*) FROM public.contact_messages) AS messages_count,
-  (SELECT public FROM storage.buckets WHERE id = 'images') AS images_bucket_is_public;
+  (SELECT public FROM storage.buckets WHERE id = 'images') AS images_bucket_is_public,
+  (SELECT public FROM storage.buckets WHERE id = 'documents') AS documents_bucket_is_public;

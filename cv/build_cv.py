@@ -873,7 +873,9 @@ def main():
                 shutil.copy2(v["pdf_out"], PUBLIC_DIR / "Md_Daud_Ibrahim_CV.pdf")
             if docx_ok:
                 shutil.copy2(v["docx_out"], PUBLIC_DIR / "Md_Daud_Ibrahim_CV.docx")
-            print(f"[{v['label'].upper()}] Synced public CV files to {PUBLIC_DIR}")
+            if v["html_out"].exists():
+                shutil.copy2(v["html_out"], PUBLIC_DIR / "Md_Daud_Ibrahim_CV.html")
+            print(f"[{v['label'].upper()}] Synced public CV files (PDF, DOCX, Print HTML) to {PUBLIC_DIR}")
 
 
 if __name__ == "__main__":
