@@ -27,6 +27,7 @@ interface SynapsePulse {
  */
 const NeuralMeshBackground = memo(() => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const spotlightRef = useRef<HTMLDivElement>(null);
   const { theme } = useTheme();
   const themeRef = useRef(theme);
 
@@ -52,6 +53,8 @@ const NeuralMeshBackground = memo(() => {
     const pointer = {
       x: -9999,
       y: -9999,
+      smoothX: -9999,
+      smoothY: -9999,
       active: false,
     };
 
@@ -161,21 +164,33 @@ const NeuralMeshBackground = memo(() => {
 
       smoothScrollY += (targetScrollY - smoothScrollY) * 0.07;
 
-      // Whisper-soft cursor atmospheric glow
+      // Smoothly ease cursor spotlight position (GPU transform, zero React re-renders)
+      if (finePointer && spotlightRef.current) {
+        if (pointer.active) {
+          if (pointer.smoothX < -1000) {
+            pointer.smoothX = pointer.x;
+            pointer.smoothY = pointer.y;
+          } else {
+            pointer.smoothX += (pointer.x - pointer.smoothX) * 0.14;
+            pointer.smoothY += (pointer.y - pointer.smoothY) * 0.14;
+          }
+          spotlightRef.current.style.transform = `translate3d(${pointer.smoothX - 270}px, ${pointer.smoothY - 270}px, 0)`;
+          spotlightRef.current.style.opacity = '1';
+        } else {
+          spotlightRef.current.style.opacity = '0';
+        }
+      }
+
+      // Soft white radial aura on canvas to illuminate nearby blurred neural nodes
       if (finePointer && pointer.active) {
-        const spot = ctx.createRadialGradient(
-          pointer.x,
-          pointer.y,
-          0,
-          pointer.x,
-          pointer.y,
-          260
-        );
-        spot.addColorStop(0, `rgba(${ink}, ${isDark ? 0.026 : 0.02})`);
-        spot.addColorStop(0.55, `rgba(${ink}, ${isDark ? 0.009 : 0.006})`);
+        const sx = pointer.smoothX > -1000 ? pointer.smoothX : pointer.x;
+        const sy = pointer.smoothY > -1000 ? pointer.smoothY : pointer.y;
+        const spot = ctx.createRadialGradient(sx, sy, 0, sx, sy, 290);
+        spot.addColorStop(0, `rgba(${ink}, ${isDark ? 0.055 : 0.032})`);
+        spot.addColorStop(0.5, `rgba(${ink}, ${isDark ? 0.02 : 0.01})`);
         spot.addColorStop(1, `rgba(${ink}, 0)`);
         ctx.fillStyle = spot;
-        ctx.fillRect(pointer.x - 260, pointer.y - 260, 520, 520);
+        ctx.fillRect(sx - 290, sy - 290, 580, 580);
       }
 
       const renderPos: Array<{ x: number; y: number; focus: number }> = new Array(nodes.length);
@@ -345,7 +360,7 @@ const NeuralMeshBackground = memo(() => {
         const p = renderPos[i];
         const breathe = animate ? 0.88 + Math.sin(timeSec + n.phase) * 0.12 : 1;
         const baseAlpha = (isDark ? 0.1 + n.z * 0.18 : 0.08 + n.z * 0.15) * breathe;
-        const alpha = Math.min(baseAlpha + p.focus * 0.16 + n.activation * 0.2, 0.42);
+        const alpha = Math.min(baseAlpha + p.focus * 0.25 + n.activation * 0.2, 0.5);
 
         if (n.isHub || n.activation > 0.2) {
           const ringAlpha = n.isHub
@@ -382,6 +397,8 @@ const NeuralMeshBackground = memo(() => {
 
     const onPointerLeave = () => {
       pointer.active = false;
+      pointer.smoothX = -9999;
+      pointer.smoothY = -9999;
     };
 
     const onScroll = () => {
@@ -449,6 +466,18 @@ const NeuralMeshBackground = memo(() => {
           background:
             'radial-gradient(ellipse 64% 58% at 50% 42%, var(--bg) 0%, transparent 72%, var(--bg) 100%)',
           opacity: 0.42,
+        }}
+      />
+      {/* Interactive pure-white cursor spotlight (smoothly follows mouse hover, desktop only) */}
+      <div
+        ref={spotlightRef}
+        className="fixed top-0 left-0 w-[540px] h-[540px] rounded-full pointer-events-none will-change-transform transition-opacity duration-300"
+        style={{
+          opacity: 0,
+          background:
+            theme === 'dark'
+              ? 'radial-gradient(circle, rgba(255,255,255,0.125) 0%, rgba(255,255,255,0.06) 30%, rgba(255,255,255,0.018) 58%, rgba(255,255,255,0) 76%)'
+              : 'radial-gradient(circle, rgba(10,10,10,0.065) 0%, rgba(10,10,10,0.025) 35%, rgba(10,10,10,0) 72%)',
         }}
       />
     </div>
