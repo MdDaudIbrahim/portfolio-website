@@ -154,11 +154,11 @@ const HomePage = memo(() => {
                 </button>
 
                 <Link
-                  to="/resume"
+                  to="/cv"
                   className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg border border-subtle bg-surface hover:bg-surface-hover hover:border-strong text-sm font-medium text-fg transition-colors"
                 >
                   <FileText className="w-4 h-4 text-fg-secondary shrink-0" />
-                  <span>Resume / CV</span>
+                  <span>CV</span>
                 </Link>
 
                 <button

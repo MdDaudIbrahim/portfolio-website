@@ -232,10 +232,10 @@ const Experience = memo(() => {
           }
           rightSlot={
             <Link
-              to="/resume"
+              to="/cv"
               className="min-h-[40px] inline-flex items-center gap-1.5 font-mono text-xs text-fg-secondary hover:text-fg transition-colors w-fit group"
             >
-              <span>Full printable resume</span>
+              <span>Full downloadable CV</span>
               <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </Link>
           }

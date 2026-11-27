@@ -127,14 +127,14 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose }) => {
         },
       },
       {
-        id: 'resume',
-        label: 'Resume / CV (Print PDF)',
+        id: 'cv',
+        label: 'CV (Download PDF / DOCX)',
         group: 'Navigate',
-        keywords: 'cv download pdf hire',
+        keywords: 'cv resume download pdf docx hire',
         icon: FileBadge,
         action: () => {
           onClose();
-          navigate('/resume');
+          navigate('/cv');
         },
       },
       {

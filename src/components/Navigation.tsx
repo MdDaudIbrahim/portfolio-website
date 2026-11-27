@@ -152,15 +152,15 @@ const Navigation: React.FC<NavigationProps> = ({ onOpenCommandPalette }) => {
           {/* Right Controls (44px mobile touch targets) */}
           <div className="flex items-center gap-2">
             <Link
-              to="/resume"
+              to="/cv"
               className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border transition-colors ${
-                location.pathname === '/resume'
+                location.pathname === '/cv' || location.pathname === '/resume'
                   ? 'btn-primary border-transparent'
                   : 'border-subtle bg-surface text-fg hover:border-strong hover:bg-surface-hover'
               }`}
             >
               <FileText className="w-3.5 h-3.5" />
-              <span>Resume</span>
+              <span>CV</span>
               <ArrowUpRight className="w-3 h-3 opacity-60" />
             </Link>
 
@@ -219,12 +219,12 @@ const Navigation: React.FC<NavigationProps> = ({ onOpenCommandPalette }) => {
 
             <div className="pt-4 mt-3 border-t border-subtle flex items-center gap-2.5">
               <Link
-                to="/resume"
+                to="/cv"
                 onClick={() => setIsMenuOpen(false)}
                 className="flex-1 min-h-[46px] inline-flex items-center justify-center gap-2 px-4 rounded-lg btn-primary text-sm font-medium"
               >
                 <FileText className="w-4 h-4" />
-                <span>Resume / CV</span>
+                <span>CV</span>
               </Link>
               <button
                 onClick={() => {

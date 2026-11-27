@@ -117,10 +117,10 @@ const Footer = memo(() => {
             <ul className="space-y-0.5 text-sm text-fg-secondary">
               <li>
                 <Link
-                  to="/resume"
+                  to="/cv"
                   className="min-h-[38px] inline-flex items-center hover:text-fg transition-colors"
                 >
-                  Resume / CV
+                  CV
                 </Link>
               </li>
               <li>

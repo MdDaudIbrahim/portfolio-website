@@ -66,10 +66,10 @@ const AboutMe = memo(() => {
 
               <div className="pt-3 border-t border-subtle">
                 <Link
-                  to="/resume"
+                  to="/cv"
                   className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium text-fg hover:opacity-75 transition-opacity group"
                 >
-                  <span>Read full background &amp; printable CV</span>
+                  <span>Read full background &amp; downloadable CV</span>
                   <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </Link>
               </div>

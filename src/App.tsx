@@ -23,6 +23,7 @@ function AppShell() {
   const showNeuralMesh =
     !location.pathname.startsWith('/admin') &&
     !location.pathname.startsWith('/resume') &&
+    !location.pathname.startsWith('/cv') &&
     !location.pathname.startsWith('/login');
 
   useEffect(() => {
@@ -78,6 +79,15 @@ function AppShell() {
               element={
                 <>
                   <BlogPostPage />
+                  <Footer />
+                </>
+              }
+            />
+            <Route
+              path="/cv"
+              element={
+                <>
+                  <Resume />
                   <Footer />
                 </>
               }
