@@ -113,9 +113,13 @@ const Navigation: React.FC<NavigationProps> = ({ onOpenCommandPalette }) => {
             className="min-h-[44px] pr-2 flex items-center gap-2.5 group focus:outline-none"
             aria-label="Daud Ibrahim Home"
           >
-            <span className="w-8 h-8 rounded-md bg-fg text-bg font-mono text-[11px] font-medium flex items-center justify-center tracking-tight group-hover:opacity-85 transition-opacity">
-              DI
-            </span>
+            <img
+              src={theme === 'dark' ? '/assets/logo-mark-dark.png' : '/assets/logo-mark.png'}
+              alt="Daud Ibrahim logo"
+              width={36}
+              height={36}
+              className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0 group-hover:opacity-85 transition-opacity"
+            />
             <span className="font-display font-semibold text-sm tracking-[-0.01em] text-fg">
               Daud Ibrahim
             </span>
@@ -135,7 +139,7 @@ const Navigation: React.FC<NavigationProps> = ({ onOpenCommandPalette }) => {
                   onClick={() => scrollToSection(item.id)}
                   className={`px-2.5 lg:px-3 py-1.5 rounded-md text-[13px] transition-colors whitespace-nowrap ${
                     isActive
-                      ? 'text-fg font-medium bg-surface-hover'
+                      ? 'text-accent font-medium bg-accent-soft'
                       : 'text-fg-muted hover:text-fg'
                   }`}
                 >
@@ -151,7 +155,7 @@ const Navigation: React.FC<NavigationProps> = ({ onOpenCommandPalette }) => {
               to="/resume"
               className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border transition-colors ${
                 location.pathname === '/resume'
-                  ? 'bg-fg text-bg border-transparent'
+                  ? 'btn-primary border-transparent'
                   : 'border-subtle bg-surface text-fg hover:border-strong hover:bg-surface-hover'
               }`}
             >
@@ -173,8 +177,8 @@ const Navigation: React.FC<NavigationProps> = ({ onOpenCommandPalette }) => {
             <button
               onClick={toggleTheme}
               className="w-11 h-11 md:w-9 md:h-9 inline-flex items-center justify-center rounded-lg border border-subtle bg-surface hover:border-strong hover:bg-surface-hover text-fg-secondary hover:text-fg transition-colors"
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-label={theme === 'dark' ? 'Switch to editorial light mode' : 'Switch to monochrome dark mode'}
+              title={theme === 'dark' ? 'Switch to editorial light mode' : 'Switch to monochrome dark mode'}
             >
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -217,7 +221,7 @@ const Navigation: React.FC<NavigationProps> = ({ onOpenCommandPalette }) => {
               <Link
                 to="/resume"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex-1 min-h-[46px] inline-flex items-center justify-center gap-2 px-4 rounded-lg bg-fg text-bg text-sm font-medium"
+                className="flex-1 min-h-[46px] inline-flex items-center justify-center gap-2 px-4 rounded-lg btn-primary text-sm font-medium"
               >
                 <FileText className="w-4 h-4" />
                 <span>Resume / CV</span>

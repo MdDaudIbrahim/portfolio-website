@@ -136,7 +136,7 @@ const ExpandableRow = ({ item, isOpen, onToggle }: ExpandableRowProps) => {
               {item.period}
             </span>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md border border-subtle bg-surface font-mono text-[10px] text-fg-secondary">
-              <Icon className="w-3 h-3 text-fg" />
+              <Icon className="w-3 h-3 text-accent" />
               {item.badge}
             </span>
           </div>

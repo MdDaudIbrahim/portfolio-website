@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUp, Github, Linkedin, Twitter, Facebook } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
 
 const SOCIAL_LINKS = [
   { Icon: Github, href: 'https://github.com/MdDaudIbrahim', label: 'GitHub' },
@@ -13,6 +14,7 @@ const Footer = memo(() => {
   const currentYear = new Date().getFullYear();
   const location = useLocation();
   const navigate = useNavigate();
+  const { theme } = useTheme();
 
   const jumpTo = (id: string) => {
     if (location.pathname !== '/') {
@@ -35,9 +37,13 @@ const Footer = memo(() => {
           {/* Brand Column */}
           <div className="md:col-span-6 space-y-4">
             <div className="flex items-center gap-2.5">
-              <span className="w-7 h-7 rounded-md bg-fg text-bg font-mono text-[11px] font-medium flex items-center justify-center">
-                DI
-              </span>
+              <img
+                src={theme === 'dark' ? '/assets/logo-mark-dark.png' : '/assets/logo-mark.png'}
+                alt="Daud Ibrahim logo"
+                width={32}
+                height={32}
+                className="w-8 h-8 object-contain shrink-0"
+              />
               <span className="font-display font-semibold text-base tracking-tight text-fg">
                 Daud Ibrahim
               </span>

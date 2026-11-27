@@ -30,9 +30,11 @@ const NeuralMeshBackground = memo(() => {
   const spotlightRef = useRef<HTMLDivElement>(null);
   const { theme } = useTheme();
   const themeRef = useRef(theme);
+  const meshInkRef = useRef('255, 255, 255');
 
   useEffect(() => {
     themeRef.current = theme;
+    meshInkRef.current = theme === 'dark' ? '255, 255, 255' : '156, 34, 52';
   }, [theme]);
 
   useEffect(() => {
@@ -156,7 +158,7 @@ const NeuralMeshBackground = memo(() => {
 
     const drawFrame = (timestamp: number, animate: boolean) => {
       const isDark = themeRef.current === 'dark';
-      const ink = isDark ? '255, 255, 255' : '15, 15, 15';
+      const ink = meshInkRef.current;
       const maxDist = width < 768 ? 135 : 175;
       const maxDistSq = maxDist * maxDist;
 
@@ -468,7 +470,7 @@ const NeuralMeshBackground = memo(() => {
           opacity: 0.42,
         }}
       />
-      {/* Interactive pure-white cursor spotlight (smoothly follows mouse hover, desktop only) */}
+      {/* Interactive cursor spotlight (pure white in Dark, warm editorial tint in Light) */}
       <div
         ref={spotlightRef}
         className="fixed top-0 left-0 w-[540px] h-[540px] rounded-full pointer-events-none will-change-transform transition-opacity duration-300"
@@ -477,7 +479,7 @@ const NeuralMeshBackground = memo(() => {
           background:
             theme === 'dark'
               ? 'radial-gradient(circle, rgba(255,255,255,0.125) 0%, rgba(255,255,255,0.06) 30%, rgba(255,255,255,0.018) 58%, rgba(255,255,255,0) 76%)'
-              : 'radial-gradient(circle, rgba(10,10,10,0.065) 0%, rgba(10,10,10,0.025) 35%, rgba(10,10,10,0) 72%)',
+              : 'radial-gradient(circle, rgba(var(--accent-rgb), 0.11) 0%, rgba(var(--accent-rgb), 0.045) 34%, rgba(var(--accent-rgb), 0) 72%)',
         }}
       />
     </div>

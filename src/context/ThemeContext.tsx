@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 
-type Theme = 'dark' | 'light';
+export type Theme = 'dark' | 'light';
 
 interface ThemeContextValue {
   theme: Theme;
@@ -28,14 +28,17 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const root = document.documentElement;
     root.classList.remove('light', 'dark');
     root.classList.add(theme);
+    delete root.dataset.lightPalette;
+
     try {
       localStorage.setItem(STORAGE_KEY, theme);
     } catch {
       // ignore storage errors
     }
+
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#09090b' : '#fafaf8');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#0a0a0a' : '#FAF7F4');
     }
   }, [theme]);
 

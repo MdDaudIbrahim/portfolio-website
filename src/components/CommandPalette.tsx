@@ -166,9 +166,9 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose }) => {
       },
       {
         id: 'theme',
-        label: theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode',
+        label: theme === 'dark' ? 'Switch to Editorial Crimson Light Mode' : 'Switch to Monochrome Dark Mode',
         group: 'Actions',
-        keywords: 'appearance color dark light',
+        keywords: 'appearance color dark light red crimson',
         icon: theme === 'dark' ? Sun : Moon,
         action: () => {
           toggleTheme();

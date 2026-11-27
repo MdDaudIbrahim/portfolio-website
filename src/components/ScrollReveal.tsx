@@ -40,7 +40,7 @@ export const ScrollProgressBar: React.FC = () => {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 h-[2px] bg-fg origin-left z-[60] pointer-events-none no-print"
+      className="fixed top-0 left-0 right-0 h-[2px] bg-accent origin-left z-[60] pointer-events-none no-print"
       aria-hidden="true"
     />
   );
@@ -63,7 +63,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
     <ScrollReveal className="mb-12">
       <div className="flex items-center gap-3 mb-4">
         <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg-muted">
-          {index} — {label}
+          <span className="text-accent font-medium">{index}</span> — {label}
         </span>
         <span className="h-px flex-1 bg-[var(--border)]" aria-hidden="true" />
       </div>

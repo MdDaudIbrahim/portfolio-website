@@ -136,7 +136,7 @@ const AboutMe = memo(() => {
                 <div className="space-y-4">
                   {focusPillars.map(({ icon: Icon, label, value }) => (
                     <div key={label} className="flex items-start gap-3">
-                      <div className="p-2 rounded-lg bg-surface-muted border border-subtle text-fg shrink-0 mt-0.5">
+                      <div className="p-2 rounded-lg bg-accent-soft border border-subtle text-accent shrink-0 mt-0.5">
                         <Icon className="w-3.5 h-3.5" />
                       </div>
                       <div className="min-w-0">

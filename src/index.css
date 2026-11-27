@@ -3,27 +3,35 @@
 @tailwind utilities;
 
 @layer base {
-  /* Warm Architectural Paper — Pure Monochrome Light */
+  /* Editorial Light Mode: Swiss Crimson — Gallery Paper, Jet Ink & Signal Red */
   :root {
-    --bg: #f9f9f7;
+    --bg: #faf7f4;
     --surface: #ffffff;
-    --surface-card: rgba(255, 255, 255, 0.91);
-    --surface-hover: #f2f2ee;
-    --surface-muted: #f4f4f0;
-    --border: rgba(10, 10, 10, 0.1);
-    --border-hover: rgba(10, 10, 10, 0.28);
-    --fg: #0a0a0a;
-    --fg-secondary: #404040;
-    --fg-muted: #737373;
-    --accent: #0a0a0a;
-    --accent-soft: rgba(10, 10, 10, 0.06);
-    --grid-line: rgba(10, 10, 10, 0.045);
-    --nav-bg: rgba(249, 249, 247, 0.94);
-    --nav-bg-top: rgba(249, 249, 247, 0.86);
-    --footer-bg: rgba(249, 249, 247, 0.9);
+    --surface-card: rgba(255, 255, 255, 0.92);
+    --surface-hover: #f4eceb;
+    --surface-muted: #f5efee;
+    --border: rgba(20, 18, 19, 0.11);
+    --border-hover: rgba(199, 31, 55, 0.44);
+    --fg: #141213;
+    --fg-secondary: #464042;
+    --fg-muted: #756b6e;
+    --accent: #c71f37;
+    --accent-soft: rgba(199, 31, 55, 0.09);
+    --accent-rgb: 199, 31, 55;
+    --mesh-ink: 156, 34, 52;
+    --btn-primary-bg: #c71f37;
+    --btn-primary-fg: #ffffff;
+    --btn-primary-shadow: 0 6px 18px -8px rgba(199, 31, 55, 0.52);
+    --card-shadow: 0 1px 2px rgba(20, 18, 19, 0.04), 0 14px 32px -20px rgba(199, 31, 55, 0.14);
+    --hero-wash: radial-gradient(ellipse 72% 58% at 76% 18%, rgba(199, 31, 55, 0.095), transparent 68%),
+      radial-gradient(ellipse 56% 48% at 14% 72%, rgba(20, 18, 19, 0.045), transparent 65%);
+    --grid-line: rgba(156, 34, 52, 0.06);
+    --nav-bg: rgba(250, 247, 244, 0.94);
+    --nav-bg-top: rgba(250, 247, 244, 0.84);
+    --footer-bg: rgba(250, 247, 244, 0.9);
   }
 
-  /* Deep Editorial Ink — Pure Monochrome Dark */
+  /* Deep Editorial Ink — Pure Monochrome Dark (100% untouched B&W obsidian) */
   .dark {
     --bg: #0a0a0a;
     --surface: #111111;
@@ -37,6 +45,13 @@
     --fg-muted: #737373;
     --accent: #fafafa;
     --accent-soft: rgba(255, 255, 255, 0.08);
+    --accent-rgb: 255, 255, 255;
+    --mesh-ink: 255, 255, 255;
+    --btn-primary-bg: #fafafa;
+    --btn-primary-fg: #0a0a0a;
+    --btn-primary-shadow: none;
+    --card-shadow: none;
+    --hero-wash: none;
     --grid-line: rgba(255, 255, 255, 0.035);
     --nav-bg: rgba(10, 10, 10, 0.95);
     --nav-bg-top: rgba(10, 10, 10, 0.86);
@@ -68,32 +83,47 @@
   }
 
   ::selection {
-    background-color: var(--fg);
-    color: var(--bg);
+    background-color: var(--accent);
+    color: var(--btn-primary-fg);
   }
 }
 
-/* Subtle architectural grid for editorial depth (strictly monochrome, zero color cast) */
+/* Subtle architectural grid for editorial depth */
 .bg-editorial-grid {
   background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
-/* Hairline monochrome surface with subtle frost over neural backdrop */
+/* Hairline surface with subtle frost + warm editorial elevation in Light Mode */
 .card-surface {
   background-color: var(--surface-card);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border);
-  transition: border-color 150ms ease, background-color 150ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: var(--card-shadow);
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 220ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .card-surface:hover {
   border-color: var(--border-hover);
 }
 
-/* Editorial serif italic display contrast */
+/* Theme-adaptive primary CTA (Pure white-on-black in Dark, Editorial Crimson in Light) */
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  box-shadow: var(--btn-primary-shadow);
+  transition: opacity 150ms ease, transform 180ms ease, background-color 150ms ease,
+    color 150ms ease, box-shadow 150ms ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+/* Editorial serif italic display contrast — blooms into signature accent in Light Mode */
 .editorial-italic {
   font-family: "Instrument Serif", Georgia, serif;
   font-style: italic;
@@ -103,21 +133,25 @@
   padding-right: 0.08em;
 }
 
-/* GitHub contribution heatmap monochrome levels (explicit rgba for Tailwind v3 compatibility) */
+html.light .editorial-italic {
+  color: var(--accent);
+}
+
+/* GitHub contribution heatmap levels (Editorial Accent ramp in Light, Monochrome in Dark) */
 .contrib-level-0 {
-  background-color: rgba(10, 10, 10, 0.07);
+  background-color: rgba(var(--accent-rgb), 0.08);
 }
 .contrib-level-1 {
-  background-color: rgba(10, 10, 10, 0.25);
+  background-color: rgba(var(--accent-rgb), 0.27);
 }
 .contrib-level-2 {
-  background-color: rgba(10, 10, 10, 0.48);
+  background-color: rgba(var(--accent-rgb), 0.5);
 }
 .contrib-level-3 {
-  background-color: rgba(10, 10, 10, 0.72);
+  background-color: rgba(var(--accent-rgb), 0.74);
 }
 .contrib-level-4 {
-  background-color: rgba(10, 10, 10, 0.96);
+  background-color: rgba(var(--accent-rgb), 0.96);
 }
 
 .dark .contrib-level-0 {
@@ -179,7 +213,7 @@
   }
 }
 
-/* Refined monochrome scrollbar */
+/* Refined scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -199,11 +233,11 @@
 }
 
 :focus-visible {
-  outline: 1.5px solid var(--fg);
+  outline: 1.5px solid var(--accent);
   outline-offset: 3px;
 }
 
-/* Print-ready ATS Resume styles */
+/* Print-ready ATS Resume styles (always strict crisp B&W ink on white paper) */
 @media print {
   @page {
     margin: 0.55in;

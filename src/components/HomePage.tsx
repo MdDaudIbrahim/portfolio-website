@@ -73,7 +73,13 @@ const HomePage = memo(() => {
 
       {/* Editorial Hero */}
       <section className="relative pt-24 pb-16 sm:pt-36 sm:pb-32 overflow-hidden">
-        {/* Monochrome architectural hairline grid */}
+        {/* Sunlit editorial paper wash (active in Light Mode only; none in Dark Mode) */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{ background: 'var(--hero-wash)' }}
+        />
+
+        {/* Architectural hairline grid */}
         <div
           className="absolute inset-0 bg-editorial-grid pointer-events-none"
           style={{
@@ -141,7 +147,7 @@ const HomePage = memo(() => {
               >
                 <button
                   onClick={scrollToProjects}
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg bg-fg text-bg text-sm font-medium hover:opacity-85 transition-opacity"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg btn-primary text-sm font-medium"
                 >
                   <span>Selected Work</span>
                   <ArrowDownRight className="w-4 h-4 shrink-0" />
@@ -219,7 +225,7 @@ const HomePage = memo(() => {
 
                 <div className="pt-3 pb-1 px-1.5 flex items-center justify-between gap-2 font-mono text-[11px] text-fg-muted">
                   <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="w-3 h-3 text-fg" />
+                    <MapPin className="w-3 h-3 text-accent" />
                     Dhaka, BD
                   </span>
                   <span className="tabular-nums">{dhakaTime} BST</span>
