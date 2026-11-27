@@ -1,76 +1,32 @@
-import { memo, useEffect, useState } from 'react';
+import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Compass, Cpu, LineChart, Layers } from 'lucide-react';
-import { supabase } from '../lib/supabase';
 import { ScrollReveal, SectionHeading } from './ScrollReveal';
 
+const FOCUS_PILLARS = [
+  {
+    icon: Layers,
+    label: 'Full-Stack',
+    value: 'React.js, Next.js, TypeScript, Node.js, NestJS, Supabase & Firebase',
+  },
+  {
+    icon: Cpu,
+    label: 'AI / Machine Learning',
+    value: 'Machine Learning, Deep Learning, Data Science, XAI & LLM Integration',
+  },
+  {
+    icon: LineChart,
+    label: 'Data & Visualization',
+    value: 'Data Analysis, EDA, Recharts & operational reporting',
+  },
+  {
+    icon: Compass,
+    label: 'Open To',
+    value: 'Full-Stack, Data Science, Data Analyst & AI/ML Roles',
+  },
+];
+
 const AboutMe = memo(() => {
-  const [counts, setCounts] = useState<{ projects: number | null; blogs: number | null }>({
-    projects: null,
-    blogs: null,
-  });
-
-  useEffect(() => {
-    let active = true;
-    const loadCounts = async () => {
-      try {
-        const [projRes, blogRes] = await Promise.all([
-          supabase.from('projects').select('id', { count: 'exact', head: true }),
-          supabase.from('blogs').select('id', { count: 'exact', head: true }),
-        ]);
-        if (!active) return;
-        setCounts({
-          projects: typeof projRes.count === 'number' ? projRes.count : null,
-          blogs: typeof blogRes.count === 'number' ? blogRes.count : null,
-        });
-      } catch {
-        // Silent fallback
-      }
-    };
-    loadCounts();
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const proofMetrics = [
-    { label: 'Degree', value: 'BSc CSE', detail: 'AIUB · 2022–Present' },
-    { label: 'Work', value: 'Part-Time', detail: 'IT & Reporting · Robi Dist.' },
-    {
-      label: 'Shipped',
-      value: counts.projects !== null ? `${counts.projects}` : '25+',
-      detail: 'Portfolio projects',
-    },
-    {
-      label: 'Writing',
-      value: counts.blogs !== null ? `${counts.blogs}` : '3+',
-      detail: 'Engineering notes',
-    },
-  ];
-
-  const focusPillars = [
-    {
-      icon: Layers,
-      label: 'Full-Stack',
-      value: 'React.js, Next.js, TypeScript, Node.js, NestJS, Supabase & Firebase',
-    },
-    {
-      icon: Cpu,
-      label: 'AI / Machine Learning',
-      value: 'Machine Learning, Deep Learning, Data Science, XAI & LLM Integration',
-    },
-    {
-      icon: LineChart,
-      label: 'Data & Visualization',
-      value: 'Data Analysis, EDA, Recharts & operational reporting',
-    },
-    {
-      icon: Compass,
-      label: 'Open To',
-      value: 'Full-Stack, Data Science, Data Analyst & AI/ML Roles',
-    },
-  ];
-
   return (
     <section id="about" className="py-16 sm:py-24 lg:py-28 border-t border-subtle">
       <div className="max-w-5xl mx-auto px-5 sm:px-6">
@@ -86,7 +42,7 @@ const AboutMe = memo(() => {
           }
         />
 
-        {/* Asymmetric Monochrome Bento */}
+        {/* Asymmetric 2-Card Editorial Bento */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <ScrollReveal className="lg:col-span-7" delay={0.04}>
             <div className="card-surface rounded-2xl p-7 sm:p-8 h-full flex flex-col justify-between gap-6">
@@ -134,7 +90,7 @@ const AboutMe = memo(() => {
                 </div>
 
                 <div className="space-y-4">
-                  {focusPillars.map(({ icon: Icon, label, value }) => (
+                  {FOCUS_PILLARS.map(({ icon: Icon, label, value }) => (
                     <div key={label} className="flex items-start gap-3">
                       <div className="p-2 rounded-lg bg-accent-soft border border-subtle text-accent shrink-0 mt-0.5">
                         <Icon className="w-3.5 h-3.5" />
@@ -151,28 +107,6 @@ const AboutMe = memo(() => {
                   ))}
                 </div>
               </div>
-            </div>
-          </ScrollReveal>
-
-          {/* Metrics Row */}
-          <ScrollReveal className="lg:col-span-12" delay={0.14}>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {proofMetrics.map((metric) => (
-                <div
-                  key={metric.label}
-                  className="card-surface rounded-2xl p-5 flex flex-col justify-between"
-                >
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-muted">
-                    {metric.label}
-                  </span>
-                  <div className="mt-4">
-                    <div className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-fg tabular-nums">
-                      {metric.value}
-                    </div>
-                    <div className="text-xs text-fg-muted mt-1">{metric.detail}</div>
-                  </div>
-                </div>
-              ))}
             </div>
           </ScrollReveal>
         </div>
