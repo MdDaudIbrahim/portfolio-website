@@ -416,7 +416,7 @@ const Resume = memo(() => {
                   </p>
                 </div>
                 <span className="font-mono text-xs text-fg-muted tabular-nums">
-                  2022 — Expected 2027
+                  2022 (Sep) – Expected 2027
                 </span>
               </div>
 

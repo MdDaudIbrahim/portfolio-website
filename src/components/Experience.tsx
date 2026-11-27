@@ -20,7 +20,7 @@ interface BackgroundItem {
 const EDUCATION_ITEMS: BackgroundItem[] = [
   {
     id: 'aiub',
-    period: '2022 — Present',
+    period: '2022 (Sep) – Expected 2027',
     title: 'BSc in Computer Science & Engineering',
     organization: 'American International University-Bangladesh (AIUB)',
     location: 'Kuratoli, Khilkhet, Dhaka',
