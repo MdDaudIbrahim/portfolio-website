@@ -92,7 +92,7 @@ const ProjectsPage = memo(() => {
   const handleClose = useCallback(() => setActiveProject(null), []);
 
   return (
-    <main className="min-h-screen bg-bg text-fg pt-28 pb-24">
+    <main className="min-h-screen text-fg pt-28 pb-24">
       <ScrollProgressBar />
 
       <div className="max-w-5xl mx-auto px-5 sm:px-6">

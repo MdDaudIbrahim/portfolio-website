@@ -68,7 +68,7 @@ const HomePage = memo(() => {
   }, []);
 
   return (
-    <main className="bg-bg text-fg min-h-screen">
+    <main className="text-fg min-h-screen">
       <ScrollProgressBar />
 
       {/* Editorial Hero */}

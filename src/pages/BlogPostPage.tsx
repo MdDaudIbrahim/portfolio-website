@@ -96,7 +96,7 @@ const BlogPostPage: React.FC = () => {
   const shareText = encodeURIComponent(`${blog.title} — by Daud Ibrahim`);
 
   return (
-    <main className="min-h-screen bg-bg text-fg pt-28 pb-24 px-5 sm:px-6">
+    <main className="min-h-screen text-fg pt-28 pb-24 px-5 sm:px-6">
       <ScrollProgressBar />
 
       <article className="max-w-3xl mx-auto">

@@ -26,7 +26,10 @@ const Footer = memo(() => {
   };
 
   return (
-    <footer className="border-t border-subtle bg-bg text-fg no-print">
+    <footer
+      style={{ backgroundColor: 'var(--footer-bg)' }}
+      className="border-t border-subtle backdrop-blur-sm text-fg no-print"
+    >
       <div className="max-w-5xl mx-auto px-5 sm:px-6 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-subtle">
           {/* Brand Column */}

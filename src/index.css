@@ -7,6 +7,7 @@
   :root {
     --bg: #f9f9f7;
     --surface: #ffffff;
+    --surface-card: rgba(255, 255, 255, 0.84);
     --surface-hover: #f2f2ee;
     --surface-muted: #f4f4f0;
     --border: rgba(10, 10, 10, 0.1);
@@ -16,15 +17,17 @@
     --fg-muted: #737373;
     --accent: #0a0a0a;
     --accent-soft: rgba(10, 10, 10, 0.06);
-    --grid-line: rgba(10, 10, 10, 0.05);
+    --grid-line: rgba(10, 10, 10, 0.045);
     --nav-bg: rgba(249, 249, 247, 0.94);
     --nav-bg-top: rgba(249, 249, 247, 0.86);
+    --footer-bg: rgba(249, 249, 247, 0.86);
   }
 
   /* Deep Editorial Ink — Pure Monochrome Dark */
   .dark {
     --bg: #0a0a0a;
     --surface: #111111;
+    --surface-card: rgba(16, 16, 16, 0.82);
     --surface-hover: #181818;
     --surface-muted: #141414;
     --border: rgba(255, 255, 255, 0.09);
@@ -34,9 +37,10 @@
     --fg-muted: #737373;
     --accent: #fafafa;
     --accent-soft: rgba(255, 255, 255, 0.08);
-    --grid-line: rgba(255, 255, 255, 0.04);
+    --grid-line: rgba(255, 255, 255, 0.035);
     --nav-bg: rgba(10, 10, 10, 0.95);
     --nav-bg-top: rgba(10, 10, 10, 0.86);
+    --footer-bg: rgba(10, 10, 10, 0.86);
   }
 
   html {
@@ -76,9 +80,11 @@
   background-size: 64px 64px;
 }
 
-/* Hairline monochrome surface */
+/* Hairline monochrome surface with subtle frost over neural backdrop */
 .card-surface {
-  background-color: var(--surface);
+  background-color: var(--surface-card);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   transition: border-color 150ms ease, background-color 150ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
