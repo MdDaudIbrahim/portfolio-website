@@ -447,36 +447,6 @@ const Resume = memo(() => {
             </div>
           </section>
 
-          {/* Research / Thesis (Public IP-Protected Summary) */}
-          <section className="space-y-3">
-            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-fg-muted pb-2 border-b border-subtle">
-              Research / Thesis
-            </h2>
-
-            <div className="space-y-1.5">
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-                <h3 className="font-display text-base font-semibold text-fg">
-                  Ongoing Undergraduate Thesis — Financial Time-Series &amp; Explainable AI
-                </h3>
-                <span className="font-mono text-xs text-fg-muted shrink-0">
-                  BSc in CSE, AIUB
-                </span>
-              </div>
-              <p className="text-xs font-mono text-fg-muted">
-                Full title &amp; methodology confidential prior to publication (details available upon
-                interview)
-              </p>
-              <p className="text-sm text-fg-secondary leading-relaxed">
-                Researching regime-aware machine learning and explainable AI methods to analyze
-                structural instability in emerging equity markets.
-              </p>
-              <p className="font-mono text-xs text-fg-muted pt-0.5">
-                Technologies &amp; Methods: Python, Machine Learning, Time-Series Modeling, Gradient
-                Boosting, Deep Sequence Models, Explainable AI
-              </p>
-            </div>
-          </section>
-
           {/* Work Experience */}
           <section className="space-y-4">
             <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-fg-muted pb-2 border-b border-subtle">

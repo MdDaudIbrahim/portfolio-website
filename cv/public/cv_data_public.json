@@ -42,12 +42,7 @@
       "details": "GPA: 4.83 / 5.00"
     }
   ],
-  "research": {
-    "title": "Ongoing Undergraduate Thesis — Financial Time-Series & Explainable AI",
-    "status": "BSc in CSE, AIUB · Full title and methodology confidential prior to publication (details available upon interview)",
-    "methods": "Python, Machine Learning, Time-Series Modeling, Gradient Boosting, Deep Sequence Models, Explainable AI",
-    "description": "Researching regime-aware machine learning and explainable AI methods to analyze structural instability in emerging equity markets."
-  },
+  "research": null,
   "experience": [
     {
       "role": "IT Operations & Reporting Associate",

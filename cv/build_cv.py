@@ -315,31 +315,32 @@ def build_docx(data: dict, photo_file: Path, out_path: Path):
             p_e3.paragraph_format.space_after = Pt(2)
             set_run_style(p_e3.add_run(edu["details"]), size=8.9, color=(65, 65, 65))
 
-    # ---- RESEARCH / THESIS ----
-    add_section_heading(doc, "Research / Thesis")
-    res = data["research"]
-    p_r1 = doc.add_paragraph()
-    p_r1.paragraph_format.space_before = Pt(0)
-    p_r1.paragraph_format.space_after = Pt(1.5)
-    p_r1.paragraph_format.keep_with_next = True
-    set_run_style(p_r1.add_run(res["title"]), size=9.6, bold=True, color=(17, 17, 17))
+    # ---- RESEARCH / THESIS (only when present, e.g. Private CV) ----
+    res = data.get("research")
+    if res:
+        add_section_heading(doc, "Research / Thesis")
+        p_r1 = doc.add_paragraph()
+        p_r1.paragraph_format.space_before = Pt(0)
+        p_r1.paragraph_format.space_after = Pt(1.5)
+        p_r1.paragraph_format.keep_with_next = True
+        set_run_style(p_r1.add_run(res["title"]), size=9.6, bold=True, color=(17, 17, 17))
 
-    p_r2 = doc.add_paragraph()
-    p_r2.paragraph_format.space_before = Pt(0)
-    p_r2.paragraph_format.space_after = Pt(2)
-    set_run_style(p_r2.add_run(res["status"]), size=8.9, italic=True, color=(75, 75, 75))
+        p_r2 = doc.add_paragraph()
+        p_r2.paragraph_format.space_before = Pt(0)
+        p_r2.paragraph_format.space_after = Pt(2)
+        set_run_style(p_r2.add_run(res["status"]), size=8.9, italic=True, color=(75, 75, 75))
 
-    p_r3 = doc.add_paragraph()
-    p_r3.paragraph_format.space_before = Pt(0)
-    p_r3.paragraph_format.space_after = Pt(2)
-    p_r3.paragraph_format.line_spacing = 1.14
-    set_run_style(p_r3.add_run(res["description"]), size=9.2, color=(38, 38, 38))
+        p_r3 = doc.add_paragraph()
+        p_r3.paragraph_format.space_before = Pt(0)
+        p_r3.paragraph_format.space_after = Pt(2)
+        p_r3.paragraph_format.line_spacing = 1.14
+        set_run_style(p_r3.add_run(res["description"]), size=9.2, color=(38, 38, 38))
 
-    p_r4 = doc.add_paragraph()
-    p_r4.paragraph_format.space_before = Pt(0)
-    p_r4.paragraph_format.space_after = Pt(2)
-    set_run_style(p_r4.add_run("Technologies & Methods: "), size=9.0, bold=True, color=(30, 30, 30))
-    set_run_style(p_r4.add_run(res["methods"]), size=9.0, color=(55, 55, 55))
+        p_r4 = doc.add_paragraph()
+        p_r4.paragraph_format.space_before = Pt(0)
+        p_r4.paragraph_format.space_after = Pt(2)
+        set_run_style(p_r4.add_run("Technologies & Methods: "), size=9.0, bold=True, color=(30, 30, 30))
+        set_run_style(p_r4.add_run(res["methods"]), size=9.0, color=(55, 55, 55))
 
     # ---- WORK EXPERIENCE ----
     add_section_heading(doc, "Work Experience")
@@ -379,6 +380,16 @@ def build_docx(data: dict, photo_file: Path, out_path: Path):
         set_run_style(ps.add_run(f"{sk['category']}: "), size=9.2, bold=True, color=(20, 20, 20))
         set_run_style(ps.add_run(sk["items"]), size=9.2, color=(45, 45, 45))
 
+    # If no research section (Public CV), place Leadership & Activities on Page 1 for balanced 2-page layout
+    if not res:
+        add_section_heading(doc, "Leadership & Extracurricular Activities")
+        for act in data["activities"]:
+            pa = doc.add_paragraph(style="List Bullet")
+            pa.paragraph_format.space_before = Pt(0)
+            pa.paragraph_format.space_after = Pt(2)
+            pa.paragraph_format.line_spacing = 1.13
+            set_run_style(pa.add_run(act), size=9.2, color=(38, 38, 38))
+
     # ---- PAGE 2: SELECTED PROJECTS ----
     p_brk = doc.add_paragraph()
     p_brk.paragraph_format.space_before = Pt(0)
@@ -413,14 +424,15 @@ def build_docx(data: dict, photo_file: Path, out_path: Path):
         p_p2.paragraph_format.line_spacing = 1.13
         set_run_style(p_p2.add_run(proj["description"]), size=9.0, color=(42, 42, 42))
 
-    # ---- LEADERSHIP & EXTRACURRICULAR ACTIVITIES ----
-    add_section_heading(doc, "Leadership & Extracurricular Activities")
-    for act in data["activities"]:
-        pa = doc.add_paragraph(style="List Bullet")
-        pa.paragraph_format.space_before = Pt(0)
-        pa.paragraph_format.space_after = Pt(2)
-        pa.paragraph_format.line_spacing = 1.13
-        set_run_style(pa.add_run(act), size=9.2, color=(38, 38, 38))
+    # ---- LEADERSHIP & EXTRACURRICULAR ACTIVITIES (on Page 2 when Research is on Page 1) ----
+    if res:
+        add_section_heading(doc, "Leadership & Extracurricular Activities")
+        for act in data["activities"]:
+            pa = doc.add_paragraph(style="List Bullet")
+            pa.paragraph_format.space_before = Pt(0)
+            pa.paragraph_format.space_after = Pt(2)
+            pa.paragraph_format.line_spacing = 1.13
+            set_run_style(pa.add_run(act), size=9.2, color=(38, 38, 38))
 
     doc.save(out_path)
 
@@ -502,7 +514,28 @@ def build_html_and_pdf(data: dict, photo_file: Path, html_path: Path, pdf_path: 
 
     acts_html = "".join(f"<li>{esc(a)}</li>" for a in data["activities"])
 
-    res = data["research"]
+    res = data.get("research")
+    research_section_html = (
+        f"""
+  <section>
+    <h2>Research / Thesis</h2>
+    <div class="research-title">{esc(res["title"])}</div>
+    <div class="research-status">{esc(res["status"])}</div>
+    <p class="research-desc">{esc(res["description"])}</p>
+    <div class="research-methods"><strong>Technologies &amp; Methods:</strong> {esc(res["methods"])}</div>
+  </section>
+"""
+        if res
+        else ""
+    )
+    activities_section_html = f"""
+  <section>
+    <h2>Leadership &amp; Extracurricular Activities</h2>
+    <ul class="bullet-list">{acts_html}</ul>
+  </section>
+"""
+    activities_page1 = "" if res else activities_section_html
+    activities_page2 = activities_section_html if res else ""
 
     doc_html = f"""<!doctype html>
 <html lang="en">
@@ -752,15 +785,7 @@ def build_html_and_pdf(data: dict, photo_file: Path, html_path: Path, pdf_path: 
     <h2>Education</h2>
     {"".join(edu_html)}
   </section>
-
-  <section>
-    <h2>Research / Thesis</h2>
-    <div class="research-title">{esc(res["title"])}</div>
-    <div class="research-status">{esc(res["status"])}</div>
-    <p class="research-desc">{esc(res["description"])}</p>
-    <div class="research-methods"><strong>Technologies &amp; Methods:</strong> {esc(res["methods"])}</div>
-  </section>
-
+{research_section_html}
   <section>
     <h2>Work Experience</h2>
     {"".join(exp_html)}
@@ -770,16 +795,12 @@ def build_html_and_pdf(data: dict, photo_file: Path, html_path: Path, pdf_path: 
     <h2>Technical Skills</h2>
     {skills_html}
   </section>
-
+{activities_page1}
   <section class="page-two">
     <h2>Selected Projects</h2>
     {"".join(projects_html)}
   </section>
-
-  <section>
-    <h2>Leadership &amp; Extracurricular Activities</h2>
-    <ul class="bullet-list">{acts_html}</ul>
-  </section>
+{activities_page2}
 </body>
 </html>
 """
