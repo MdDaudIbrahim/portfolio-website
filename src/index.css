@@ -17,6 +17,8 @@
     --accent: #0a0a0a;
     --accent-soft: rgba(10, 10, 10, 0.06);
     --grid-line: rgba(10, 10, 10, 0.05);
+    --nav-bg: rgba(249, 249, 247, 0.94);
+    --nav-bg-top: rgba(249, 249, 247, 0.86);
   }
 
   /* Deep Editorial Ink — Pure Monochrome Dark */
@@ -33,6 +35,8 @@
     --accent: #fafafa;
     --accent-soft: rgba(255, 255, 255, 0.08);
     --grid-line: rgba(255, 255, 255, 0.04);
+    --nav-bg: rgba(10, 10, 10, 0.95);
+    --nav-bg-top: rgba(10, 10, 10, 0.86);
   }
 
   html {
@@ -88,7 +92,9 @@
   font-family: "Instrument Serif", Georgia, serif;
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.005em;
+  padding-left: 0.06em;
+  padding-right: 0.08em;
 }
 
 /* GitHub contribution heatmap monochrome levels (explicit rgba for Tailwind v3 compatibility) */

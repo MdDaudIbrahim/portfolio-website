@@ -72,7 +72,7 @@ const HomePage = memo(() => {
       <ScrollProgressBar />
 
       {/* Editorial Hero */}
-      <section className="relative pt-28 pb-24 sm:pt-36 sm:pb-32 overflow-hidden">
+      <section className="relative pt-24 pb-16 sm:pt-36 sm:pb-32 overflow-hidden">
         {/* Monochrome architectural hairline grid */}
         <div
           className="absolute inset-0 bg-editorial-grid pointer-events-none"
@@ -84,32 +84,32 @@ const HomePage = memo(() => {
         />
 
         <div className="relative max-w-5xl mx-auto px-5 sm:px-6">
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-end">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-10 items-end">
             {/* Left Typography Column */}
-            <div className="lg:col-span-8 space-y-7">
+            <div className="lg:col-span-8 space-y-6 sm:space-y-7">
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
-                className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-subtle bg-surface font-mono text-[11px] uppercase tracking-[0.12em] text-fg-secondary"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-subtle bg-surface font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-fg-secondary max-w-full"
               >
-                <span className="relative flex h-2 w-2">
+                <span className="relative flex h-2 w-2 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                 </span>
-                <span>Open to Full-Stack, Data &amp; AI/ML Roles</span>
+                <span className="truncate">Open to Full-Stack, Data &amp; AI Roles</span>
               </motion.div>
 
               <motion.div
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.06, ease: EDITORIAL_EASE }}
-                className="space-y-4"
+                className="space-y-3.5 sm:space-y-4"
               >
-                <h1 className="font-display text-5xl sm:text-6xl lg:text-[4.5rem] font-extrabold tracking-[-0.045em] leading-[0.98] text-fg">
+                <h1 className="font-display text-[2.75rem] sm:text-6xl lg:text-[4.5rem] font-extrabold tracking-[-0.045em] leading-[1] text-fg">
                   Daud Ibrahim.
                 </h1>
-                <p className="font-display text-2xl sm:text-3xl lg:text-[2.15rem] font-medium tracking-[-0.03em] leading-[1.18] text-fg-secondary max-w-2xl">
+                <p className="font-display text-[1.45rem] sm:text-3xl lg:text-[2.15rem] font-medium tracking-[-0.025em] leading-[1.22] text-fg-secondary max-w-2xl">
                   Full-Stack Developer &amp;{' '}
                   <span className="editorial-italic text-fg text-[1.14em]">
                     Applied AI Builder
@@ -132,32 +132,32 @@ const HomePage = memo(() => {
                 <span className="text-fg font-medium">Data Analysis</span>.
               </motion.p>
 
-              {/* High-Contrast Monochrome Actions */}
+              {/* High-Contrast Monochrome Actions (Mobile-First 44px+ targets) */}
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2, ease: EDITORIAL_EASE }}
-                className="flex flex-wrap items-center gap-3 pt-1"
+                className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1"
               >
                 <button
                   onClick={scrollToProjects}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-fg text-bg text-sm font-medium hover:opacity-85 transition-opacity"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg bg-fg text-bg text-sm font-medium hover:opacity-85 transition-opacity"
                 >
                   <span>Selected Work</span>
-                  <ArrowDownRight className="w-4 h-4" />
+                  <ArrowDownRight className="w-4 h-4 shrink-0" />
                 </button>
 
                 <Link
                   to="/resume"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-subtle bg-surface hover:bg-surface-hover hover:border-strong text-sm font-medium text-fg transition-colors"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg border border-subtle bg-surface hover:bg-surface-hover hover:border-strong text-sm font-medium text-fg transition-colors"
                 >
-                  <FileText className="w-4 h-4 text-fg-secondary" />
+                  <FileText className="w-4 h-4 text-fg-secondary shrink-0" />
                   <span>Resume / CV</span>
                 </Link>
 
                 <button
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 px-4 py-3 rounded-lg border border-subtle bg-transparent hover:bg-surface-hover hover:border-strong text-xs font-mono text-fg-secondary hover:text-fg transition-colors"
+                  className="col-span-2 sm:col-span-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-subtle bg-transparent hover:bg-surface-hover hover:border-strong text-xs font-mono text-fg-secondary hover:text-fg transition-colors"
                   title="Copy ur.daudibrahim@gmail.com"
                 >
                   {copiedEmail ? (
@@ -174,12 +174,12 @@ const HomePage = memo(() => {
                 </button>
               </motion.div>
 
-              {/* Minimal Social Row */}
+              {/* Touch-Friendly Social Row */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.28, ease: EDITORIAL_EASE }}
-                className="flex items-center gap-6 pt-3 border-t border-subtle max-w-md"
+                className="flex flex-wrap items-center gap-2 pt-3 border-t border-subtle max-w-md"
               >
                 {SOCIAL_LINKS.map(({ Icon, href, label }) => (
                   <a
@@ -187,7 +187,7 @@ const HomePage = memo(() => {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-fg-muted hover:text-fg transition-colors"
+                    className="min-h-[40px] px-3 rounded-lg inline-flex items-center gap-1.5 text-xs font-mono text-fg-muted hover:text-fg hover:bg-surface-hover transition-colors"
                     aria-label={label}
                   >
                     <Icon className="w-3.5 h-3.5" />

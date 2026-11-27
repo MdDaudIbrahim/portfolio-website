@@ -72,7 +72,7 @@ const AboutMe = memo(() => {
   ];
 
   return (
-    <section id="about" className="py-24 sm:py-28 border-t border-subtle">
+    <section id="about" className="py-16 sm:py-24 lg:py-28 border-t border-subtle">
       <div className="max-w-5xl mx-auto px-5 sm:px-6">
         <SectionHeading
           index="01"
@@ -108,10 +108,10 @@ const AboutMe = memo(() => {
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-subtle">
+              <div className="pt-3 border-t border-subtle">
                 <Link
                   to="/resume"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-fg hover:opacity-75 transition-opacity group"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium text-fg hover:opacity-75 transition-opacity group"
                 >
                   <span>Read full background &amp; printable CV</span>
                   <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

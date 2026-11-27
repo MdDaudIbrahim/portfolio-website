@@ -9,6 +9,20 @@ import {
 } from '../components/Projects';
 import { ScrollProgressBar, ScrollReveal } from '../components/ScrollReveal';
 
+const normalizeTag = (raw: string): string => {
+  const cleaned = raw.trim();
+  const key = cleaned.toLowerCase();
+  if (key === 'js' || key === 'javascript' || key === 'javscript') return 'JavaScript';
+  if (key === 'ts' || key === 'typescript') return 'TypeScript';
+  if (key === 'html' || key === 'html5') return 'HTML5';
+  if (key === 'css' || key === 'css3') return 'CSS3';
+  if (key === 'react' || key === 'reactjs' || key === 'react.js') return 'React';
+  if (key === 'next' || key === 'nextjs' || key === 'next.js') return 'Next.js';
+  if (key === 'node' || key === 'nodejs' || key === 'node.js') return 'Node.js';
+  if (key === 'tailwind' || key === 'tailwindcss' || key === 'tailwind css') return 'Tailwind CSS';
+  return cleaned;
+};
+
 const ProjectsPage = memo(() => {
   const [projects, setProjects] = useState<ProjectItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -41,9 +55,15 @@ const ProjectsPage = memo(() => {
   }, []);
 
   const allTags = useMemo(() => {
-    const tags = new Set<string>();
-    projects.forEach((p) => p.tags?.forEach((t) => tags.add(t)));
-    return Array.from(tags).sort();
+    const map = new Map<string, string>();
+    projects.forEach((p) =>
+      p.tags?.forEach((t) => {
+        const canonical = normalizeTag(t);
+        const key = canonical.toLowerCase();
+        if (canonical && !map.has(key)) map.set(key, canonical);
+      })
+    );
+    return Array.from(map.values()).sort((a, b) => a.localeCompare(b));
   }, [projects]);
 
   const filteredProjects = useMemo(() => {
@@ -53,8 +73,10 @@ const ProjectsPage = memo(() => {
         !q ||
         p.title.toLowerCase().includes(q) ||
         p.description.toLowerCase().includes(q) ||
-        p.tags?.some((t) => t.toLowerCase().includes(q));
-      const matchesTag = !selectedTag || p.tags?.includes(selectedTag);
+        p.tags?.some((t) => normalizeTag(t).toLowerCase().includes(q));
+      const matchesTag =
+        !selectedTag ||
+        p.tags?.some((t) => normalizeTag(t).toLowerCase() === selectedTag.toLowerCase());
       return matchesSearch && matchesTag;
     });
 
@@ -76,14 +98,14 @@ const ProjectsPage = memo(() => {
       <div className="max-w-5xl mx-auto px-5 sm:px-6">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 font-mono text-xs text-fg-muted hover:text-fg transition-colors mb-8"
+          className="min-h-[40px] inline-flex items-center gap-2 font-mono text-xs text-fg-muted hover:text-fg transition-colors mb-6"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back home</span>
         </Link>
 
         {/* Header */}
-        <header className="space-y-4 pb-10 border-b border-subtle mb-10">
+        <header className="space-y-4 pb-8 border-b border-subtle mb-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg-muted">
             Archive // Selected &amp; Experimental Work
           </p>
@@ -91,8 +113,8 @@ const ProjectsPage = memo(() => {
             All <span className="editorial-italic font-normal text-[1.12em]">Projects</span>.
           </h1>
           <p className="text-[15px] sm:text-base text-fg-secondary max-w-2xl leading-relaxed">
-            Full-stack web applications, utilities, and applied AI/ML builds—click any card to
-            inspect full details, stack, and live links.
+            Full-stack web applications, utilities, and applied AI/ML builds—tap any card to inspect
+            full details, stack, and live links.
           </p>
         </header>
 
@@ -106,12 +128,12 @@ const ProjectsPage = memo(() => {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search by title, description, or tech..."
-                className="w-full pl-10 pr-9 py-2.5 rounded-lg border border-subtle bg-surface text-sm text-fg placeholder:text-fg-muted focus:border-strong focus:outline-none transition-colors"
+                className="w-full min-h-[44px] pl-10 pr-10 py-2.5 rounded-lg border border-subtle bg-surface text-sm text-fg placeholder:text-fg-muted focus:border-strong focus:outline-none transition-colors"
               />
               {searchTerm && (
                 <button
                   onClick={() => setSearchTerm('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-fg-muted hover:text-fg"
+                  className="w-9 h-9 inline-flex items-center justify-center absolute right-1 top-1/2 -translate-y-1/2 text-fg-muted hover:text-fg"
                   aria-label="Clear search"
                 >
                   <X className="w-4 h-4" />
@@ -124,7 +146,7 @@ const ProjectsPage = memo(() => {
                 <button
                   key={option}
                   onClick={() => setSortBy(option)}
-                  className={`px-3 py-1.5 rounded-md font-mono text-xs transition-colors capitalize ${
+                  className={`min-h-[36px] px-3.5 py-1.5 rounded-md font-mono text-xs transition-colors capitalize ${
                     sortBy === option
                       ? 'bg-fg text-bg font-medium'
                       : 'text-fg-muted hover:text-fg'
@@ -140,7 +162,7 @@ const ProjectsPage = memo(() => {
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => setSelectedTag('')}
-                className={`px-3 py-1 rounded-md font-mono text-xs border transition-colors ${
+                className={`min-h-[36px] px-3.5 py-1.5 rounded-lg font-mono text-xs border transition-colors ${
                   selectedTag === ''
                     ? 'bg-fg text-bg border-transparent'
                     : 'border-subtle bg-surface text-fg-secondary hover:text-fg hover:border-strong'
@@ -152,7 +174,7 @@ const ProjectsPage = memo(() => {
                 <button
                   key={tag}
                   onClick={() => setSelectedTag(selectedTag === tag ? '' : tag)}
-                  className={`px-3 py-1 rounded-md font-mono text-xs border transition-colors ${
+                  className={`min-h-[36px] px-3.5 py-1.5 rounded-lg font-mono text-xs border transition-colors ${
                     selectedTag === tag
                       ? 'bg-fg text-bg border-transparent'
                       : 'border-subtle bg-surface text-fg-secondary hover:text-fg hover:border-strong'
@@ -221,10 +243,10 @@ const ProjectsPage = memo(() => {
                         <button
                           type="button"
                           onClick={() => setActiveProject(project)}
-                          className="p-1.5 rounded-md border border-subtle bg-bg text-fg-muted hover:text-fg transition-colors shrink-0"
+                          className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-subtle bg-bg text-fg-muted hover:text-fg transition-colors shrink-0"
                           aria-label={`Inspect ${project.title}`}
                         >
-                          <ArrowUpRight className="w-3.5 h-3.5" />
+                          <ArrowUpRight className="w-4 h-4" />
                         </button>
                       </div>
 
@@ -239,28 +261,28 @@ const ProjectsPage = memo(() => {
                               key={tag}
                               className="px-2 py-0.5 rounded-md border border-subtle bg-bg font-mono text-[10px] text-fg-secondary"
                             >
-                              {tag}
+                              {normalizeTag(tag)}
                             </span>
                           ))}
                         </div>
                       )}
                     </div>
 
-                    <div className="flex items-center justify-between pt-3 border-t border-subtle text-[11px] font-mono">
+                    <div className="flex items-center justify-between pt-2.5 border-t border-subtle text-xs font-mono">
                       <button
                         type="button"
                         onClick={() => setActiveProject(project)}
-                        className="text-fg underline underline-offset-4 hover:opacity-70"
+                        className="min-h-[40px] inline-flex items-center text-fg underline underline-offset-4 hover:opacity-70"
                       >
-                        Case details
+                        Inspect preview
                       </button>
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-2">
                         {project.demo_link && (
                           <a
                             href={project.demo_link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-fg-secondary hover:text-fg"
+                            className="min-h-[40px] px-2.5 rounded-md inline-flex items-center gap-1.5 text-fg-secondary hover:text-fg hover:bg-surface-hover"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                             Live
@@ -271,7 +293,7 @@ const ProjectsPage = memo(() => {
                             href={project.code_link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-fg-secondary hover:text-fg"
+                            className="min-h-[40px] px-2.5 rounded-md inline-flex items-center gap-1.5 text-fg-secondary hover:text-fg hover:bg-surface-hover"
                           >
                             <Github className="w-3.5 h-3.5" />
                             Code

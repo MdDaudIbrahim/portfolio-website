@@ -221,7 +221,7 @@ const Experience = memo(() => {
   };
 
   return (
-    <section id="experience" className="py-24 sm:py-28 border-t border-subtle">
+    <section id="experience" className="py-16 sm:py-24 lg:py-28 border-t border-subtle">
       <div className="max-w-5xl mx-auto px-5 sm:px-6">
         <SectionHeading
           index="02"
@@ -236,7 +236,7 @@ const Experience = memo(() => {
           rightSlot={
             <Link
               to="/resume"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-fg-secondary hover:text-fg transition-colors w-fit group"
+              className="min-h-[40px] inline-flex items-center gap-1.5 font-mono text-xs text-fg-secondary hover:text-fg transition-colors w-fit group"
             >
               <span>Full printable resume</span>
               <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -244,13 +244,13 @@ const Experience = memo(() => {
           }
         />
 
-        <div className="space-y-10">
+        <div className="space-y-8 sm:space-y-10">
           {/* Group 1: Education (University -> College -> School) */}
           <ScrollReveal>
             <div className="space-y-3">
-              <div className="flex items-center justify-between px-1">
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-fg-muted">
-                  Education · Click any row for details
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-1">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted">
+                  Education · Tap any row for details
                 </span>
                 <span className="font-mono text-[11px] text-fg-muted">
                   University → College → School
@@ -273,12 +273,12 @@ const Experience = memo(() => {
           {/* Group 2: Work Experience & Leadership */}
           <ScrollReveal delay={0.08}>
             <div className="space-y-3">
-              <div className="flex items-center justify-between px-1">
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-fg-muted">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-1">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted">
                   Work Experience &amp; Activities
                 </span>
                 <span className="font-mono text-[11px] text-fg-muted">
-                  Click any row for full scope
+                  Tap any row for full scope
                 </span>
               </div>
 

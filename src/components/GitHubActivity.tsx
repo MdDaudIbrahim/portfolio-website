@@ -187,7 +187,7 @@ const GitHubActivity = memo(() => {
   }, [selectedRange, lastYearContributions, allContributions]);
 
   return (
-    <section className="py-24 sm:py-28 border-t border-subtle">
+    <section className="py-16 sm:py-24 lg:py-28 border-t border-subtle">
       <div className="max-w-5xl mx-auto px-5 sm:px-6">
         <SectionHeading
           index="05"
@@ -203,7 +203,7 @@ const GitHubActivity = memo(() => {
               href="https://github.com/MdDaudIbrahim"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-fg-secondary hover:text-fg transition-colors w-fit group"
+              className="min-h-[40px] inline-flex items-center gap-1.5 font-mono text-xs text-fg-secondary hover:text-fg transition-colors w-fit group"
             >
               <Github className="w-3.5 h-3.5" />
               <span>github.com/MdDaudIbrahim</span>
@@ -281,15 +281,15 @@ const GitHubActivity = memo(() => {
                   </div>
                 </div>
 
-                {/* Year switcher + Legend */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1 font-mono text-[10px] text-fg-muted">
-                  <div className="inline-flex items-center gap-1">
+                {/* Year switcher + Legend (mobile-friendly tap sizes) */}
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-1 font-mono text-[11px] text-fg-muted">
+                  <div className="inline-flex flex-wrap items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => setSelectedRange('last')}
-                      className={`px-2 py-1 rounded-md border transition-colors ${
+                      className={`min-h-[36px] px-3 py-1.5 rounded-lg border transition-colors ${
                         selectedRange === 'last'
-                          ? 'bg-fg text-bg border-transparent'
+                          ? 'bg-fg text-bg border-transparent font-medium'
                           : 'border-subtle bg-bg text-fg-muted hover:text-fg'
                       }`}
                     >
@@ -300,9 +300,9 @@ const GitHubActivity = memo(() => {
                         key={yr}
                         type="button"
                         onClick={() => setSelectedRange(yr)}
-                        className={`px-2 py-1 rounded-md border transition-colors tabular-nums ${
+                        className={`min-h-[36px] px-3 py-1.5 rounded-lg border transition-colors tabular-nums ${
                           selectedRange === yr
-                            ? 'bg-fg text-bg border-transparent'
+                            ? 'bg-fg text-bg border-transparent font-medium'
                             : 'border-subtle bg-bg text-fg-muted hover:text-fg'
                         }`}
                       >
@@ -311,7 +311,8 @@ const GitHubActivity = memo(() => {
                     ))}
                   </div>
 
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1.5 text-[10px]">
+                    <span className="sm:hidden mr-2">Swipe graph →</span>
                     <span>Less</span>
                     {[0, 1, 2, 3, 4].map((lvl) => (
                       <span
@@ -350,9 +351,9 @@ const GitHubActivity = memo(() => {
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 font-display text-sm font-semibold text-fg truncate">
-                        <Code2 className="w-3.5 h-3.5 text-fg-muted shrink-0" />
-                        <span className="truncate">{repo.name}</span>
+                      <span className="inline-flex items-start gap-2 font-display text-sm font-semibold text-fg min-w-0">
+                        <Code2 className="w-3.5 h-3.5 text-fg-muted shrink-0 mt-0.5" />
+                        <span className="break-words line-clamp-2 leading-snug">{repo.name}</span>
                       </span>
                       <ArrowUpRight className="w-4 h-4 text-fg-muted group-hover:text-fg group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 transition-all" />
                     </div>

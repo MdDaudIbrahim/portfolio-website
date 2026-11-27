@@ -43,7 +43,7 @@ const Footer = memo(() => {
               Full-Stack Developer &amp; Applied AI Builder in Dhaka, Bangladesh—focused on web
               engineering, Data Science, Machine Learning, and Data Analysis.
             </p>
-            <div className="flex items-center gap-3 pt-1">
+            <div className="flex items-center gap-2.5 pt-1">
               {SOCIAL_LINKS.map(({ Icon, href, label }) => (
                 <a
                   key={label}
@@ -51,7 +51,7 @@ const Footer = memo(() => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="p-2 rounded-md border border-subtle bg-surface hover:bg-surface-hover hover:border-strong text-fg-secondary hover:text-fg transition-colors"
+                  className="w-10 h-10 inline-flex items-center justify-center rounded-lg border border-subtle bg-surface hover:bg-surface-hover hover:border-strong text-fg-secondary hover:text-fg transition-colors"
                 >
                   <Icon className="w-4 h-4" />
                 </a>
@@ -60,31 +60,40 @@ const Footer = memo(() => {
           </div>
 
           {/* Navigation */}
-          <div className="md:col-span-3 space-y-3">
-            <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted">
+          <div className="md:col-span-3 space-y-2">
+            <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted pb-1">
               Navigation
             </div>
-            <ul className="space-y-2 text-sm text-fg-secondary">
+            <ul className="space-y-0.5 text-sm text-fg-secondary">
               <li>
-                <button onClick={() => jumpTo('about')} className="hover:text-fg transition-colors">
+                <button
+                  onClick={() => jumpTo('about')}
+                  className="min-h-[38px] inline-flex items-center hover:text-fg transition-colors"
+                >
                   About
                 </button>
               </li>
               <li>
                 <button
                   onClick={() => jumpTo('experience')}
-                  className="hover:text-fg transition-colors"
+                  className="min-h-[38px] inline-flex items-center hover:text-fg transition-colors"
                 >
                   Experience
                 </button>
               </li>
               <li>
-                <Link to="/projects" className="hover:text-fg transition-colors">
+                <Link
+                  to="/projects"
+                  className="min-h-[38px] inline-flex items-center hover:text-fg transition-colors"
+                >
                   Projects
                 </Link>
               </li>
               <li>
-                <Link to="/blogs" className="hover:text-fg transition-colors">
+                <Link
+                  to="/blogs"
+                  className="min-h-[38px] inline-flex items-center hover:text-fg transition-colors"
+                >
                   Writing
                 </Link>
               </li>
@@ -92,26 +101,32 @@ const Footer = memo(() => {
           </div>
 
           {/* Utilities */}
-          <div className="md:col-span-3 space-y-3">
-            <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted">
+          <div className="md:col-span-3 space-y-2">
+            <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted pb-1">
               Resources
             </div>
-            <ul className="space-y-2 text-sm text-fg-secondary">
+            <ul className="space-y-0.5 text-sm text-fg-secondary">
               <li>
-                <Link to="/resume" className="hover:text-fg transition-colors">
+                <Link
+                  to="/resume"
+                  className="min-h-[38px] inline-flex items-center hover:text-fg transition-colors"
+                >
                   Resume / CV
                 </Link>
               </li>
               <li>
                 <a
                   href="mailto:ur.daudibrahim@gmail.com"
-                  className="hover:text-fg transition-colors"
+                  className="min-h-[38px] inline-flex items-center hover:text-fg transition-colors"
                 >
                   Email
                 </a>
               </li>
               <li>
-                <Link to="/login" className="hover:text-fg transition-colors">
+                <Link
+                  to="/login"
+                  className="min-h-[38px] inline-flex items-center hover:text-fg transition-colors"
+                >
                   Admin
                 </Link>
               </li>
@@ -128,11 +143,11 @@ const Footer = memo(() => {
             <span>React · TypeScript · Supabase</span>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="p-1.5 rounded-md border border-subtle bg-surface hover:bg-surface-hover text-fg transition-colors"
+              className="w-10 h-10 inline-flex items-center justify-center rounded-lg border border-subtle bg-surface hover:bg-surface-hover text-fg transition-colors"
               aria-label="Scroll to top"
               title="Back to top"
             >
-              <ArrowUp className="w-3.5 h-3.5" />
+              <ArrowUp className="w-4 h-4" />
             </button>
           </div>
         </div>

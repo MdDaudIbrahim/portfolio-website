@@ -22,33 +22,47 @@ const formatShortDate = (dateString: string) =>
     day: 'numeric',
   });
 
-export const BlogCover: React.FC<{ blog: BlogPostItem }> = ({ blog }) => {
+export const BlogCover: React.FC<{ blog: BlogPostItem; index?: number }> = ({
+  blog,
+  index = 0,
+}) => {
+  const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(!blog.image_url);
 
-  if (failed || !blog.image_url) {
-    return (
-      <div className="w-full h-full bg-surface-muted bg-editorial-grid p-5 flex flex-col justify-between select-none">
-        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-fg-muted">
-          <span>Note</span>
-          <span className="tabular-nums">{formatShortDate(blog.created_at)}</span>
-        </div>
-        <div className="font-serif italic text-2xl text-fg/85 leading-snug line-clamp-3">
-          {blog.title}
-        </div>
-        <div className="h-px w-10 bg-[var(--border-hover)]" />
-      </div>
-    );
-  }
-
+  // Clean monochrome architectural plate shown immediately (no blank dark flash or duplicate title)
   return (
-    <img
-      src={blog.image_url}
-      alt={blog.title}
-      onError={() => setFailed(true)}
-      className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-500"
-      loading="lazy"
-      decoding="async"
-    />
+    <div className="relative w-full h-full bg-surface-muted bg-editorial-grid p-5 flex flex-col justify-between select-none overflow-hidden">
+      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-fg-muted">
+        <span>Note // {String(index + 1).padStart(2, '0')}</span>
+        <span className="tabular-nums">{blog.read_time || 5} min read</span>
+      </div>
+
+      <div className="flex items-end justify-between gap-4">
+        <span className="font-serif italic text-5xl text-fg/20 leading-none">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        <div className="text-right space-y-1">
+          <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-muted">
+            {formatShortDate(blog.created_at)}
+          </div>
+          <div className="h-px w-12 bg-[var(--border-hover)] ml-auto" />
+        </div>
+      </div>
+
+      {blog.image_url && !failed && (
+        <img
+          src={blog.image_url}
+          alt={blog.title}
+          onLoad={() => setLoaded(true)}
+          onError={() => setFailed(true)}
+          className={`absolute inset-0 w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-500 ${
+            loaded ? 'opacity-100' : 'opacity-0'
+          }`}
+          loading="lazy"
+          decoding="async"
+        />
+      )}
+    </div>
   );
 };
 
@@ -57,7 +71,6 @@ const Blog = memo(() => {
   const [blogs, setBlogs] = useState<BlogPostItem[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Support legacy /#blog-<id>-<slug> deep links by routing to /blogs/:id
   useEffect(() => {
     const hash = window.location.hash;
     const match = hash.match(/^#blog-(\d+)/);
@@ -91,7 +104,7 @@ const Blog = memo(() => {
   }, []);
 
   return (
-    <section id="blog" className="py-24 sm:py-28 border-t border-subtle">
+    <section id="blog" className="py-16 sm:py-24 lg:py-28 border-t border-subtle">
       <div className="max-w-5xl mx-auto px-5 sm:px-6">
         <SectionHeading
           index="06"
@@ -106,7 +119,7 @@ const Blog = memo(() => {
           rightSlot={
             <Link
               to="/blogs"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-fg-secondary hover:text-fg transition-colors w-fit group"
+              className="min-h-[40px] inline-flex items-center gap-1.5 font-mono text-xs text-fg-secondary hover:text-fg transition-colors w-fit group"
             >
               <span>All articles</span>
               <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -118,7 +131,7 @@ const Blog = memo(() => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[0, 1, 2].map((n) => (
               <div key={n} className="card-surface rounded-2xl overflow-hidden animate-pulse">
-                <div className="aspect-[16/10] bg-surface-hover" />
+                <div className="aspect-[16/9] bg-surface-hover" />
                 <div className="p-5 space-y-3">
                   <div className="h-4 w-3/4 rounded bg-surface-hover" />
                   <div className="h-3 w-full rounded bg-surface-hover" />
@@ -140,8 +153,8 @@ const Blog = memo(() => {
                   to={`/blogs/${blog.id}`}
                   className="card-surface rounded-2xl overflow-hidden group h-full flex flex-col hover:bg-surface-hover/50"
                 >
-                  <div className="aspect-[16/10] w-full bg-surface-muted border-b border-subtle overflow-hidden">
-                    <BlogCover blog={blog} />
+                  <div className="aspect-[16/8.5] w-full bg-surface-muted border-b border-subtle overflow-hidden">
+                    <BlogCover blog={blog} index={idx} />
                   </div>
 
                   <div className="p-5 flex-1 flex flex-col justify-between gap-4">
@@ -159,12 +172,12 @@ const Blog = memo(() => {
                         {blog.title}
                       </h3>
 
-                      <p className="text-xs sm:text-[13px] text-fg-secondary leading-relaxed line-clamp-3">
+                      <p className="text-[13px] text-fg-secondary leading-relaxed line-clamp-3">
                         {blog.excerpt || `${blog.content.slice(0, 140)}...`}
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-subtle flex items-center justify-between font-mono text-[11px] text-fg-secondary group-hover:text-fg transition-colors">
+                    <div className="pt-3 border-t border-subtle flex items-center justify-between font-mono text-xs text-fg-secondary group-hover:text-fg transition-colors">
                       <span>Read article</span>
                       <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </div>

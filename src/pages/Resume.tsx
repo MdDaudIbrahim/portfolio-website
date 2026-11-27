@@ -87,22 +87,22 @@ const Resume = memo(() => {
   };
 
   return (
-    <main className="min-h-screen bg-bg text-fg pt-28 pb-24 px-5 sm:px-6">
+    <main className="min-h-screen bg-bg text-fg pt-24 sm:pt-28 pb-20 sm:pb-24 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto">
         {/* Top Utility Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-8 no-print">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 sm:mb-8 no-print">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 font-mono text-xs text-fg-muted hover:text-fg transition-colors"
+            className="min-h-[40px] inline-flex items-center gap-2 font-mono text-xs text-fg-muted hover:text-fg transition-colors w-fit"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back home</span>
           </Link>
 
-          <div className="flex items-center gap-2.5">
+          <div className="grid grid-cols-2 sm:flex items-center gap-2.5">
             <button
               onClick={copyEmail}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-subtle bg-surface hover:bg-surface-hover text-xs font-mono text-fg transition-colors"
+              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-subtle bg-surface hover:bg-surface-hover text-xs font-mono text-fg transition-colors"
             >
               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Email copied' : 'Copy email'}</span>
@@ -110,7 +110,7 @@ const Resume = memo(() => {
 
             <button
               onClick={() => window.print()}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-fg text-bg text-xs font-medium hover:opacity-85 transition-opacity"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-fg text-bg text-xs font-medium hover:opacity-85 transition-opacity"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Print / Save PDF</span>
@@ -119,75 +119,79 @@ const Resume = memo(() => {
         </div>
 
         {/* Clean ATS-Friendly Editorial Resume Sheet */}
-        <article className="card-surface rounded-2xl p-7 sm:p-11 space-y-10 print-clean">
-          {/* Header */}
-          <header className="pb-8 border-b border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div className="space-y-2">
-              <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-fg">
-                Md. Daud Ibrahim
-              </h1>
-              <p className="text-base text-fg-secondary font-medium">
-                Full-Stack Developer &amp; Applied AI Builder · BSc CSE Student
-              </p>
+        <article className="card-surface rounded-2xl p-5 sm:p-11 space-y-8 sm:space-y-10 print-clean">
+          {/* Header (Clean portrait beside name on mobile & desktop) */}
+          <header className="pb-7 sm:pb-8 border-b border-subtle space-y-4">
+            <div className="flex items-center justify-between gap-4">
+              <div className="space-y-1 min-w-0">
+                <h1 className="font-display text-2xl sm:text-4xl font-bold tracking-[-0.03em] text-fg">
+                  Md. Daud Ibrahim
+                </h1>
+                <p className="text-sm sm:text-base text-fg-secondary font-medium">
+                  Full-Stack Developer &amp; Applied AI Builder · BSc CSE Student
+                </p>
+              </div>
 
-              <div className="flex flex-wrap gap-x-5 gap-y-2 pt-2 text-xs font-mono text-fg-muted">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5" />
+              <img
+                src="/assets/profile.jpg"
+                alt="Md. Daud Ibrahim"
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover object-top border border-subtle shrink-0 no-print"
+                loading="eager"
+              />
+            </div>
+
+            <div className="space-y-1">
+              <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs font-mono text-fg-muted">
+                <span className="min-h-[34px] inline-flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 shrink-0" />
                   Dhaka, Bangladesh
                 </span>
                 <a
                   href="mailto:ur.daudibrahim@gmail.com"
-                  className="inline-flex items-center gap-1.5 hover:text-fg transition-colors"
+                  className="min-h-[34px] inline-flex items-center gap-1.5 hover:text-fg transition-colors break-all"
                 >
-                  <Mail className="w-3.5 h-3.5" />
+                  <Mail className="w-3.5 h-3.5 shrink-0" />
                   ur.daudibrahim@gmail.com
                 </a>
                 <a
                   href="tel:+8801600004544"
-                  className="inline-flex items-center gap-1.5 hover:text-fg transition-colors"
+                  className="min-h-[34px] inline-flex items-center gap-1.5 hover:text-fg transition-colors"
                 >
-                  <Phone className="w-3.5 h-3.5" />
+                  <Phone className="w-3.5 h-3.5 shrink-0" />
                   +880 1600-004544
                 </a>
               </div>
 
-              <div className="flex flex-wrap gap-4 pt-1 text-xs font-mono text-fg-secondary">
+              <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs font-mono text-fg-secondary">
                 <a
                   href="https://daudibrahim.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-fg transition-colors"
+                  className="min-h-[34px] inline-flex items-center gap-1.5 hover:text-fg transition-colors"
                 >
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                   daudibrahim.com
                 </a>
                 <a
                   href="https://github.com/MdDaudIbrahim"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-fg transition-colors"
+                  className="min-h-[34px] inline-flex items-center gap-1.5 hover:text-fg transition-colors"
                 >
-                  <Github className="w-3.5 h-3.5" />
+                  <Github className="w-3.5 h-3.5 shrink-0" />
                   github.com/MdDaudIbrahim
                 </a>
                 <a
                   href="https://www.linkedin.com/in/mddaudibrahim/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-fg transition-colors"
+                  className="min-h-[34px] inline-flex items-center gap-1.5 hover:text-fg transition-colors"
                 >
-                  <Linkedin className="w-3.5 h-3.5" />
+                  <Linkedin className="w-3.5 h-3.5 shrink-0" />
                   linkedin.com/in/mddaudibrahim
                 </a>
               </div>
             </div>
-
-            <img
-              src="/assets/profile.jpg"
-              alt="Md. Daud Ibrahim"
-              className="w-20 h-20 rounded-xl object-cover object-top border border-subtle shrink-0 no-print"
-              loading="eager"
-            />
           </header>
 
           {/* Summary */}
@@ -284,13 +288,13 @@ const Resume = memo(() => {
                       <h3 className="font-display text-base font-semibold text-fg">
                         {project.title}
                       </h3>
-                      <div className="flex items-center gap-3 font-mono text-xs text-fg-muted shrink-0">
+                      <div className="flex items-center gap-2 font-mono text-xs text-fg-muted shrink-0">
                         {project.demo_link && (
                           <a
                             href={project.demo_link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 hover:text-fg"
+                            className="min-h-[36px] px-2 rounded-md inline-flex items-center gap-1 hover:text-fg hover:bg-surface-hover"
                           >
                             <ExternalLink className="w-3 h-3" />
                             Demo
@@ -301,7 +305,7 @@ const Resume = memo(() => {
                             href={project.code_link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 hover:text-fg"
+                            className="min-h-[36px] px-2 rounded-md inline-flex items-center gap-1 hover:text-fg hover:bg-surface-hover"
                           >
                             <Github className="w-3 h-3" />
                             Code

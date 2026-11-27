@@ -60,14 +60,14 @@ const BlogsPage = memo(() => {
       <div className="max-w-5xl mx-auto px-5 sm:px-6">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 font-mono text-xs text-fg-muted hover:text-fg transition-colors mb-8"
+          className="min-h-[40px] inline-flex items-center gap-2 font-mono text-xs text-fg-muted hover:text-fg transition-colors mb-6"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back home</span>
         </Link>
 
         {/* Header */}
-        <header className="space-y-4 pb-10 border-b border-subtle mb-10">
+        <header className="space-y-4 pb-8 border-b border-subtle mb-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg-muted">
             Writing // Technical Notes &amp; Essays
           </p>
@@ -76,7 +76,7 @@ const BlogsPage = memo(() => {
           </h1>
           <p className="text-[15px] sm:text-base text-fg-secondary max-w-2xl leading-relaxed">
             Notes on full-stack development, applied AI &amp; machine learning, developer tooling,
-            and ideas from quantitative problem-solving.
+            and data-driven engineering.
           </p>
         </header>
 
@@ -89,12 +89,12 @@ const BlogsPage = memo(() => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search articles..."
-              className="w-full pl-10 pr-9 py-2.5 rounded-lg border border-subtle bg-surface text-sm text-fg placeholder:text-fg-muted focus:border-strong focus:outline-none transition-colors"
+              className="w-full min-h-[44px] pl-10 pr-10 py-2.5 rounded-lg border border-subtle bg-surface text-sm text-fg placeholder:text-fg-muted focus:border-strong focus:outline-none transition-colors"
             />
             {searchTerm && (
               <button
                 onClick={() => setSearchTerm('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-fg-muted hover:text-fg"
+                className="w-9 h-9 inline-flex items-center justify-center absolute right-1 top-1/2 -translate-y-1/2 text-fg-muted hover:text-fg"
                 aria-label="Clear search"
               >
                 <X className="w-4 h-4" />
@@ -107,7 +107,7 @@ const BlogsPage = memo(() => {
               <button
                 key={option}
                 onClick={() => setSortBy(option)}
-                className={`px-3 py-1.5 rounded-md font-mono text-xs transition-colors capitalize ${
+                className={`min-h-[36px] px-3.5 py-1.5 rounded-md font-mono text-xs transition-colors capitalize ${
                   sortBy === option ? 'bg-fg text-bg font-medium' : 'text-fg-muted hover:text-fg'
                 }`}
               >
@@ -150,8 +150,8 @@ const BlogsPage = memo(() => {
                   to={`/blogs/${blog.id}`}
                   className="card-surface rounded-2xl overflow-hidden group h-full flex flex-col hover:bg-surface-hover/50"
                 >
-                  <div className="aspect-[16/10] w-full bg-surface-muted border-b border-subtle overflow-hidden">
-                    <BlogCover blog={blog} />
+                  <div className="aspect-[16/8.5] w-full bg-surface-muted border-b border-subtle overflow-hidden">
+                    <BlogCover blog={blog} index={idx} />
                   </div>
 
                   <div className="p-5 flex-1 flex flex-col justify-between gap-4">

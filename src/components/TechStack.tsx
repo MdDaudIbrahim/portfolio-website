@@ -213,7 +213,7 @@ const MarqueeStrip = ({
 
 const TechStack = memo(() => {
   return (
-    <section id="stack" className="py-24 sm:py-28 border-t border-subtle">
+    <section id="stack" className="py-16 sm:py-24 lg:py-28 border-t border-subtle">
       <div className="max-w-5xl mx-auto px-5 sm:px-6">
         <SectionHeading
           index="04"

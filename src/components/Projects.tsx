@@ -158,12 +158,12 @@ export const ProjectDetailModal: React.FC<{
       >
         {/* Studio Browser Frame Header */}
         <div className="relative bg-surface-muted bg-editorial-grid pt-4 px-4 sm:pt-6 sm:px-6 pb-0 border-b border-subtle">
-          <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5">
+          <div className="absolute top-3 right-3 z-10 flex items-center gap-2">
             {project.image_url && !imgFailed && (
               <button
                 type="button"
                 onClick={() => setExpandedImage((prev) => !prev)}
-                className="p-2 rounded-lg bg-bg/90 border border-subtle text-fg-secondary hover:text-fg hover:bg-bg transition-colors"
+                className="w-10 h-10 inline-flex items-center justify-center rounded-lg bg-bg/95 border border-subtle text-fg-secondary hover:text-fg hover:bg-bg transition-colors"
                 aria-label={expandedImage ? 'Restore modal size' : 'Expand preview'}
                 title={expandedImage ? 'Restore size' : 'Expand preview'}
               >
@@ -177,7 +177,7 @@ export const ProjectDetailModal: React.FC<{
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-lg bg-bg/90 border border-subtle text-fg hover:bg-bg transition-colors"
+              className="w-10 h-10 inline-flex items-center justify-center rounded-lg bg-bg/95 border border-subtle text-fg hover:bg-bg transition-colors"
               aria-label="Close project details"
             >
               <X className="w-4 h-4" />
@@ -262,7 +262,7 @@ export const ProjectDetailModal: React.FC<{
                 href={project.demo_link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-fg text-bg text-sm font-medium hover:opacity-85 transition-opacity"
+                className="min-h-[44px] flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-fg text-bg text-sm font-medium hover:opacity-85 transition-opacity"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>Live Demo</span>
@@ -273,7 +273,7 @@ export const ProjectDetailModal: React.FC<{
                 href={project.code_link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-subtle bg-bg hover:bg-surface-hover hover:border-strong text-sm font-medium text-fg transition-colors"
+                className="min-h-[44px] flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-subtle bg-bg hover:bg-surface-hover hover:border-strong text-sm font-medium text-fg transition-colors"
               >
                 <Github className="w-4 h-4" />
                 <span>Source Code</span>
@@ -318,7 +318,7 @@ const Projects = memo(() => {
   const handleClose = useCallback(() => setSelectedProject(null), []);
 
   return (
-    <section id="projects" className="py-24 sm:py-28 border-t border-subtle">
+    <section id="projects" className="py-16 sm:py-24 lg:py-28 border-t border-subtle">
       <div className="max-w-5xl mx-auto px-5 sm:px-6">
         <SectionHeading
           index="03"
@@ -333,7 +333,7 @@ const Projects = memo(() => {
           rightSlot={
             <Link
               to="/projects"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-fg-secondary hover:text-fg transition-colors w-fit group"
+              className="min-h-[40px] inline-flex items-center gap-1.5 font-mono text-xs text-fg-secondary hover:text-fg transition-colors w-fit group"
             >
               <span>View all projects</span>
               <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -391,11 +391,11 @@ const Projects = memo(() => {
                         <button
                           type="button"
                           onClick={() => setSelectedProject(project)}
-                          className="p-1.5 rounded-md border border-subtle bg-bg text-fg-muted hover:text-fg hover:border-strong transition-colors shrink-0"
+                          className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-subtle bg-bg text-fg-muted hover:text-fg hover:border-strong transition-colors shrink-0"
                           title="Inspect full preview & details"
                           aria-label={`View details for ${project.title}`}
                         >
-                          <ArrowUpRight className="w-3.5 h-3.5" />
+                          <ArrowUpRight className="w-4 h-4" />
                         </button>
                       </div>
 
@@ -422,23 +422,23 @@ const Projects = memo(() => {
                       )}
                     </div>
 
-                    {/* Links Bar */}
-                    <div className="flex items-center justify-between pt-3 border-t border-subtle text-[11px] font-mono">
+                    {/* Links Bar (40px+ mobile touch targets) */}
+                    <div className="flex items-center justify-between pt-2.5 border-t border-subtle text-xs font-mono">
                       <button
                         type="button"
                         onClick={() => setSelectedProject(project)}
-                        className="text-fg hover:opacity-70 transition-opacity underline underline-offset-4"
+                        className="min-h-[40px] inline-flex items-center text-fg hover:opacity-70 transition-opacity underline underline-offset-4"
                       >
                         Inspect preview
                       </button>
 
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-2">
                         {project.demo_link && (
                           <a
                             href={project.demo_link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-fg-secondary hover:text-fg transition-colors"
+                            className="min-h-[40px] px-2.5 rounded-md inline-flex items-center gap-1.5 text-fg-secondary hover:text-fg hover:bg-surface-hover transition-colors"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                             <span>Live</span>
@@ -449,7 +449,7 @@ const Projects = memo(() => {
                             href={project.code_link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-fg-secondary hover:text-fg transition-colors"
+                            className="min-h-[40px] px-2.5 rounded-md inline-flex items-center gap-1.5 text-fg-secondary hover:text-fg hover:bg-surface-hover transition-colors"
                           >
                             <Github className="w-3.5 h-3.5" />
                             <span>Code</span>

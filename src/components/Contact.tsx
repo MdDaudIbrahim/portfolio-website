@@ -81,7 +81,7 @@ const Contact = memo(() => {
   };
 
   return (
-    <section id="contact" className="py-24 sm:py-28 border-t border-subtle">
+    <section id="contact" className="py-16 sm:py-24 lg:py-28 border-t border-subtle">
       <div className="max-w-5xl mx-auto px-5 sm:px-6">
         <SectionHeading
           index="07"
@@ -97,7 +97,7 @@ const Contact = memo(() => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left Direct Contact Info */}
           <ScrollReveal className="lg:col-span-5 flex flex-col justify-between gap-6">
-            <div className="space-y-6">
+            <div className="space-y-5">
               <p className="text-[15px] text-fg-secondary leading-relaxed">
                 Looking for a Full-Stack Developer or Applied AI/ML intern/junior engineer? Reach
                 out directly—I respond quickly to hiring teams, founders, and collaborators.
@@ -105,14 +105,14 @@ const Contact = memo(() => {
 
               {/* Copy Email Card */}
               <div className="card-surface rounded-2xl p-5 space-y-4">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-muted">
                       Direct Email
                     </div>
                     <a
                       href="mailto:ur.daudibrahim@gmail.com"
-                      className="text-sm font-medium text-fg hover:opacity-75 transition-opacity break-all block mt-1"
+                      className="min-h-[36px] inline-flex items-center text-sm font-medium text-fg hover:opacity-75 transition-opacity break-all"
                     >
                       ur.daudibrahim@gmail.com
                     </a>
@@ -120,7 +120,7 @@ const Contact = memo(() => {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="p-2.5 rounded-lg border border-subtle bg-bg hover:bg-surface-hover text-fg transition-colors shrink-0"
+                    className="w-11 h-11 inline-flex items-center justify-center rounded-lg border border-subtle bg-bg hover:bg-surface-hover text-fg transition-colors shrink-0"
                     title="Copy email address"
                     aria-label="Copy email address"
                   >
@@ -128,39 +128,39 @@ const Contact = memo(() => {
                   </button>
                 </div>
 
-                <div className="pt-3 border-t border-subtle space-y-2.5 text-xs text-fg-secondary">
+                <div className="pt-3 border-t border-subtle space-y-1.5 text-xs text-fg-secondary">
                   <a
                     href="tel:+8801600004544"
-                    className="flex items-center gap-2.5 hover:text-fg transition-colors"
+                    className="min-h-[36px] flex items-center gap-2.5 hover:text-fg transition-colors"
                   >
-                    <Phone className="w-3.5 h-3.5 text-fg-muted" />
+                    <Phone className="w-3.5 h-3.5 text-fg-muted shrink-0" />
                     <span className="font-mono">+880 1600-004544</span>
                   </a>
-                  <div className="flex items-center gap-2.5">
-                    <MapPin className="w-3.5 h-3.5 text-fg-muted" />
+                  <div className="min-h-[32px] flex items-center gap-2.5">
+                    <MapPin className="w-3.5 h-3.5 text-fg-muted shrink-0" />
                     <span>Dhaka, Bangladesh · Open to Remote &amp; Relocation</span>
                   </div>
                 </div>
               </div>
 
-              {/* Social Links Grid */}
-              <div className="grid grid-cols-2 gap-2.5">
+              {/* Social Links Grid (1-col on narrow mobile so handles never truncate) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {SOCIAL_LINKS.map(({ icon: Icon, label, handle, href }) => (
                   <a
                     key={label}
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="card-surface rounded-xl p-3.5 flex items-center justify-between gap-2 group hover:bg-surface-hover/60"
+                    className="card-surface rounded-xl px-4 py-3 min-h-[54px] flex items-center justify-between gap-2.5 group hover:bg-surface-hover/60"
                   >
-                    <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="flex items-center gap-3 min-w-0">
                       <Icon className="w-4 h-4 text-fg shrink-0" />
                       <div className="min-w-0">
-                        <div className="text-xs font-medium text-fg truncate">{label}</div>
-                        <div className="font-mono text-[10px] text-fg-muted truncate">{handle}</div>
+                        <div className="text-xs font-medium text-fg">{label}</div>
+                        <div className="font-mono text-[11px] text-fg-muted truncate">{handle}</div>
                       </div>
                     </div>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-fg-muted group-hover:text-fg shrink-0 transition-colors" />
+                    <ArrowUpRight className="w-4 h-4 text-fg-muted group-hover:text-fg shrink-0 transition-colors" />
                   </a>
                 ))}
               </div>
@@ -199,7 +199,7 @@ const Contact = memo(() => {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-subtle bg-bg text-sm text-fg placeholder:text-fg-muted focus:border-strong focus:outline-none transition-colors"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-subtle bg-bg text-sm text-fg placeholder:text-fg-muted focus:border-strong focus:outline-none transition-colors"
                     />
                   </div>
 
@@ -217,7 +217,7 @@ const Contact = memo(() => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@company.com"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-subtle bg-bg text-sm text-fg placeholder:text-fg-muted focus:border-strong focus:outline-none transition-colors"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-subtle bg-bg text-sm text-fg placeholder:text-fg-muted focus:border-strong focus:outline-none transition-colors"
                     />
                   </div>
                 </div>
