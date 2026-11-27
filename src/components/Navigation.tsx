@@ -10,7 +10,7 @@ interface NavigationProps {
 const NAV_ITEMS = [
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Work' },
+  { id: 'projects', label: 'Projects' },
   { id: 'stack', label: 'Skills' },
   { id: 'blog', label: 'Writing' },
   { id: 'contact', label: 'Contact' },
@@ -133,7 +133,7 @@ const Navigation: React.FC<NavigationProps> = ({ onOpenCommandPalette }) => {
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className={`px-3 py-1.5 rounded-md text-[13px] transition-colors ${
+                  className={`px-2.5 lg:px-3 py-1.5 rounded-md text-[13px] transition-colors whitespace-nowrap ${
                     isActive
                       ? 'text-fg font-medium bg-surface-hover'
                       : 'text-fg-muted hover:text-fg'
