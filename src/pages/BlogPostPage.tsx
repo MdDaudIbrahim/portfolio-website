@@ -4,6 +4,7 @@ import { ArrowLeft, Calendar, Check, Clock, Copy, Share2 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { ScrollProgressBar } from '../components/ScrollReveal';
 import type { BlogPostItem } from '../components/Blog';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const BlogPostPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -11,6 +12,16 @@ const BlogPostPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [imgFailed, setImgFailed] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  usePageMeta({
+    title: blog
+      ? `${blog.title} — Md. Daud Ibrahim`
+      : 'Writing — Md. Daud Ibrahim',
+    description:
+      blog?.excerpt ||
+      (blog?.content ? blog.content.slice(0, 155).replace(/\s+/g, ' ').trim() : 'Technical article by Md. Daud Ibrahim.'),
+    path: id ? `/blogs/${id}` : '/blogs',
+  });
 
   useEffect(() => {
     window.scrollTo(0, 0);

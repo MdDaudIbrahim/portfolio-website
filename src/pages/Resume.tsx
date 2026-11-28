@@ -23,6 +23,7 @@ import {
   triggerFileDownload,
   type ActiveCVInfo,
 } from '../services/cvService';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const SKILL_GROUPS = [
   {
@@ -146,6 +147,14 @@ const Resume = memo(() => {
   });
   const printFrameRef = useRef<HTMLIFrameElement | null>(null);
   const printBlobUrlRef = useRef<string | null>(null);
+
+  usePageMeta({
+    title: 'CV — Md. Daud Ibrahim | Software Engineer, Full-Stack & AI/ML Developer',
+    description:
+      'Downloadable ATS-friendly CV of Md. Daud Ibrahim (BSc CSE @ AIUB, Dhaka, Bangladesh)—skills, Dada Trading House IT reporting experience, and 10+ deployed software projects.',
+    path: '/cv',
+    image: 'https://daudibrahim.com/assets/md-daud-ibrahim-formal.jpg',
+  });
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -322,8 +331,8 @@ const Resume = memo(() => {
               </div>
 
               <img
-                src="/assets/cv-photo.jpg"
-                alt="Md. Daud Ibrahim"
+                src="/assets/md-daud-ibrahim-formal.jpg"
+                alt="Md. Daud Ibrahim — Formal Portrait, BSc CSE Student at AIUB, Dhaka, Bangladesh"
                 className="w-16 h-20 sm:w-20 sm:h-24 rounded-lg object-cover object-top border border-subtle shrink-0 bg-white"
                 loading="eager"
               />

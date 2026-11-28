@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ScrollProgressBar } from './ScrollReveal';
+import { usePageMeta } from '../hooks/usePageMeta';
 import AboutMe from './AboutMe';
 import Experience from './Experience';
 import Projects from './Projects';
@@ -47,6 +48,13 @@ const formatDhakaTime = () => {
 const HomePage = memo(() => {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [dhakaTime, setDhakaTime] = useState(formatDhakaTime);
+
+  usePageMeta({
+    title: 'Md. Daud Ibrahim — Software Engineer, Full-Stack & Applied AI Developer',
+    description:
+      'Official portfolio of Md. Daud Ibrahim, a Computer Science & Engineering undergraduate at AIUB in Dhaka, Bangladesh—focused on Software Engineering, Full-Stack Web Development (React.js, Next.js, TypeScript, Node.js, NestJS), AI/ML, and Data Analysis.',
+    path: '/',
+  });
 
   useEffect(() => {
     const timer = setInterval(() => setDhakaTime(formatDhakaTime()), 30_000);
@@ -213,10 +221,11 @@ const HomePage = memo(() => {
               <div className="card-surface rounded-2xl p-2.5 max-w-[310px] mx-auto lg:ml-auto">
                 <div className="relative aspect-[4/4.6] rounded-xl overflow-hidden bg-surface-muted group">
                   <img
-                    src="/assets/profile.jpg"
-                    alt="Daud Ibrahim — Full-Stack Developer & Applied AI Builder"
+                    src="/assets/md-daud-ibrahim.jpg"
+                    alt="Md. Daud Ibrahim — Software Engineer and Full-Stack Developer at AIUB, Dhaka, Bangladesh"
                     className="w-full h-full object-cover object-top grayscale-[18%] contrast-[1.04] group-hover:grayscale-0 transition-all duration-500"
                     loading="eager"
+                    fetchPriority="high"
                     width="310"
                     height="356"
                   />

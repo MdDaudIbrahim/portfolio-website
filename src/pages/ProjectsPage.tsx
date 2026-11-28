@@ -8,6 +8,7 @@ import {
   type ProjectItem,
 } from '../components/Projects';
 import { ScrollProgressBar, ScrollReveal } from '../components/ScrollReveal';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const normalizeTag = (raw: string): string => {
   const cleaned = raw.trim();
@@ -30,6 +31,13 @@ const ProjectsPage = memo(() => {
   const [selectedTag, setSelectedTag] = useState('');
   const [sortBy, setSortBy] = useState<'newest' | 'oldest' | 'name'>('newest');
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+
+  usePageMeta({
+    title: 'Projects — Md. Daud Ibrahim | Full-Stack, AI/ML & Software Builds',
+    description:
+      'Explore 25+ deployed web applications, AI-powered tools, data utilities, and desktop software built by Md. Daud Ibrahim (AIUB, Dhaka, Bangladesh).',
+    path: '/projects',
+  });
 
   useEffect(() => {
     window.scrollTo(0, 0);

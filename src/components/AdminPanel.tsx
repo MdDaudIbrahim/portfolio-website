@@ -29,6 +29,7 @@ import {
   uploadCVFile,
   type ActiveCVInfo,
 } from '../services/cvService';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 interface Project {
   id: number;
@@ -62,6 +63,13 @@ interface ContactMessage {
 
 const AdminPanel = () => {
   const navigate = useNavigate();
+
+  usePageMeta({
+    title: 'Admin Dashboard — Md. Daud Ibrahim',
+    description: 'Private administration panel.',
+    path: '/admin',
+    noIndex: true,
+  });
   const [activeTab, setActiveTab] = useState<'projects' | 'blogs' | 'messages' | 'cv'>('projects');
   const [projects, setProjects] = useState<Project[]>([]);
   const [blogs, setBlogs] = useState<Blog[]>([]);

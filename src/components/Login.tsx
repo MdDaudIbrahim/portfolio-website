@@ -1,8 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { usePageMeta } from '../hooks/usePageMeta';
 import { Lock, Mail, AlertCircle, ArrowLeft } from 'lucide-react';
 
 const Login = () => {
+  usePageMeta({
+    title: 'Admin Sign In — Md. Daud Ibrahim',
+    description: 'Private administration login.',
+    path: '/login',
+    noIndex: true,
+  });
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');

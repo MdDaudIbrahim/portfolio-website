@@ -4,12 +4,20 @@ import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { BlogCover, type BlogPostItem } from '../components/Blog';
 import { ScrollProgressBar, ScrollReveal } from '../components/ScrollReveal';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const BlogsPage = memo(() => {
   const [blogs, setBlogs] = useState<BlogPostItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [sortBy, setSortBy] = useState<'newest' | 'oldest' | 'title'>('newest');
+
+  usePageMeta({
+    title: 'Writing — Md. Daud Ibrahim | Software Engineering & AI Notes',
+    description:
+      'Technical articles and engineering notes by Md. Daud Ibrahim covering full-stack development, AI/ML tools, and developer workflows.',
+    path: '/blogs',
+  });
 
   useEffect(() => {
     window.scrollTo(0, 0);
