@@ -9,6 +9,7 @@
   from = "/api/github"
   to = "/.netlify/functions/github"
   status = 200
+  force = true
 
 [[redirects]]
   from = "/*"
