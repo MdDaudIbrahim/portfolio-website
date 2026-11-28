@@ -3,53 +3,49 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://daudibrahim.com/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://daudibrahim.com/assets/md-daud-ibrahim.jpg</image:loc>
-      <image:title>Md. Daud Ibrahim — Software Engineer &amp; Full-Stack Developer (Bangladesh)</image:title>
-      <image:caption>Portrait of Md. Daud Ibrahim, Computer Science undergraduate at AIUB and Full-Stack &amp; Applied AI Developer in Dhaka, Bangladesh.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://daudibrahim.com/projects</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://daudibrahim.com/cv</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://daudibrahim.com/assets/md-daud-ibrahim-formal.jpg</image:loc>
-      <image:title>Md. Daud Ibrahim — Formal Portrait &amp; Curriculum Vitae</image:title>
-      <image:caption>Formal portrait of Md. Daud Ibrahim, BSc CSE student at AIUB in Dhaka, Bangladesh.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://daudibrahim.com/blogs</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://daudibrahim.com/blogs/7</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://daudibrahim.com/blogs/6</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://daudibrahim.com/blogs/5</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
