@@ -2,6 +2,7 @@ import { useEffect, useState, memo, useMemo } from 'react';
 import { ArrowLeft, ArrowUpRight, Clock, Search, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { FALLBACK_RECENT_BLOGS, runWithRetry } from '../data/fallbackContent';
 import { BlogCover, type BlogPostItem } from '../components/Blog';
 import { ScrollProgressBar, ScrollReveal } from '../components/ScrollReveal';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -24,14 +25,17 @@ const BlogsPage = memo(() => {
     let active = true;
     const fetchBlogs = async () => {
       try {
-        const { data, error } = await supabase
-          .from('blogs')
-          .select('*')
-          .order('created_at', { ascending: false });
-        if (error) throw error;
-        if (active) setBlogs(data || []);
-      } catch (err) {
-        console.error('Error fetching blogs:', err);
+        const data = await runWithRetry(async () => {
+          const { data: rows, error } = await supabase
+            .from('blogs')
+            .select('*')
+            .order('created_at', { ascending: false });
+          if (error) throw error;
+          return rows || [];
+        });
+        if (active) setBlogs(data.length > 0 ? data : FALLBACK_RECENT_BLOGS);
+      } catch {
+        if (active) setBlogs(FALLBACK_RECENT_BLOGS);
       } finally {
         if (active) setLoading(false);
       }

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { FALLBACK_FEATURED_PROJECTS, runWithRetry } from '../data/fallbackContent';
 import { ScrollReveal, SectionHeading } from './ScrollReveal';
 
 export interface ProjectItem {
@@ -295,16 +296,19 @@ const Projects = memo(() => {
     let active = true;
     const fetchProjects = async () => {
       try {
-        const { data, error } = await supabase
-          .from('projects')
-          .select('*')
-          .order('created_at', { ascending: false })
-          .limit(4);
-
-        if (error) throw error;
-        if (active) setProjects(data || []);
-      } catch (error) {
-        console.error('Error fetching projects:', error);
+        const data = await runWithRetry(async () => {
+          const { data: rows, error } = await supabase
+            .from('projects')
+            .select('*')
+            .order('created_at', { ascending: false })
+            .limit(4);
+          if (error) throw error;
+          return rows || [];
+        });
+        if (active) setProjects(data.length > 0 ? data : FALLBACK_FEATURED_PROJECTS);
+      } catch {
+        // Gracefully fall back to verified featured projects on transient network/crawler hiccups
+        if (active) setProjects(FALLBACK_FEATURED_PROJECTS);
       } finally {
         if (active) setLoading(false);
       }

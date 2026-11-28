@@ -2,6 +2,7 @@ import { useEffect, useState, memo, useMemo, useCallback } from 'react';
 import { ArrowLeft, ArrowUpRight, Github, ExternalLink, Search, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { FALLBACK_FEATURED_PROJECTS, runWithRetry } from '../data/fallbackContent';
 import {
   ProjectDetailModal,
   ProjectShowcaseFrame,
@@ -44,14 +45,17 @@ const ProjectsPage = memo(() => {
     let active = true;
     const fetchProjects = async () => {
       try {
-        const { data, error } = await supabase
-          .from('projects')
-          .select('*')
-          .order('created_at', { ascending: false });
-        if (error) throw error;
-        if (active) setProjects(data || []);
-      } catch (err) {
-        console.error('Error fetching projects:', err);
+        const data = await runWithRetry(async () => {
+          const { data: rows, error } = await supabase
+            .from('projects')
+            .select('*')
+            .order('created_at', { ascending: false });
+          if (error) throw error;
+          return rows || [];
+        });
+        if (active) setProjects(data.length > 0 ? data : FALLBACK_FEATURED_PROJECTS);
+      } catch {
+        if (active) setProjects(FALLBACK_FEATURED_PROJECTS);
       } finally {
         if (active) setLoading(false);
       }

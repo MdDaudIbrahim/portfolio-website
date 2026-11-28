@@ -2,6 +2,14 @@
   publish = "dist"
   command = "npm run build"
 
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/api/github"
+  to = "/.netlify/functions/github"
+  status = 200
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

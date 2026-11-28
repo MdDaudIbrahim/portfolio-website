@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Calendar, Check, Clock, Copy, Share2 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { runWithRetry } from '../data/fallbackContent';
 import { ScrollProgressBar } from '../components/ScrollReveal';
 import type { BlogPostItem } from '../components/Blog';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -34,16 +35,17 @@ const BlogPostPage: React.FC = () => {
         return;
       }
       try {
-        const { data, error } = await supabase
-          .from('blogs')
-          .select('*')
-          .eq('id', Number(id))
-          .single();
-
-        if (error) throw error;
+        const data = await runWithRetry(async () => {
+          const { data: row, error } = await supabase
+            .from('blogs')
+            .select('*')
+            .eq('id', Number(id))
+            .single();
+          if (error) throw error;
+          return row;
+        });
         if (active) setBlog(data);
-      } catch (err) {
-        console.error('Error fetching blog post:', err);
+      } catch {
         if (active) setBlog(null);
       } finally {
         if (active) setLoading(false);
@@ -151,10 +153,10 @@ const BlogPostPage: React.FC = () => {
         </header>
 
         {/* Optional Cover Image */}
-        {blog.image_url && !imgFailed && (
+        {blog.image_url?.trim() && !imgFailed && (
           <div className="my-8 rounded-2xl overflow-hidden border border-subtle bg-surface-muted">
             <img
-              src={blog.image_url}
+              src={blog.image_url.trim()}
               alt={blog.title}
               onError={() => setImgFailed(true)}
               className="w-full max-h-[460px] object-cover"

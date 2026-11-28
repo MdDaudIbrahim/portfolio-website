@@ -2,6 +2,7 @@ import React, { useEffect, useState, memo } from 'react';
 import { ArrowUpRight, Clock, FileText } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { FALLBACK_RECENT_BLOGS, runWithRetry } from '../data/fallbackContent';
 import { ScrollReveal, SectionHeading } from './ScrollReveal';
 
 export interface BlogPostItem {
@@ -26,8 +27,9 @@ export const BlogCover: React.FC<{ blog: BlogPostItem; index?: number }> = ({
   blog,
   index = 0,
 }) => {
+  const imageUrl = blog.image_url?.trim() || '';
   const [loaded, setLoaded] = useState(false);
-  const [failed, setFailed] = useState(!blog.image_url);
+  const [failed, setFailed] = useState(!imageUrl);
 
   // Clean monochrome architectural plate shown immediately (no blank dark flash or duplicate title)
   return (
@@ -49,9 +51,9 @@ export const BlogCover: React.FC<{ blog: BlogPostItem; index?: number }> = ({
         </div>
       </div>
 
-      {blog.image_url && !failed && (
+      {imageUrl && !failed && (
         <img
-          src={blog.image_url}
+          src={imageUrl}
           alt={blog.title}
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
@@ -83,16 +85,18 @@ const Blog = memo(() => {
     let active = true;
     const fetchBlogs = async () => {
       try {
-        const { data, error } = await supabase
-          .from('blogs')
-          .select('*')
-          .order('created_at', { ascending: false })
-          .limit(3);
-
-        if (error) throw error;
-        if (active) setBlogs(data || []);
-      } catch (error) {
-        console.error('Error fetching blogs:', error);
+        const data = await runWithRetry(async () => {
+          const { data: rows, error } = await supabase
+            .from('blogs')
+            .select('*')
+            .order('created_at', { ascending: false })
+            .limit(3);
+          if (error) throw error;
+          return rows || [];
+        });
+        if (active) setBlogs(data.length > 0 ? data : FALLBACK_RECENT_BLOGS);
+      } catch {
+        if (active) setBlogs(FALLBACK_RECENT_BLOGS);
       } finally {
         if (active) setLoading(false);
       }

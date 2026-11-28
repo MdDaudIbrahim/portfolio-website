@@ -32,8 +32,65 @@ interface ContributionAllPayload {
   contributions?: ContributionDay[];
 }
 
-const CACHE_KEY = 'github_activity_mddaudibrahim_v3';
+const CACHE_KEY = 'github_activity_mddaudibrahim_v4';
 const CACHE_TTL = 15 * 60 * 1000;
+
+const FALLBACK_GITHUB_USER: GitHubUser = {
+  public_repos: 36,
+  followers: 3,
+  following: 1,
+  html_url: 'https://github.com/MdDaudIbrahim',
+};
+
+const FALLBACK_GITHUB_REPOS: GitHubRepo[] = [
+  {
+    id: 1262049871,
+    name: 'portfolio-website',
+    description:
+      'Personal developer portfolio & ATS-friendly CV web app built with React, TypeScript, Tailwind CSS, and Supabase.',
+    html_url: 'https://github.com/MdDaudIbrahim/portfolio-website',
+    language: 'TypeScript',
+    stargazers_count: 1,
+    forks_count: 0,
+    fork: false,
+    updated_at: '2026-11-27T20:37:35Z',
+  },
+  {
+    id: 1268923970,
+    name: 'wbt-summer-2025-2026',
+    description:
+      'Web Technologies coursework, frontend layouts, and full-stack practice projects at AIUB.',
+    html_url: 'https://github.com/MdDaudIbrahim/wbt-summer-2025-2026',
+    language: 'HTML',
+    stargazers_count: 1,
+    forks_count: 0,
+    fork: false,
+    updated_at: '2026-08-04T18:39:20Z',
+  },
+  {
+    id: 1460553238,
+    name: 'COMPUTER-VISION-AND-PATTERN-RECOGNITION-FALL-2026-2027',
+    description:
+      'Computer Vision and Pattern Recognition experiments and Jupyter notebooks in Python.',
+    html_url:
+      'https://github.com/MdDaudIbrahim/COMPUTER-VISION-AND-PATTERN-RECOGNITION-FALL-2026-2027',
+    language: 'Jupyter Notebook',
+    stargazers_count: 0,
+    forks_count: 0,
+    fork: false,
+    updated_at: '2026-11-16T20:47:55Z',
+  },
+];
+
+async function fetchWithTimeout(url: string, timeoutMs = 5500): Promise<Response> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { signal: controller.signal });
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
 
 const LEVEL_CLASSES: Record<number, string> = {
   0: 'contrib-level-0',
@@ -74,34 +131,29 @@ const GitHubActivity = memo(() => {
           }
         }
 
-        const [userRes, reposRes, lastRes, allRes] = await Promise.allSettled([
-          fetch('https://api.github.com/users/MdDaudIbrahim'),
-          fetch('https://api.github.com/users/MdDaudIbrahim/repos?sort=updated&per_page=15'),
-          fetch('https://github-contributions-api.jogruber.de/v4/MdDaudIbrahim?y=last'),
-          fetch('https://github-contributions-api.jogruber.de/v4/MdDaudIbrahim'),
+        const [ghProxyRes, lastRes, allRes] = await Promise.allSettled([
+          fetchWithTimeout('/api/github'),
+          fetchWithTimeout('https://github-contributions-api.jogruber.de/v4/MdDaudIbrahim?y=last'),
+          fetchWithTimeout('https://github-contributions-api.jogruber.de/v4/MdDaudIbrahim'),
         ]);
 
-        let userData: GitHubUser | null = null;
-        let curatedRepos: GitHubRepo[] = [];
+        let userData: GitHubUser = FALLBACK_GITHUB_USER;
+        let curatedRepos: GitHubRepo[] = FALLBACK_GITHUB_REPOS;
         let lastDays: ContributionDay[] = [];
         let allDays: ContributionDay[] = [];
         let totals: Record<string, number> = {};
 
-        if (userRes.status === 'fulfilled' && userRes.value.ok) {
-          userData = await userRes.value.json();
-        }
-
-        if (reposRes.status === 'fulfilled' && reposRes.value.ok) {
-          const reposData: GitHubRepo[] = await reposRes.value.json();
-          curatedRepos = reposData
-            .filter((r) => !r.fork)
-            .sort((a, b) => {
-              if (b.stargazers_count !== a.stargazers_count) {
-                return b.stargazers_count - a.stargazers_count;
-              }
-              return new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime();
-            })
-            .slice(0, 3);
+        if (ghProxyRes.status === 'fulfilled' && ghProxyRes.value.ok) {
+          const contentType = ghProxyRes.value.headers.get('content-type') || '';
+          if (contentType.includes('application/json')) {
+            const payload = await ghProxyRes.value.json();
+            if (payload?.user && typeof payload.user.public_repos === 'number') {
+              userData = payload.user;
+            }
+            if (Array.isArray(payload?.repos) && payload.repos.length > 0) {
+              curatedRepos = payload.repos;
+            }
+          }
         }
 
         if (lastRes.status === 'fulfilled' && lastRes.value.ok) {
