@@ -151,12 +151,13 @@
     },
     {
       "label": "Leadership & Community",
-      "text": "Active Member at ESAB AIUB, Former IEEE Member, and volunteer at university technical events & workshops."
+      "text": "Active Member at ESAB AIUB and volunteer at university technical events & workshops."
     }
   ],
   "languages": [
     { "name": "Bangla", "level": "Native" },
-    { "name": "English", "level": "Professional" }
+    { "name": "English", "level": "Professional" },
+    { "name": "Hindi", "level": "Conversational" }
   ],
   "soft_skills": [
     "Problem-Solving · Analytical Thinking · Quick Learner",

@@ -557,18 +557,47 @@ const Resume = memo(() => {
             </div>
           </section>
 
-          {/* Leadership & Extracurricular Activities */}
+          {/* Activities & Interests */}
           <section className="space-y-3">
             <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-fg-muted pb-2 border-b border-subtle">
-              Leadership &amp; Extracurricular Activities
+              Activities &amp; Interests
             </h2>
             <ul className="space-y-1.5 text-sm text-fg-secondary">
               <li>
-                · Active Member — Engineering Students Association of Bangladesh (ESAB AIUB)
+                · <span className="font-medium text-fg">Open Source</span> — Maintains 30+ public
+                repositories &amp; developer utilities on GitHub (DNet Meter, Daily-Life-Tracker,
+                AI README Generator, PDF-to-Markdown).
               </li>
-              <li>· Former Member — Institute of Electrical and Electronics Engineers (IEEE)</li>
-              <li>· Volunteer at university technical events and engineering workshops</li>
+              <li>
+                · <span className="font-medium text-fg">Leadership &amp; Community</span> — Active
+                Member at Engineering Students Association of Bangladesh (ESAB AIUB) and volunteer
+                at university technical events &amp; workshops.
+              </li>
             </ul>
+          </section>
+
+          {/* Languages & Soft Skills */}
+          <section className="space-y-3">
+            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-fg-muted pb-2 border-b border-subtle">
+              Languages &amp; Soft Skills
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 text-sm text-fg-secondary">
+              <div className="sm:col-span-5 space-y-1">
+                <div>
+                  <span className="font-medium text-fg">Bangla</span> — Native
+                </div>
+                <div>
+                  <span className="font-medium text-fg">English</span> — Professional
+                </div>
+                <div>
+                  <span className="font-medium text-fg">Hindi</span> — Conversational
+                </div>
+              </div>
+              <div className="sm:col-span-7 sm:border-l sm:border-subtle sm:pl-5 space-y-1">
+                <div>Problem-Solving · Analytical Thinking · Quick Learner</div>
+                <div>Attention to Detail · Team Collaboration · Adaptability</div>
+              </div>
+            </div>
           </section>
         </article>
       </div>
