@@ -30,19 +30,19 @@
     },
     {
       "institution": "Giasuddin Islamic Model College, Narayangonj",
-      "degree": "HSC (Science)",
+      "degree": "Higher Secondary Certificate (HSC)",
       "location": "Narayangonj",
       "period": "2019 – 2021",
-      "details": "GPA 5.00 / 5.00",
-      "compact": true
+      "details": "Science · GPA 5.00 / 5.00",
+      "compact": false
     },
     {
       "institution": "Siddhirganj Reboti Mohan Pilot School & College",
-      "degree": "SSC (Science)",
+      "degree": "Secondary School Certificate (SSC)",
       "location": "Narayangonj",
       "period": "2017 – 2019",
-      "details": "GPA 4.83 / 5.00",
-      "compact": true
+      "details": "Science · GPA 4.83 / 5.00",
+      "compact": false
     }
   ],
   "research": null,
@@ -99,7 +99,7 @@
     },
     {
       "name": "VoiceMenu — AI Voice Ordering QR Menu",
-      "badge": "Client Project",
+      "badge": "Personal Project",
       "stack": "React.js, TypeScript, Tailwind CSS, Supabase (SQL), Gemini API, QR Code APIs",
       "links": [
         { "label": "Live", "url": "https://voicemenu.app/" }
@@ -147,7 +147,7 @@
   "activities": [
     {
       "label": "Open Source",
-      "text": "Maintains 30+ public repositories & developer utilities on GitHub (DNet Meter, Daily-Life-Tracker, AI README Generator, PDF-to-Markdown)."
+      "text": "Maintains 30+ public repositories & developer tools on GitHub (DNet Meter, Daily-Life-Tracker, AI README Generator)."
     },
     {
       "label": "Leadership & Community",

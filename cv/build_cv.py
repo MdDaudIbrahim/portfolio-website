@@ -198,8 +198,8 @@ def build_docx(data: dict, photo_file: Path, with_photo: bool, out_path: Path):
     section = doc.sections[0]
     section.page_width = Mm(210)
     section.page_height = Mm(297)
-    section.top_margin = Mm(9.0)
-    section.bottom_margin = Mm(8.5)
+    section.top_margin = Mm(8.0)
+    section.bottom_margin = Mm(7.5)
     section.left_margin = Mm(13.0)
     section.right_margin = Mm(13.0)
 
@@ -596,7 +596,7 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
   <style>
     @page {{
       size: A4 portrait;
-      margin: 9mm 13mm 8.5mm 13mm;
+      margin: 8mm 13mm 7.5mm 13mm;
     }}
     * {{
       box-sizing: border-box;
@@ -607,8 +607,8 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       font-family: "Calibri", "Segoe UI", -apple-system, BlinkMacSystemFont, "Arial", sans-serif;
       color: #2a2f37;
       background: #ffffff;
-      font-size: 8.6pt;
-      line-height: 1.32;
+      font-size: 8.5pt;
+      line-height: 1.3;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }}
@@ -619,7 +619,7 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       text-decoration-thickness: 0.7px;
     }}
     .header {{
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }}
     .header-centered {{
       text-align: center;
@@ -635,8 +635,8 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       min-width: 0;
     }}
     .photo {{
-      width: 20.5mm;
-      height: 24.6mm;
+      width: 20mm;
+      height: 24mm;
       object-fit: cover;
       object-position: top center;
       border: 0.8px solid #d1d5db;
@@ -645,55 +645,55 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       flex-shrink: 0;
     }}
     h1 {{
-      font-size: 19.5pt;
+      font-size: 19pt;
       font-weight: 700;
       letter-spacing: -0.015em;
       color: #111827;
-      line-height: 1.06;
-      margin-bottom: 2.5px;
+      line-height: 1.05;
+      margin-bottom: 2px;
     }}
     .headline {{
-      font-size: 9.2pt;
+      font-size: 9.1pt;
       font-weight: 500;
       color: #526071;
-      margin-bottom: 2.5px;
+      margin-bottom: 2px;
     }}
     .contact-bar {{
-      font-size: 8.45pt;
+      font-size: 8.4pt;
       color: #1f2937;
-      margin-bottom: 2px;
+      margin-bottom: 1.8px;
     }}
     .sep {{
       color: #94a3b8;
       margin: 0 5px;
     }}
     .availability {{
-      font-size: 8.05pt;
+      font-size: 8pt;
       font-style: italic;
       color: #606a78;
     }}
     section {{
-      margin-bottom: 8.5px;
+      margin-bottom: 7px;
     }}
     section:last-child {{
       margin-bottom: 0;
     }}
     h2 {{
-      font-size: 8.95pt;
+      font-size: 8.85pt;
       font-weight: 700;
       letter-spacing: 0.065em;
       text-transform: uppercase;
       color: #1e3a5f;
-      padding-bottom: 2px;
+      padding-bottom: 1.8px;
       border-bottom: 1.1px solid #1e3a5f;
-      margin-bottom: 4.5px;
+      margin-bottom: 4px;
       page-break-after: avoid;
       break-after: avoid;
     }}
     .summary {{
-      font-size: 8.55pt;
+      font-size: 8.45pt;
       color: #2a2f37;
-      line-height: 1.36;
+      line-height: 1.34;
     }}
     .row-between {{
       display: flex;
@@ -702,33 +702,36 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       gap: 10px;
     }}
     .entry-title {{
-      font-size: 8.85pt;
+      font-size: 8.75pt;
       font-weight: 700;
       color: #111827;
     }}
     .entry-meta {{
-      font-size: 8.15pt;
+      font-size: 8.1pt;
       color: #606a78;
       white-space: nowrap;
       flex-shrink: 0;
     }}
     .entry-sub {{
-      font-size: 8.25pt;
+      font-size: 8.15pt;
       color: #606a78;
     }}
     .entry-org {{
-      font-size: 8.35pt;
+      font-size: 8.25pt;
       font-style: italic;
       color: #526071;
       margin-top: 0.5px;
-      margin-bottom: 2.5px;
+      margin-bottom: 2px;
     }}
     .edu-entry {{
-      margin-bottom: 3px;
+      margin-bottom: 2.5px;
+    }}
+    .edu-entry:last-child {{
+      margin-bottom: 0;
     }}
     .edu-compact {{
       margin-top: 2px;
-      font-size: 8.3pt;
+      font-size: 8.2pt;
     }}
     .edu-compact-deg {{
       font-weight: 700;
@@ -739,10 +742,10 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       align-items: baseline;
       gap: 5.5px;
       padding-left: 3.5px;
-      margin-top: 1.5px;
-      font-size: 8.4pt;
+      margin-top: 1.2px;
+      font-size: 8.3pt;
       color: #2a2f37;
-      line-height: 1.32;
+      line-height: 1.3;
     }}
     .dot {{
       color: #1e3a5f;
@@ -750,9 +753,9 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       flex-shrink: 0;
     }}
     .skill-row {{
-      font-size: 8.45pt;
-      margin-bottom: 2px;
-      line-height: 1.32;
+      font-size: 8.35pt;
+      margin-bottom: 1.6px;
+      line-height: 1.3;
     }}
     .skill-row:last-child {{
       margin-bottom: 0;
@@ -765,7 +768,7 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       color: #2a2f37;
     }}
     .proj-entry {{
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       page-break-inside: avoid;
       break-inside: avoid;
     }}

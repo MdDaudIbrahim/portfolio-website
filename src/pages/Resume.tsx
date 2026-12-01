@@ -62,7 +62,7 @@ const HIGHLIGHTED_PROJECTS = [
       'Commercial online storefront for authentic designer and niche perfume decants (5ml, 10ml, 15ml) in Bangladesh, featuring interactive 3D visuals, Supabase backend, Express APIs, and checkout for Dhaka delivery, nationwide COD, bKash, and Nagad.',
   },
   {
-    name: 'VoiceMenu (Client Project)',
+    name: 'VoiceMenu (Personal Project)',
     stack: 'React.js, TypeScript, Tailwind CSS, Supabase (SQL), Gemini API, QR Code APIs',
     linkLabel: 'voicemenu.app',
     linkUrl: 'https://voicemenu.app/',
