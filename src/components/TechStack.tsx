@@ -135,13 +135,13 @@ const STACK_CATEGORIES: StackCategory[] = [
     items: [
       { name: 'Git', icon: `${DEVICON}/git/git-original.svg` },
       { name: 'GitHub', icon: `${DEVICON}/github/github-original.svg`, invertInDark: true },
-      { name: 'Linux', icon: `${DEVICON}/linux/linux-original.svg` },
       { name: 'VS Code', icon: `${DEVICON}/vscode/vscode-original.svg` },
-      { name: 'Antigravity' },
+      { name: 'Linux', icon: `${DEVICON}/linux/linux-original.svg` },
       { name: 'Jupyter Notebook', icon: `${DEVICON}/jupyter/jupyter-original.svg` },
       { name: 'Docker', icon: `${DEVICON}/docker/docker-original.svg` },
       { name: 'MATLAB', icon: `${DEVICON}/matlab/matlab-original.svg` },
       { name: 'Microsoft Excel' },
+      { name: 'Antigravity' },
     ],
   },
 ];

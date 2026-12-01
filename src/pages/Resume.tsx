@@ -48,7 +48,7 @@ const SKILL_GROUPS = [
   },
   {
     label: 'Tools & Platforms',
-    items: 'Git, GitHub, Linux, VS Code, Antigravity, Jupyter Notebook, Docker, MATLAB, Microsoft Excel',
+    items: 'Git, GitHub, VS Code, Linux, Jupyter Notebook, Docker, MATLAB, Microsoft Excel, Antigravity',
   },
 ];
 
