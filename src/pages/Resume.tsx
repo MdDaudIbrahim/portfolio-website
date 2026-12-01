@@ -153,7 +153,7 @@ const Resume = memo(() => {
   const printBlobUrlRef = useRef<string | null>(null);
 
   usePageMeta({
-    title: 'CV — Md. Daud Ibrahim | Software Engineer, Full-Stack & AI/ML Developer',
+    title: 'CV — Md. Daud Ibrahim | Full-Stack Developer, AI/ML Engineer & Data Analysis',
     description:
       'Downloadable ATS-friendly CV of Md. Daud Ibrahim (BSc CSE @ AIUB, Dhaka, Bangladesh)—skills, Dada Trading House IT reporting experience, and 10+ deployed software projects.',
     path: '/cv',
@@ -325,8 +325,7 @@ const Resume = memo(() => {
                   Md. Daud Ibrahim
                 </h1>
                 <p className="text-sm sm:text-base text-fg-secondary font-medium">
-                  Software Engineer · Full-Stack &amp; Frontend Developer · AI/ML &amp; Data
-                  Analysis
+                  Full-Stack Developer · AI/ML Engineer · Data Analysis
                 </p>
                 <p className="inline-flex items-center gap-1.5 font-mono text-[11px] sm:text-xs text-fg-muted">
                   <Calendar className="w-3.5 h-3.5 text-accent shrink-0" />
