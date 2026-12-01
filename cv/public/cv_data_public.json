@@ -150,12 +150,12 @@
   ],
   "activities": [
     {
-      "label": "Open Source",
-      "text": "Maintains 30+ public repositories & developer tools on GitHub (DNet Meter, Daily-Life-Tracker, AI README Generator)."
+      "label": "Activities",
+      "text": "Active Member at ESAB AIUB · Maintains 30+ public repositories & developer tools on GitHub."
     },
     {
-      "label": "Community & Interests",
-      "text": "Active Member at ESAB AIUB · Interests: Applied AI Tooling, Quantitative Finance & Algorithmic Trading Research."
+      "label": "Interests",
+      "text": "Applied AI & LLMs · Full-Stack Development · Computer Vision · Stock Market Analysis & Trading · Quantitative Finance · Open-Source Development"
     }
   ],
   "languages": [

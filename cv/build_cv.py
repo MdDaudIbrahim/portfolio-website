@@ -969,7 +969,7 @@ def verify_pdf(pdf_path: Path, tag: str):
         total_chars = len(full_text)
 
     leaks = [
-        kw for kw in ("thesis", "stock market", "structural instability", "hidden markov", "lightgbm", "lstm", "shap")
+        kw for kw in ("thesis", "bangladesh stock market", "structural instability", "hidden markov", "lightgbm", "lstm", "shap")
         if kw in full_text.lower()
     ]
     if leaks:

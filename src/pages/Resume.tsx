@@ -566,14 +566,14 @@ const Resume = memo(() => {
             </h2>
             <ul className="space-y-1.5 text-sm text-fg-secondary">
               <li>
-                · <span className="font-medium text-fg">Open Source</span> — Maintains 30+ public
-                repositories &amp; developer utilities on GitHub (DNet Meter, Daily-Life-Tracker,
-                AI README Generator, PDF-to-Markdown).
+                · <span className="font-medium text-fg">Activities</span> — Active Member at
+                Engineering Students Association of Bangladesh (ESAB AIUB) · Maintains 30+ public
+                repositories &amp; developer tools on GitHub.
               </li>
               <li>
-                · <span className="font-medium text-fg">Community &amp; Interests</span> — Active
-                Member at Engineering Students Association of Bangladesh (ESAB AIUB) · Interests:
-                Applied AI Tooling, Quantitative Finance &amp; Algorithmic Trading Research.
+                · <span className="font-medium text-fg">Interests</span> — Applied AI &amp; LLMs ·
+                Full-Stack Development · Computer Vision · Stock Market Analysis &amp; Trading ·
+                Quantitative Finance · Open-Source Development
               </li>
             </ul>
           </section>
