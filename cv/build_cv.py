@@ -347,12 +347,17 @@ def build_docx(data: dict, photo_file: Path, with_photo: bool, out_path: Path):
         p_x1.paragraph_format.keep_with_next = True
         add_right_tab_stop(p_x1, usable_dxa)
         set_run_style(p_x1.add_run(f"{exp['role']} ({exp['type']})"), size=9.1, bold=True, color=DARK_RGB)
-        set_run_style(p_x1.add_run(f"\t{exp['location']}"), size=8.5, color=MUTED_RGB)
+        set_run_style(p_x1.add_run(f"\t{exp['period']}"), size=8.5, color=MUTED_RGB)
 
         p_x2 = doc.add_paragraph()
         p_x2.paragraph_format.space_before = Pt(0)
         p_x2.paragraph_format.space_after = Pt(2.0)
-        set_run_style(p_x2.add_run(exp["organization"]), size=8.6, italic=True, color=MUTED_RGB)
+        set_run_style(
+            p_x2.add_run(f"{exp['organization']}  ·  {exp['location']}"),
+            size=8.6,
+            italic=True,
+            color=MUTED_RGB,
+        )
 
         for b in exp["bullets"]:
             pb = doc.add_paragraph()
@@ -550,9 +555,9 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
             <div class="exp-entry">
               <div class="row-between">
                 <div class="entry-title">{esc(x["role"])} ({esc(x["type"])})</div>
-                <div class="entry-meta">{esc(x["location"])}</div>
+                <div class="entry-meta">{esc(x["period"])}</div>
               </div>
-              <div class="entry-org">{esc(x["organization"])}</div>
+              <div class="entry-org">{esc(x["organization"])} · {esc(x["location"])}</div>
               {bullets}
             </div>
             """

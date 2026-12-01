@@ -469,10 +469,12 @@ const Resume = memo(() => {
                 <h3 className="font-display text-base sm:text-lg font-semibold text-fg">
                   IT Operations &amp; Reporting Associate (Part-Time)
                 </h3>
-                <span className="font-mono text-xs text-fg-muted">Dhaka, Bangladesh</span>
+                <span className="font-mono text-xs text-fg-muted tabular-nums">
+                  Apr 2025 – Present
+                </span>
               </div>
               <p className="text-sm text-fg-secondary font-medium">
-                Dada Trading House (Official Distributor of Robi Axiata Limited)
+                Dada Trading House (Official Distributor of Robi Axiata Limited) · Dhaka, Bangladesh
               </p>
               <ul className="space-y-1.5 pt-1 text-sm text-fg-secondary">
                 <li className="flex items-start gap-2.5">
