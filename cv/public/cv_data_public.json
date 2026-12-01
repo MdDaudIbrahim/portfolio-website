@@ -18,28 +18,31 @@
     "label": "LinkedIn",
     "url": "https://www.linkedin.com/in/mddaudibrahim"
   },
-  "summary": "BSc Computer Science & Engineering undergraduate at AIUB (Expected 2027) specializing in full-stack web engineering, applied AI/LLMs, computer vision, and data analysis. Built and shipped 10+ production web apps, AI utilities, and Windows desktop software using React.js, Next.js, TypeScript, Node.js, Python, PyTorch, SQL, and Supabase—backed by real-world IT operations and hourly Excel reporting experience.",
+  "summary": "BSc Computer Science & Engineering undergraduate at AIUB (Expected 2027) specializing in full-stack web engineering, applied AI/LLMs, computer vision, and data analysis. Built and shipped 10+ production web apps, AI tools, and desktop utilities using React.js, Next.js, TypeScript, Node.js, Python, PyTorch, SQL, and Supabase.",
   "education": [
     {
       "institution": "American International University-Bangladesh (AIUB)",
       "degree": "BSc in Computer Science and Engineering",
       "location": "Dhaka, Bangladesh",
       "period": "Sep 2022 – Expected 2027",
-      "details": "CGPA 3.30 / 4.00"
+      "details": "CGPA 3.30 / 4.00",
+      "compact": false
     },
     {
       "institution": "Giasuddin Islamic Model College, Narayangonj",
-      "degree": "Higher Secondary Certificate (HSC), Science",
+      "degree": "HSC (Science)",
       "location": "Narayangonj",
       "period": "2019 – 2021",
-      "details": "GPA 5.00 / 5.00"
+      "details": "GPA 5.00 / 5.00",
+      "compact": true
     },
     {
-      "institution": "Siddhirganj Reboti Mohan Pilot School and College",
-      "degree": "Secondary School Certificate (SSC), Science",
+      "institution": "Siddhirganj Reboti Mohan Pilot School & College",
+      "degree": "SSC (Science)",
       "location": "Narayangonj",
       "period": "2011 – 2019",
-      "details": "GPA 4.83 / 5.00"
+      "details": "GPA 4.83 / 5.00",
+      "compact": true
     }
   ],
   "research": null,
@@ -51,93 +54,83 @@
       "location": "Dhaka, Bangladesh",
       "period": "Part-Time · Present",
       "bullets": [
-        "Extract technical distribution datasets from web portals, clean and structure spreadsheets in Microsoft Excel, and deliver hourly performance summaries across daily 12-hour operational cycles.",
-        "Support telecom distribution marketing campaigns through promotional poster design, structured report generation, routine IT system checks, and technical troubleshooting."
+        "Extract technical distribution datasets from web portals, structure spreadsheets in Microsoft Excel, and deliver hourly performance reports across daily 12-hour operational cycles.",
+        "Support telecom marketing campaigns with promotional poster design, structured reporting, routine IT maintenance, and troubleshooting."
       ]
     }
   ],
   "skills": [
     {
       "category": "Programming Languages",
-      "items": "C++ · Java · Python · R · JavaScript · TypeScript · SQL · PL/SQL"
+      "items": "C++, Java, Python, R, JavaScript, TypeScript, SQL, PL/SQL"
     },
     {
       "category": "Web Development",
-      "items": "React.js · Next.js · Node.js · REST APIs · JWT · HTML · CSS · Tailwind CSS"
+      "items": "React.js, Next.js, Node.js, REST APIs, JWT, HTML, CSS, Tailwind CSS"
     },
     {
       "category": "Databases",
-      "items": "MongoDB · MySQL · Supabase · Firebase · Oracle"
+      "items": "MongoDB, MySQL, Supabase, Firebase, Oracle"
     },
     {
       "category": "ML, Data Science & Computer Vision",
-      "items": "PyTorch · Torchvision · OpenCV · Pandas · NumPy · Matplotlib · Seaborn · ggplot2 · RStudio"
+      "items": "PyTorch, Torchvision, OpenCV, Pandas, NumPy, Matplotlib, Seaborn, ggplot2, RStudio"
     },
     {
       "category": "AI & Generative AI",
-      "items": "LLMs · Prompt Engineering · RAG · AI API Integration · Hugging Face · Ollama · LM Studio"
+      "items": "LLMs, Prompt Engineering, RAG, AI API Integration, Hugging Face, Ollama, LM Studio"
     },
     {
       "category": "Tools & Platforms",
-      "items": "Git · GitHub · VS Code · Antigravity · Jupyter Notebook · Docker · MATLAB · Microsoft Excel"
+      "items": "Git, GitHub, VS Code, Antigravity, Jupyter Notebook, Docker, MATLAB, Microsoft Excel"
     }
   ],
   "projects": [
     {
-      "name": "PocketPerfumer — Full-Stack E-Commerce Platform (Client Project)",
-      "stack": "React.js · TypeScript · Tailwind CSS · Node.js (Express) · Supabase · Three.js · Gemini API",
+      "name": "PocketPerfumer — E-Commerce Platform",
+      "badge": "Client Project",
+      "stack": "React.js, TypeScript, Tailwind CSS, Node.js (Express), Supabase, Three.js, Gemini API",
       "link_label": "Live",
       "link_url": "https://pocketperfumer.com/",
       "bullets": [
-        "Built a commercial perfume decant storefront (5ml, 10ml, 15ml) with interactive 3D visuals, Supabase backend, Express APIs, and checkout for Dhaka delivery, nationwide COD, bKash, and Nagad."
-      ],
-      "impact": "Shipped a live client e-commerce platform serving customers across Bangladesh (private repo)."
+        "Built a production perfume decant storefront (5ml, 10ml, 15ml) with interactive 3D visuals, Express APIs, Supabase backend, and checkout supporting Dhaka delivery, nationwide COD, bKash, and Nagad."
+      ]
     },
     {
-      "name": "VoiceMenu — AI-Powered Conversational QR Menu (Client Project)",
-      "stack": "React.js · TypeScript · Tailwind CSS · Supabase (SQL) · Gemini API · QR Code APIs",
+      "name": "VoiceMenu — AI Voice Ordering QR Menu",
+      "badge": "Client Project",
+      "stack": "React.js, TypeScript, Tailwind CSS, Supabase (SQL), Gemini API, QR Code APIs",
       "link_label": "Live",
       "link_url": "https://voicemenu.app/",
       "bullets": [
-        "Engineered a browser-based QR dining platform integrating Gemini API, Supabase SQL schemas, and QR scanning to convert restaurant tables into conversational voice ordering stations."
-      ],
-      "impact": "Eliminated dedicated hardware and native app installs by running voice ordering in mobile browsers."
+        "Engineered a browser-based QR dining platform using Gemini API and Supabase SQL to turn restaurant tables into conversational voice ordering stations without dedicated hardware or app installs."
+      ]
     },
     {
-      "name": "DNet Meter — Windows Taskbar Speed & Bandwidth Monitor",
-      "stack": "Python · PyQt6 · psutil · Windows Registry API · PyInstaller",
+      "name": "DNet Meter — Windows Taskbar Speed Monitor",
+      "badge": "",
+      "stack": "Python, PyQt6, psutil, Windows Registry API, PyInstaller",
       "link_label": "GitHub",
       "link_url": "https://github.com/MdDaudIbrahim/DNet-Meter",
       "bullets": [
-        "Developed a native Windows 10/11 taskbar bandwidth monitor with custom PyQt6 QPainter overlays, psutil telemetry, startup registry integration, analytics dashboard, and a standalone .exe setup installer."
-      ],
-      "impact": "Packaged as a lightweight, zero-dependency Windows desktop utility requiring no Python runtime."
+        "Developed a lightweight Windows 10/11 taskbar bandwidth monitor with custom PyQt6 overlays, real-time psutil telemetry, live analytics dashboard, and a zero-dependency standalone .exe installer."
+      ]
     },
     {
-      "name": "Ultra-Visual Data Analysis — Interactive EDA & ML Web App",
-      "stack": "Python · Streamlit · Pandas · NumPy · Plotly · Seaborn · Matplotlib · Scikit-learn",
+      "name": "Ultra-Visual Data Analysis — Interactive EDA & ML Studio",
+      "badge": "",
+      "stack": "Python, Streamlit, Pandas, NumPy, Plotly, Seaborn, Matplotlib, Scikit-learn",
       "link_label": "GitHub",
       "link_url": "https://github.com/MdDaudIbrahim/Ultra-Visual-Data-Analysis",
       "bullets": [
-        "Created an interactive data analytics application for CSV/Excel datasets featuring automated exploratory profiling, interactive Plotly/Seaborn visualizations, and Scikit-learn modeling workflows."
-      ],
-      "impact": "Streamlined dataset exploration and visual report generation without writing boilerplate scripts."
-    },
-    {
-      "name": "AI README Generator — Multi-LLM Documentation Tool",
-      "stack": "React.js · TypeScript · Vite · Gemini / OpenAI / Anthropic APIs",
-      "link_label": "Live",
-      "link_url": "https://ai-readme-generator-github.netlify.app/",
-      "bullets": [
-        "Built a client-side developer tool that inspects public GitHub repositories and generates structured Markdown READMEs using user-supplied Gemini, OpenAI, or Anthropic API keys kept strictly in-browser."
-      ],
-      "impact": "Automated technical repository documentation with zero server-side API key exposure."
+        "Created an interactive data analytics web app for CSV/Excel datasets supporting automated exploratory profiling, interactive Plotly/Seaborn charts, and Scikit-learn modeling workflows."
+      ]
     }
   ],
   "activities": [
     {
       "label": "Open Source",
-      "text": "Maintains 30+ public repositories & developer tools on GitHub (DNet Meter, Ultra-Visual Data Analysis, PDF-to-Markdown)."
+      "text": "Maintains 30+ public repositories & tools on GitHub (DNet Meter, Ultra-Visual Data Analysis, PDF-to-Markdown)."
     },
     {
       "label": "Leadership & Community",

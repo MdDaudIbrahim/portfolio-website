@@ -1,12 +1,12 @@
 """
-Generates Md. Daud Ibrahim's crisp 1-page modern ATS-friendly CV in 4 synced editions:
-  1. Public (With Photo)   -> cv/public/Md_Daud_Ibrahim_CV_Public.{pdf,docx,html} (+ synced to public/Md_Daud_Ibrahim_CV.*)
-  2. Public (No Photo)     -> cv/public/Md_Daud_Ibrahim_CV_Public_NoPhoto.{pdf,docx,html}
-  3. Private (With Photo)  -> cv/private/Md_Daud_Ibrahim_CV_Private_Full_Thesis.{pdf,docx,html} (gitignored, includes Research/Thesis)
-  4. Private (No Photo)    -> cv/private/Md_Daud_Ibrahim_CV_Private_NoPhoto.{pdf,docx,html} (gitignored, includes Research/Thesis)
+Generates Md. Daud Ibrahim's clean, airy, 1-page ATS-friendly CV in 2 public editions:
+  1. With Photo  -> cv/public/Md_Daud_Ibrahim_CV_Public.{pdf,docx,html} (+ synced to public/Md_Daud_Ibrahim_CV.*)
+  2. No Photo    -> cv/public/Md_Daud_Ibrahim_CV_Public_NoPhoto.{pdf,docx,html}
 
-Zero fabrication: uses strictly verified factual data from cv_data_*.json and real formal photo.
-Enforces strict 1-page PDF fit and zero thesis IP leak on Public editions.
+Design philosophy:
+  - Generous gallery margins (11.5mm top/bottom, 14mm left/right) and readable 9.0pt body typography
+  - Clean single-column ATS-safe layout, subtle steel-navy headings, crisp bullets (no cluttered symbols)
+  - Strict 1-page guarantee + zero thesis IP leak verification
 """
 
 import base64
@@ -31,18 +31,16 @@ CV_DIR = ROOT / "cv"
 PUBLIC_DIR = ROOT / "public"
 CROPPED_PHOTO = CV_DIR / "profile_cv_crop.jpg"
 
-# Clean executive steel-navy accent palette (ATS-safe & sharp in both color and B&W print)
 NAVY_HEX = "1E3A5F"
 NAVY_RGB = (30, 58, 95)
 LINK_HEX = "1D4E89"
 DARK_RGB = (17, 24, 39)
-BODY_RGB = (38, 43, 51)
-MUTED_RGB = (92, 102, 116)
+BODY_RGB = (42, 47, 55)
+MUTED_RGB = (96, 106, 120)
 
 VARIANTS = [
     {
         "label": "public_photo",
-        "scope": "public",
         "with_photo": True,
         "data_path": CV_DIR / "public" / "cv_data_public.json",
         "docx_out": CV_DIR / "public" / "Md_Daud_Ibrahim_CV_Public.docx",
@@ -52,32 +50,11 @@ VARIANTS = [
     },
     {
         "label": "public_nophoto",
-        "scope": "public",
         "with_photo": False,
         "data_path": CV_DIR / "public" / "cv_data_public.json",
         "docx_out": CV_DIR / "public" / "Md_Daud_Ibrahim_CV_Public_NoPhoto.docx",
         "html_out": CV_DIR / "public" / "Md_Daud_Ibrahim_CV_Public_NoPhoto.html",
         "pdf_out": CV_DIR / "public" / "Md_Daud_Ibrahim_CV_Public_NoPhoto.pdf",
-        "sync_to_website": False,
-    },
-    {
-        "label": "private_photo",
-        "scope": "private",
-        "with_photo": True,
-        "data_path": CV_DIR / "private" / "cv_data_private.json",
-        "docx_out": CV_DIR / "private" / "Md_Daud_Ibrahim_CV_Private_Full_Thesis.docx",
-        "html_out": CV_DIR / "private" / "Md_Daud_Ibrahim_CV_Private_Full_Thesis.html",
-        "pdf_out": CV_DIR / "private" / "Md_Daud_Ibrahim_CV_Private_Full_Thesis.pdf",
-        "sync_to_website": False,
-    },
-    {
-        "label": "private_nophoto",
-        "scope": "private",
-        "with_photo": False,
-        "data_path": CV_DIR / "private" / "cv_data_private.json",
-        "docx_out": CV_DIR / "private" / "Md_Daud_Ibrahim_CV_Private_NoPhoto.docx",
-        "html_out": CV_DIR / "private" / "Md_Daud_Ibrahim_CV_Private_NoPhoto.html",
-        "pdf_out": CV_DIR / "private" / "Md_Daud_Ibrahim_CV_Private_NoPhoto.pdf",
         "sync_to_website": False,
     },
 ]
@@ -134,13 +111,13 @@ def add_bottom_border(paragraph, color=NAVY_HEX, sz="8"):
     pPr = paragraph._p.get_or_add_pPr()
     pBdr = parse_xml(
         f'<w:pBdr {nsdecls("w")}>'
-        f'<w:bottom w:val="single" w:sz="{sz}" w:space="2" w:color="{color}"/>'
+        f'<w:bottom w:val="single" w:sz="{sz}" w:space="3" w:color="{color}"/>'
         "</w:pBdr>"
     )
     pPr.append(pBdr)
 
 
-def add_hyperlink(paragraph, text, url, font_size=8.2, color_hex=LINK_HEX, underline=True):
+def add_hyperlink(paragraph, text, url, font_size=8.8, color_hex=LINK_HEX, underline=True):
     part = paragraph.part
     r_id = part.relate_to(
         url,
@@ -192,7 +169,7 @@ def add_right_tab_stop(paragraph, pos_dxa):
     pPr.append(tabs)
 
 
-def set_run_style(run, size=8.3, bold=False, italic=False, color=BODY_RGB, font="Calibri"):
+def set_run_style(run, size=9.0, bold=False, italic=False, color=BODY_RGB, font="Calibri"):
     run.font.name = font
     run.font.size = Pt(size)
     run.bold = bold
@@ -200,16 +177,16 @@ def set_run_style(run, size=8.3, bold=False, italic=False, color=BODY_RGB, font=
     run.font.color.rgb = RGBColor(*color)
 
 
-def add_section_heading(doc, title: str, space_before=4.0):
+def add_section_heading(doc, title: str, space_before=7.5):
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(space_before)
-    p.paragraph_format.space_after = Pt(2.2)
+    p.paragraph_format.space_after = Pt(3.5)
     p.paragraph_format.keep_with_next = True
     r = p.add_run(title.upper())
-    set_run_style(r, size=8.8, bold=True, color=NAVY_RGB)
+    set_run_style(r, size=9.4, bold=True, color=NAVY_RGB)
     rPr = r._r.get_or_add_rPr()
     spacing = OxmlElement("w:spacing")
-    spacing.set(qn("w:val"), "14")
+    spacing.set(qn("w:val"), "16")
     rPr.append(spacing)
     add_bottom_border(p, color=NAVY_HEX, sz="8")
     return p
@@ -221,17 +198,16 @@ def build_docx(data: dict, photo_file: Path, with_photo: bool, out_path: Path):
     section = doc.sections[0]
     section.page_width = Mm(210)
     section.page_height = Mm(297)
-    section.top_margin = Mm(7.0)
-    section.bottom_margin = Mm(6.5)
-    section.left_margin = Mm(11.5)
-    section.right_margin = Mm(11.5)
+    section.top_margin = Mm(11.0)
+    section.bottom_margin = Mm(10.5)
+    section.left_margin = Mm(14.0)
+    section.right_margin = Mm(14.0)
 
-    usable_dxa = 10602  # 187mm
-    compact = bool(data.get("research"))
+    usable_dxa = 10318  # 182mm
 
     normal = doc.styles["Normal"]
     normal.font.name = "Calibri"
-    normal.font.size = Pt(8.2)
+    normal.font.size = Pt(9.0)
     normal.font.color.rgb = RGBColor(*BODY_RGB)
 
     # ---- HEADER ----
@@ -241,44 +217,44 @@ def build_docx(data: dict, photo_file: Path, with_photo: bool, out_path: Path):
         hdr.autofit = False
         remove_table_borders(hdr)
 
-        left_w = 9000
+        left_w = 8700
         right_w = usable_dxa - left_w
         c_l, c_r = hdr.cell(0, 0), hdr.cell(0, 1)
         c_l.width = Inches(left_w / 1440.0)
         c_r.width = Inches(right_w / 1440.0)
         c_l.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
         c_r.vertical_alignment = WD_ALIGN_VERTICAL.TOP
-        set_cell_margins(c_l, top=0, bottom=20, left=0, right=120)
-        set_cell_margins(c_r, top=0, bottom=20, left=40, right=0)
+        set_cell_margins(c_l, top=0, bottom=30, left=0, right=120)
+        set_cell_margins(c_r, top=0, bottom=30, left=40, right=0)
 
         p_name = c_l.paragraphs[0]
         p_name.paragraph_format.space_before = Pt(0)
-        p_name.paragraph_format.space_after = Pt(1.0)
-        set_run_style(p_name.add_run(data["name"]), size=18.5, bold=True, color=DARK_RGB)
+        p_name.paragraph_format.space_after = Pt(2.0)
+        set_run_style(p_name.add_run(data["name"]), size=20.0, bold=True, color=DARK_RGB)
 
         p_head = c_l.add_paragraph()
         p_head.paragraph_format.space_before = Pt(0)
-        p_head.paragraph_format.space_after = Pt(1.2)
-        set_run_style(p_head.add_run(data["headline"]), size=8.9, color=MUTED_RGB)
+        p_head.paragraph_format.space_after = Pt(2.0)
+        set_run_style(p_head.add_run(data["headline"]), size=9.4, color=MUTED_RGB)
 
         p_contact = c_l.add_paragraph()
         p_contact.paragraph_format.space_before = Pt(0)
-        p_contact.paragraph_format.space_after = Pt(1.0)
-        set_run_style(p_contact.add_run(f"{data['phone']}  |  "), size=8.2, color=DARK_RGB)
-        add_hyperlink(p_contact, data["email"], f"mailto:{data['email']}", font_size=8.2)
-        set_run_style(p_contact.add_run("  |  "), size=8.2, color=MUTED_RGB)
-        add_hyperlink(p_contact, data["website"]["label"], data["website"]["url"], font_size=8.2)
-        set_run_style(p_contact.add_run("  |  "), size=8.2, color=MUTED_RGB)
-        add_hyperlink(p_contact, data["github"]["label"], data["github"]["url"], font_size=8.2)
-        set_run_style(p_contact.add_run("  |  "), size=8.2, color=MUTED_RGB)
-        add_hyperlink(p_contact, data["linkedin"]["label"], data["linkedin"]["url"], font_size=8.2)
+        p_contact.paragraph_format.space_after = Pt(1.8)
+        set_run_style(p_contact.add_run(f"{data['phone']}  |  "), size=8.6, color=DARK_RGB)
+        add_hyperlink(p_contact, data["email"], f"mailto:{data['email']}", font_size=8.6)
+        set_run_style(p_contact.add_run("  |  "), size=8.6, color=MUTED_RGB)
+        add_hyperlink(p_contact, data["website"]["label"], data["website"]["url"], font_size=8.6)
+        set_run_style(p_contact.add_run("  |  "), size=8.6, color=MUTED_RGB)
+        add_hyperlink(p_contact, data["github"]["label"], data["github"]["url"], font_size=8.6)
+        set_run_style(p_contact.add_run("  |  "), size=8.6, color=MUTED_RGB)
+        add_hyperlink(p_contact, data["linkedin"]["label"], data["linkedin"]["url"], font_size=8.6)
 
         p_avail = c_l.add_paragraph()
         p_avail.paragraph_format.space_before = Pt(0)
         p_avail.paragraph_format.space_after = Pt(0)
         set_run_style(
             p_avail.add_run(f"{data['location']}  ·  {data['availability']}"),
-            size=7.9,
+            size=8.3,
             italic=True,
             color=MUTED_RGB,
         )
@@ -287,180 +263,162 @@ def build_docx(data: dict, photo_file: Path, with_photo: bool, out_path: Path):
         p_img.alignment = WD_ALIGN_PARAGRAPH.RIGHT
         p_img.paragraph_format.space_before = Pt(0)
         p_img.paragraph_format.space_after = Pt(0)
-        p_img.add_run().add_picture(str(photo_file), width=Mm(19.5))
+        p_img.add_run().add_picture(str(photo_file), width=Mm(21.5))
     else:
         p_name = doc.add_paragraph()
         p_name.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p_name.paragraph_format.space_before = Pt(0)
-        p_name.paragraph_format.space_after = Pt(1.0)
-        set_run_style(p_name.add_run(data["name"]), size=18.5, bold=True, color=DARK_RGB)
+        p_name.paragraph_format.space_after = Pt(2.0)
+        set_run_style(p_name.add_run(data["name"]), size=20.5, bold=True, color=DARK_RGB)
 
         p_head = doc.add_paragraph()
         p_head.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p_head.paragraph_format.space_before = Pt(0)
-        p_head.paragraph_format.space_after = Pt(1.0)
-        set_run_style(p_head.add_run(data["headline"]), size=8.9, color=MUTED_RGB)
+        p_head.paragraph_format.space_after = Pt(2.0)
+        set_run_style(p_head.add_run(data["headline"]), size=9.5, color=MUTED_RGB)
 
         p_contact = doc.add_paragraph()
         p_contact.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p_contact.paragraph_format.space_before = Pt(0)
-        p_contact.paragraph_format.space_after = Pt(1.0)
-        set_run_style(p_contact.add_run(f"{data['phone']}  |  "), size=8.2, color=DARK_RGB)
-        add_hyperlink(p_contact, data["email"], f"mailto:{data['email']}", font_size=8.2)
-        set_run_style(p_contact.add_run("  |  "), size=8.2, color=MUTED_RGB)
-        add_hyperlink(p_contact, data["website"]["label"], data["website"]["url"], font_size=8.2)
-        set_run_style(p_contact.add_run("  |  "), size=8.2, color=MUTED_RGB)
-        add_hyperlink(p_contact, data["github"]["label"], data["github"]["url"], font_size=8.2)
-        set_run_style(p_contact.add_run("  |  "), size=8.2, color=MUTED_RGB)
-        add_hyperlink(p_contact, data["linkedin"]["label"], data["linkedin"]["url"], font_size=8.2)
+        p_contact.paragraph_format.space_after = Pt(1.8)
+        set_run_style(p_contact.add_run(f"{data['phone']}  |  "), size=8.7, color=DARK_RGB)
+        add_hyperlink(p_contact, data["email"], f"mailto:{data['email']}", font_size=8.7)
+        set_run_style(p_contact.add_run("  |  "), size=8.7, color=MUTED_RGB)
+        add_hyperlink(p_contact, data["website"]["label"], data["website"]["url"], font_size=8.7)
+        set_run_style(p_contact.add_run("  |  "), size=8.7, color=MUTED_RGB)
+        add_hyperlink(p_contact, data["github"]["label"], data["github"]["url"], font_size=8.7)
+        set_run_style(p_contact.add_run("  |  "), size=8.7, color=MUTED_RGB)
+        add_hyperlink(p_contact, data["linkedin"]["label"], data["linkedin"]["url"], font_size=8.7)
 
         p_avail = doc.add_paragraph()
         p_avail.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p_avail.paragraph_format.space_before = Pt(0)
-        p_avail.paragraph_format.space_after = Pt(1.0)
+        p_avail.paragraph_format.space_after = Pt(2.0)
         set_run_style(
             p_avail.add_run(f"{data['location']}  ·  {data['availability']}"),
-            size=7.9,
+            size=8.3,
             italic=True,
             color=MUTED_RGB,
         )
 
     # ---- PROFESSIONAL SUMMARY ----
-    add_section_heading(doc, "Professional Summary", space_before=3.0)
+    add_section_heading(doc, "Professional Summary", space_before=6.0)
     p_sum = doc.add_paragraph()
     p_sum.paragraph_format.space_before = Pt(0)
-    p_sum.paragraph_format.space_after = Pt(1.0)
-    p_sum.paragraph_format.line_spacing = 1.07
-    set_run_style(p_sum.add_run(data["summary"]), size=8.15, color=BODY_RGB)
+    p_sum.paragraph_format.space_after = Pt(2.0)
+    p_sum.paragraph_format.line_spacing = 1.15
+    set_run_style(p_sum.add_run(data["summary"]), size=8.9, color=BODY_RGB)
 
     # ---- EDUCATION ----
-    add_section_heading(doc, "Education", space_before=3.8)
+    add_section_heading(doc, "Education", space_before=7.0)
     for idx, edu in enumerate(data["education"]):
-        p_e1 = doc.add_paragraph()
-        p_e1.paragraph_format.space_before = Pt(0 if idx == 0 else 1.4)
-        p_e1.paragraph_format.space_after = Pt(0.2)
-        p_e1.paragraph_format.keep_with_next = True
-        add_right_tab_stop(p_e1, usable_dxa)
-        set_run_style(p_e1.add_run(edu["degree"]), size=8.4, bold=True, color=DARK_RGB)
-        set_run_style(p_e1.add_run(f"\t{edu['period']}"), size=8.0, color=MUTED_RGB)
+        if edu.get("compact"):
+            p_c = doc.add_paragraph()
+            p_c.paragraph_format.space_before = Pt(2.0)
+            p_c.paragraph_format.space_after = Pt(1.0)
+            add_right_tab_stop(p_c, usable_dxa)
+            set_run_style(p_c.add_run(f"{edu['degree']} — "), size=8.7, bold=True, color=DARK_RGB)
+            set_run_style(p_c.add_run(f"{edu['institution']} · {edu['details']}"), size=8.5, color=MUTED_RGB)
+            set_run_style(p_c.add_run(f"\t{edu['period']}"), size=8.4, color=MUTED_RGB)
+        else:
+            p_e1 = doc.add_paragraph()
+            p_e1.paragraph_format.space_before = Pt(0 if idx == 0 else 2.5)
+            p_e1.paragraph_format.space_after = Pt(0.8)
+            p_e1.paragraph_format.keep_with_next = True
+            add_right_tab_stop(p_e1, usable_dxa)
+            set_run_style(p_e1.add_run(edu["degree"]), size=9.1, bold=True, color=DARK_RGB)
+            set_run_style(p_e1.add_run(f"\t{edu['period']}"), size=8.5, color=MUTED_RGB)
 
-        p_e2 = doc.add_paragraph()
-        p_e2.paragraph_format.space_before = Pt(0)
-        p_e2.paragraph_format.space_after = Pt(0.7)
-        detail_suffix = f"  ·  {edu['details']}" if edu.get("details") else ""
-        set_run_style(p_e2.add_run(f"{edu['institution']}{detail_suffix}"), size=7.95, color=MUTED_RGB)
-
-    # ---- RESEARCH / THESIS (Private CV only) ----
-    res = data.get("research")
-    if res:
-        add_section_heading(doc, "Research / Thesis", space_before=3.8)
-        p_r1 = doc.add_paragraph()
-        p_r1.paragraph_format.space_before = Pt(0)
-        p_r1.paragraph_format.space_after = Pt(0.3)
-        p_r1.paragraph_format.keep_with_next = True
-        set_run_style(p_r1.add_run(res["title"]), size=8.35, bold=True, color=DARK_RGB)
-
-        p_r2 = doc.add_paragraph()
-        p_r2.paragraph_format.space_before = Pt(0)
-        p_r2.paragraph_format.space_after = Pt(0.4)
-        set_run_style(p_r2.add_run(f"{res['status']}  |  {res['methods']}"), size=7.8, italic=True, color=MUTED_RGB)
-
-        p_r3 = doc.add_paragraph()
-        p_r3.paragraph_format.space_before = Pt(0)
-        p_r3.paragraph_format.space_after = Pt(0.6)
-        p_r3.paragraph_format.line_spacing = 1.06
-        set_run_style(p_r3.add_run("›  "), size=8.0, bold=True, color=NAVY_RGB)
-        set_run_style(p_r3.add_run(res["description"]), size=8.0, color=BODY_RGB)
+            p_e2 = doc.add_paragraph()
+            p_e2.paragraph_format.space_before = Pt(0)
+            p_e2.paragraph_format.space_after = Pt(1.5)
+            set_run_style(
+                p_e2.add_run(f"{edu['institution']}  ·  {edu['details']}"),
+                size=8.6,
+                color=MUTED_RGB,
+            )
 
     # ---- WORK EXPERIENCE ----
-    add_section_heading(doc, "Work Experience", space_before=3.8)
+    add_section_heading(doc, "Work Experience", space_before=7.0)
     for exp in data["experience"]:
         p_x1 = doc.add_paragraph()
         p_x1.paragraph_format.space_before = Pt(0)
-        p_x1.paragraph_format.space_after = Pt(0.3)
+        p_x1.paragraph_format.space_after = Pt(0.8)
         p_x1.paragraph_format.keep_with_next = True
         add_right_tab_stop(p_x1, usable_dxa)
-        set_run_style(p_x1.add_run(f"{exp['role']} ({exp['type']})"), size=8.4, bold=True, color=DARK_RGB)
-        set_run_style(p_x1.add_run(f"\t{exp['location']}"), size=8.0, color=MUTED_RGB)
+        set_run_style(p_x1.add_run(f"{exp['role']} ({exp['type']})"), size=9.1, bold=True, color=DARK_RGB)
+        set_run_style(p_x1.add_run(f"\t{exp['location']}"), size=8.5, color=MUTED_RGB)
 
         p_x2 = doc.add_paragraph()
         p_x2.paragraph_format.space_before = Pt(0)
-        p_x2.paragraph_format.space_after = Pt(0.9)
-        set_run_style(p_x2.add_run(exp["organization"]), size=7.95, italic=True, color=MUTED_RGB)
+        p_x2.paragraph_format.space_after = Pt(2.0)
+        set_run_style(p_x2.add_run(exp["organization"]), size=8.6, italic=True, color=MUTED_RGB)
 
         for b in exp["bullets"]:
             pb = doc.add_paragraph()
-            pb.paragraph_format.left_indent = Mm(2.6)
+            pb.paragraph_format.left_indent = Mm(3.2)
             pb.paragraph_format.space_before = Pt(0)
-            pb.paragraph_format.space_after = Pt(0.7)
-            pb.paragraph_format.line_spacing = 1.06
-            set_run_style(pb.add_run("›  "), size=8.0, bold=True, color=NAVY_RGB)
-            set_run_style(pb.add_run(b), size=8.0, color=BODY_RGB)
+            pb.paragraph_format.space_after = Pt(1.8)
+            pb.paragraph_format.line_spacing = 1.14
+            set_run_style(pb.add_run("•  "), size=8.7, bold=True, color=NAVY_RGB)
+            set_run_style(pb.add_run(b), size=8.7, color=BODY_RGB)
 
     # ---- TECHNICAL SKILLS ----
-    add_section_heading(doc, "Technical Skills", space_before=3.8)
+    add_section_heading(doc, "Technical Skills", space_before=7.0)
     for sk in data["skills"]:
         ps = doc.add_paragraph()
         ps.paragraph_format.space_before = Pt(0)
-        ps.paragraph_format.space_after = Pt(0.8)
-        ps.paragraph_format.line_spacing = 1.06
-        set_run_style(ps.add_run(f"{sk['category']}: "), size=8.1, bold=True, color=DARK_RGB)
-        set_run_style(ps.add_run(sk["items"]), size=8.05, color=BODY_RGB)
+        ps.paragraph_format.space_after = Pt(1.8)
+        ps.paragraph_format.line_spacing = 1.14
+        set_run_style(ps.add_run(f"{sk['category']}: "), size=8.7, bold=True, color=DARK_RGB)
+        set_run_style(ps.add_run(sk["items"]), size=8.65, color=BODY_RGB)
 
-    # ---- PROJECTS ----
-    add_section_heading(doc, "Projects", space_before=3.8)
-    proj_gap = 1.8 if compact else 2.0
+    # ---- SELECTED PROJECTS ----
+    add_section_heading(doc, "Selected Projects", space_before=7.0)
     for idx, proj in enumerate(data["projects"]):
         p_p1 = doc.add_paragraph()
-        p_p1.paragraph_format.space_before = Pt(0 if idx == 0 else proj_gap)
-        p_p1.paragraph_format.space_after = Pt(0.2)
+        p_p1.paragraph_format.space_before = Pt(0 if idx == 0 else 4.5)
+        p_p1.paragraph_format.space_after = Pt(0.6)
         p_p1.paragraph_format.keep_with_next = True
         add_right_tab_stop(p_p1, usable_dxa)
-        set_run_style(p_p1.add_run(proj["name"]), size=8.4, bold=True, color=DARK_RGB)
-        set_run_style(p_p1.add_run("\t"), size=7.9, color=MUTED_RGB)
-        add_hyperlink(p_p1, f"{proj['link_label']} ↗", proj["link_url"], font_size=8.0, color_hex=LINK_HEX)
+        set_run_style(p_p1.add_run(proj["name"]), size=9.05, bold=True, color=DARK_RGB)
+        if proj.get("badge"):
+            set_run_style(p_p1.add_run(f"  ({proj['badge']})"), size=8.2, italic=True, color=MUTED_RGB)
+        set_run_style(p_p1.add_run("\t"), size=8.4, color=MUTED_RGB)
+        add_hyperlink(p_p1, f"{proj['link_label']} ↗", proj["link_url"], font_size=8.5, color_hex=LINK_HEX)
 
         p_st = doc.add_paragraph()
         p_st.paragraph_format.space_before = Pt(0)
-        p_st.paragraph_format.space_after = Pt(0.6)
+        p_st.paragraph_format.space_after = Pt(1.4)
         p_st.paragraph_format.keep_with_next = True
-        set_run_style(p_st.add_run(proj["stack"]), size=7.7, italic=True, color=MUTED_RGB)
+        set_run_style(p_st.add_run(proj["stack"]), size=8.2, italic=True, color=MUTED_RGB)
 
         for b in proj["bullets"]:
             pb = doc.add_paragraph()
-            pb.paragraph_format.left_indent = Mm(2.6)
+            pb.paragraph_format.left_indent = Mm(3.2)
             pb.paragraph_format.space_before = Pt(0)
-            pb.paragraph_format.space_after = Pt(0.5)
-            pb.paragraph_format.line_spacing = 1.06
-            set_run_style(pb.add_run("›  "), size=8.0, bold=True, color=NAVY_RGB)
-            set_run_style(pb.add_run(b), size=8.0, color=BODY_RGB)
-
-        if proj.get("impact"):
-            pi = doc.add_paragraph()
-            pi.paragraph_format.left_indent = Mm(2.6)
-            pi.paragraph_format.space_before = Pt(0)
-            pi.paragraph_format.space_after = Pt(0.4)
-            pi.paragraph_format.line_spacing = 1.05
-            set_run_style(pi.add_run("◆  "), size=7.6, bold=True, color=NAVY_RGB)
-            set_run_style(pi.add_run(proj["impact"]), size=7.95, bold=True, color=NAVY_RGB)
+            pb.paragraph_format.space_after = Pt(1.2)
+            pb.paragraph_format.line_spacing = 1.14
+            set_run_style(pb.add_run("•  "), size=8.6, bold=True, color=NAVY_RGB)
+            set_run_style(pb.add_run(b), size=8.65, color=BODY_RGB)
 
     # ---- ACTIVITIES & INTERESTS ----
-    add_section_heading(doc, "Activities & Interests", space_before=3.8)
+    add_section_heading(doc, "Activities & Interests", space_before=7.0)
     for act in data["activities"]:
         pa = doc.add_paragraph()
         pa.paragraph_format.space_before = Pt(0)
-        pa.paragraph_format.space_after = Pt(0.9)
-        pa.paragraph_format.line_spacing = 1.06
-        set_run_style(pa.add_run(f"{act['label']} — "), size=8.0, bold=True, color=DARK_RGB)
-        set_run_style(pa.add_run(act["text"]), size=8.0, color=BODY_RGB)
+        pa.paragraph_format.space_after = Pt(1.6)
+        pa.paragraph_format.line_spacing = 1.14
+        set_run_style(pa.add_run(f"{act['label']} — "), size=8.65, bold=True, color=DARK_RGB)
+        set_run_style(pa.add_run(act["text"]), size=8.65, color=BODY_RGB)
 
     # ---- LANGUAGES & SOFT SKILLS ----
-    add_section_heading(doc, "Languages & Soft Skills", space_before=3.8)
+    add_section_heading(doc, "Languages & Soft Skills", space_before=7.0)
     ft = doc.add_table(rows=1, cols=2)
     ft.alignment = WD_TABLE_ALIGNMENT.CENTER
     ft.autofit = False
     remove_table_borders(ft)
-    left_w = 3800
+    left_w = 3700
     right_w = usable_dxa - left_w
     c_l, c_r = ft.cell(0, 0), ft.cell(0, 1)
     c_l.width = Inches(left_w / 1440.0)
@@ -468,7 +426,7 @@ def build_docx(data: dict, photo_file: Path, with_photo: bool, out_path: Path):
     c_l.vertical_alignment = WD_ALIGN_VERTICAL.TOP
     c_r.vertical_alignment = WD_ALIGN_VERTICAL.TOP
     set_cell_margins(c_l, top=0, bottom=0, left=0, right=80)
-    set_cell_margins(c_r, top=0, bottom=0, left=120, right=0)
+    set_cell_margins(c_r, top=0, bottom=0, left=140, right=0)
 
     tcPr = c_r._tc.get_or_add_tcPr()
     tcBorders = parse_xml(
@@ -481,15 +439,15 @@ def build_docx(data: dict, photo_file: Path, with_photo: bool, out_path: Path):
     for idx, lang in enumerate(data["languages"]):
         p_l = c_l.paragraphs[0] if idx == 0 else c_l.add_paragraph()
         p_l.paragraph_format.space_before = Pt(0)
-        p_l.paragraph_format.space_after = Pt(0.6)
-        set_run_style(p_l.add_run(f"{lang['name']}  "), size=8.0, bold=True, color=DARK_RGB)
-        set_run_style(p_l.add_run(lang["level"]), size=8.0, color=MUTED_RGB)
+        p_l.paragraph_format.space_after = Pt(1.2)
+        set_run_style(p_l.add_run(f"{lang['name']}  "), size=8.65, bold=True, color=DARK_RGB)
+        set_run_style(p_l.add_run(lang["level"]), size=8.65, color=MUTED_RGB)
 
     for idx, line in enumerate(data["soft_skills"]):
         p_r = c_r.paragraphs[0] if idx == 0 else c_r.add_paragraph()
         p_r.paragraph_format.space_before = Pt(0)
-        p_r.paragraph_format.space_after = Pt(0.6)
-        set_run_style(p_r.add_run(line), size=8.0, color=BODY_RGB)
+        p_r.paragraph_format.space_after = Pt(1.2)
+        set_run_style(p_r.add_run(line), size=8.65, color=BODY_RGB)
 
     doc.save(out_path)
 
@@ -503,15 +461,18 @@ def build_docx(data: dict, photo_file: Path, with_photo: bool, out_path: Path):
     tmp_path.replace(out_path)
 
 
-# ---------- HTML -> 1-Page ATS PDF Helpers ----------
+# ---------- HTML -> Airy 1-Page ATS PDF Helpers ----------
 
 def esc(s: str) -> str:
     return html.escape(s or "", quote=True)
 
 
 def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path: Path, pdf_path: Path):
-    compact = bool(data.get("research"))
-    photo_b64 = base64.b64encode(photo_file.read_bytes()).decode("ascii") if (with_photo and photo_file and photo_file.exists()) else ""
+    photo_b64 = (
+        base64.b64encode(photo_file.read_bytes()).decode("ascii")
+        if (with_photo and photo_file and photo_file.exists())
+        else ""
+    )
 
     if with_photo and photo_b64:
         header_html = f"""
@@ -541,37 +502,32 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
 
     edu_html = []
     for e in data["education"]:
-        det = f' · {esc(e["details"])}' if e.get("details") else ""
-        edu_html.append(
-            f"""
+        if e.get("compact"):
+            edu_html.append(
+                f"""
+            <div class="edu-compact row-between">
+              <div><span class="edu-compact-deg">{esc(e["degree"])}</span> — <span class="entry-sub">{esc(e["institution"])} · {esc(e["details"])}</span></div>
+              <div class="entry-meta">{esc(e["period"])}</div>
+            </div>
+            """
+            )
+        else:
+            edu_html.append(
+                f"""
             <div class="edu-entry">
               <div class="row-between">
                 <div class="entry-title">{esc(e["degree"])}</div>
                 <div class="entry-meta">{esc(e["period"])}</div>
               </div>
-              <div class="entry-sub">{esc(e["institution"])}{det}</div>
+              <div class="entry-sub">{esc(e["institution"])} · {esc(e["details"])}</div>
             </div>
             """
-        )
-
-    res = data.get("research")
-    research_html = (
-        f"""
-  <section>
-    <h2>Research / Thesis</h2>
-    <div class="entry-title">{esc(res["title"])}</div>
-    <div class="entry-sub">{esc(res["status"])} · {esc(res["methods"])}</div>
-    <div class="bullet-line"><span class="chev">›</span><span>{esc(res["description"])}</span></div>
-  </section>
-"""
-        if res
-        else ""
-    )
+            )
 
     exp_html = []
     for x in data["experience"]:
         bullets = "".join(
-            f'<div class="bullet-line"><span class="chev">›</span><span>{esc(b)}</span></div>'
+            f'<div class="bullet-line"><span class="dot">•</span><span>{esc(b)}</span></div>'
             for b in x["bullets"]
         )
         exp_html.append(
@@ -581,7 +537,7 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
                 <div class="entry-title">{esc(x["role"])} ({esc(x["type"])})</div>
                 <div class="entry-meta">{esc(x["location"])}</div>
               </div>
-              <div class="entry-sub">{esc(x["organization"])}</div>
+              <div class="entry-org">{esc(x["organization"])}</div>
               {bullets}
             </div>
             """
@@ -595,25 +551,20 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
 
     projects_html = []
     for p in data["projects"]:
+        badge = f' <span class="proj-badge">({esc(p["badge"])})</span>' if p.get("badge") else ""
         bullets = "".join(
-            f'<div class="bullet-line"><span class="chev">›</span><span>{esc(b)}</span></div>'
+            f'<div class="bullet-line"><span class="dot">•</span><span>{esc(b)}</span></div>'
             for b in p["bullets"]
-        )
-        impact = (
-            f'<div class="impact-line"><span class="dia">◆</span><span>{esc(p["impact"])}</span></div>'
-            if p.get("impact")
-            else ""
         )
         projects_html.append(
             f"""
             <div class="proj-entry">
               <div class="row-between">
-                <div class="entry-title">{esc(p["name"])}</div>
+                <div class="entry-title">{esc(p["name"])}{badge}</div>
                 <a class="proj-link" href="{esc(p["link_url"])}">{esc(p["link_label"])} ↗</a>
               </div>
               <div class="proj-stack">{esc(p["stack"])}</div>
               {bullets}
-              {impact}
             </div>
             """
         )
@@ -628,10 +579,6 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
     )
     soft_html = "".join(f'<div class="soft-row">{esc(s)}</div>' for s in data["soft_skills"])
 
-    section_mb = "5.5px" if compact else "6.0px"
-    proj_mb = "4.0px" if compact else "4.4px"
-    body_size = "8.05pt" if compact else "8.15pt"
-
     doc_html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -640,7 +587,7 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
   <style>
     @page {{
       size: A4 portrait;
-      margin: 7mm 11.5mm 6.5mm 11.5mm;
+      margin: 11mm 14mm 10.5mm 14mm;
     }}
     * {{
       box-sizing: border-box;
@@ -649,10 +596,10 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
     }}
     body {{
       font-family: "Calibri", "Segoe UI", -apple-system, BlinkMacSystemFont, "Arial", sans-serif;
-      color: #262b33;
+      color: #2a2f37;
       background: #ffffff;
-      font-size: {body_size};
-      line-height: 1.24;
+      font-size: 8.95pt;
+      line-height: 1.38;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }}
@@ -663,7 +610,7 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       text-decoration-thickness: 0.7px;
     }}
     .header {{
-      margin-bottom: 5.5px;
+      margin-bottom: 11px;
     }}
     .header-centered {{
       text-align: center;
@@ -672,72 +619,72 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }}
     .header-left {{
       flex: 1;
       min-width: 0;
     }}
     .photo {{
-      width: 19.5mm;
-      height: 23.4mm;
+      width: 21.5mm;
+      height: 25.8mm;
       object-fit: cover;
       object-position: top center;
-      border: 0.8px solid #cbd5e1;
+      border: 0.8px solid #d1d5db;
       border-radius: 3px;
       display: block;
       flex-shrink: 0;
     }}
     h1 {{
-      font-size: 18.5pt;
+      font-size: 20.5pt;
       font-weight: 700;
       letter-spacing: -0.015em;
       color: #111827;
-      line-height: 1.05;
-      margin-bottom: 2px;
+      line-height: 1.08;
+      margin-bottom: 3px;
     }}
     .headline {{
-      font-size: 8.85pt;
+      font-size: 9.4pt;
       font-weight: 500;
       color: #526071;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }}
     .contact-bar {{
-      font-size: 8.2pt;
+      font-size: 8.65pt;
       color: #1f2937;
-      margin-bottom: 1.5px;
+      margin-bottom: 2.5px;
     }}
     .sep {{
       color: #94a3b8;
       margin: 0 5px;
     }}
     .availability {{
-      font-size: 7.8pt;
+      font-size: 8.25pt;
       font-style: italic;
-      color: #5c6674;
+      color: #606a78;
     }}
     section {{
-      margin-bottom: {section_mb};
+      margin-bottom: 11px;
     }}
     section:last-child {{
       margin-bottom: 0;
     }}
     h2 {{
-      font-size: 8.65pt;
+      font-size: 9.2pt;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.065em;
       text-transform: uppercase;
       color: #1e3a5f;
-      padding-bottom: 1.5px;
+      padding-bottom: 2.5px;
       border-bottom: 1.1px solid #1e3a5f;
-      margin-bottom: 3px;
+      margin-bottom: 5.5px;
       page-break-after: avoid;
       break-after: avoid;
     }}
     .summary {{
-      font-size: 8.1pt;
-      color: #262b33;
-      line-height: 1.28;
+      font-size: 8.9pt;
+      color: #2a2f37;
+      line-height: 1.42;
     }}
     .row-between {{
       display: flex;
@@ -746,66 +693,57 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       gap: 10px;
     }}
     .entry-title {{
-      font-size: 8.45pt;
+      font-size: 9.1pt;
       font-weight: 700;
       color: #111827;
     }}
     .entry-meta {{
-      font-size: 7.9pt;
-      color: #5c6674;
+      font-size: 8.4pt;
+      color: #606a78;
       white-space: nowrap;
       flex-shrink: 0;
     }}
     .entry-sub {{
-      font-size: 7.85pt;
-      color: #5c6674;
-      margin-top: 0px;
+      font-size: 8.5pt;
+      color: #606a78;
+    }}
+    .entry-org {{
+      font-size: 8.6pt;
+      font-style: italic;
+      color: #526071;
+      margin-top: 0.5px;
+      margin-bottom: 3px;
     }}
     .edu-entry {{
-      margin-bottom: 1.8px;
+      margin-bottom: 4px;
     }}
-    .edu-entry:last-child {{
-      margin-bottom: 0;
+    .edu-compact {{
+      margin-top: 2.5px;
+      font-size: 8.55pt;
     }}
-    .exp-entry .entry-sub {{
-      font-style: italic;
-      margin-bottom: 1.5px;
+    .edu-compact-deg {{
+      font-weight: 700;
+      color: #111827;
     }}
     .bullet-line {{
       display: flex;
       align-items: baseline;
-      gap: 4.5px;
-      padding-left: 3px;
-      margin-top: 1px;
-      font-size: 8.0pt;
-      color: #262b33;
-      line-height: 1.23;
+      gap: 6px;
+      padding-left: 4px;
+      margin-top: 2px;
+      font-size: 8.7pt;
+      color: #2a2f37;
+      line-height: 1.38;
     }}
-    .chev {{
+    .dot {{
       color: #1e3a5f;
       font-weight: 700;
-      flex-shrink: 0;
-    }}
-    .impact-line {{
-      display: flex;
-      align-items: baseline;
-      gap: 4.5px;
-      padding-left: 3px;
-      margin-top: 1px;
-      font-size: 7.9pt;
-      font-weight: 700;
-      color: #1e3a5f;
-      line-height: 1.22;
-    }}
-    .dia {{
-      font-size: 6.8pt;
-      color: #1e3a5f;
       flex-shrink: 0;
     }}
     .skill-row {{
-      font-size: 8.05pt;
-      margin-bottom: 1.2px;
-      line-height: 1.23;
+      font-size: 8.7pt;
+      margin-bottom: 2.6px;
+      line-height: 1.38;
     }}
     .skill-row:last-child {{
       margin-bottom: 0;
@@ -815,34 +753,40 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       color: #111827;
     }}
     .skill-items {{
-      color: #262b33;
+      color: #2a2f37;
     }}
     .proj-entry {{
-      margin-bottom: {proj_mb};
+      margin-bottom: 8px;
       page-break-inside: avoid;
       break-inside: avoid;
     }}
     .proj-entry:last-child {{
       margin-bottom: 0;
     }}
+    .proj-badge {{
+      font-size: 8.1pt;
+      font-weight: 500;
+      font-style: italic;
+      color: #606a78;
+    }}
     .proj-stack {{
-      font-size: 7.65pt;
+      font-size: 8.2pt;
       font-style: italic;
       color: #64748b;
-      margin-top: 0px;
-      margin-bottom: 1px;
+      margin-top: 0.5px;
+      margin-bottom: 2px;
     }}
     .proj-link {{
-      font-size: 7.9pt;
+      font-size: 8.4pt;
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
     }}
     .act-line {{
-      font-size: 7.95pt;
-      color: #262b33;
-      margin-bottom: 1.5px;
-      line-height: 1.23;
+      font-size: 8.65pt;
+      color: #2a2f37;
+      margin-bottom: 2.5px;
+      line-height: 1.38;
     }}
     .act-line:last-child {{
       margin-bottom: 0;
@@ -853,28 +797,28 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
     }}
     .footer-grid {{
       display: grid;
-      grid-template-columns: 36% 64%;
+      grid-template-columns: 35% 65%;
       align-items: start;
     }}
     .footer-left {{
-      padding-right: 10px;
+      padding-right: 12px;
     }}
     .footer-right {{
-      padding-left: 12px;
+      padding-left: 16px;
       border-left: 1px solid #cbd5e1;
     }}
     .lang-row, .soft-row {{
-      font-size: 7.95pt;
-      margin-bottom: 1px;
+      font-size: 8.65pt;
+      margin-bottom: 2px;
     }}
     .lang-name {{
       font-weight: 700;
       color: #111827;
       display: inline-block;
-      min-width: 52px;
+      min-width: 56px;
     }}
     .lang-lvl {{
-      color: #5c6674;
+      color: #606a78;
     }}
   </style>
 </head>
@@ -889,7 +833,7 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
     <h2>Education</h2>
     {"".join(edu_html)}
   </section>
-{research_html}
+
   <section>
     <h2>Work Experience</h2>
     {"".join(exp_html)}
@@ -901,7 +845,7 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
   </section>
 
   <section>
-    <h2>Projects</h2>
+    <h2>Selected Projects</h2>
     {"".join(projects_html)}
   </section>
 
@@ -947,7 +891,7 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
         raise RuntimeError(f"PDF export failed: {res_proc.stderr}")
 
 
-def verify_pdf(pdf_path: Path, tag: str, scope: str):
+def verify_pdf(pdf_path: Path, tag: str):
     import pymupdf as fitz
     import pdfplumber
 
@@ -963,13 +907,12 @@ def verify_pdf(pdf_path: Path, tag: str, scope: str):
         full_text = "\n".join(page.extract_text() or "" for page in pdf.pages)
         total_chars = len(full_text)
 
-    if scope == "public":
-        leaks = [
-            kw for kw in ("thesis", "stock market", "structural instability", "hidden markov", "lightgbm", "lstm", "shap")
-            if kw in full_text.lower()
-        ]
-        if leaks:
-            raise RuntimeError(f"IP LEAK DETECTED IN PUBLIC CV ({tag}): {leaks}")
+    leaks = [
+        kw for kw in ("thesis", "stock market", "structural instability", "hidden markov", "lightgbm", "lstm", "shap")
+        if kw in full_text.lower()
+    ]
+    if leaks:
+        raise RuntimeError(f"IP LEAK DETECTED IN CV ({tag}): {leaks}")
 
     print(
         f"[{tag.upper()}] Pages: {len(doc)} | Clickable links: {link_count} | ATS chars: {total_chars}"
@@ -988,10 +931,6 @@ def main():
     cropped = None
     for v in VARIANTS:
         data_path: Path = v["data_path"]
-        if not data_path.exists():
-            print(f"[{v['label'].upper()}] Skipped (missing {data_path})")
-            continue
-
         data = json.loads(data_path.read_text(encoding="utf-8"))
         if v["with_photo"] and cropped is None:
             photo_src = ROOT / data["photo_path"]
@@ -1014,7 +953,7 @@ def main():
         pdf_ok = True
         try:
             build_html_and_pdf(data, cropped, v["with_photo"], v["html_out"], v["pdf_out"])
-            verify_pdf(v["pdf_out"], v["label"], v["scope"])
+            verify_pdf(v["pdf_out"], v["label"])
         except PermissionError:
             pdf_ok = False
             print(
