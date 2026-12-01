@@ -402,11 +402,12 @@ const Resume = memo(() => {
               Professional Summary
             </h2>
             <p className="text-sm sm:text-[15px] text-fg-secondary leading-[1.75]">
-              BSc CSE undergraduate at AIUB (Expected 2027) focused on Full-Stack Web Development,
-              applied AI/LLMs, computer vision, and data analysis. Built 10+ live web apps, AI
-              tools, and desktop software (React.js, Next.js, TypeScript, Node.js, Python, PyTorch,
-              SQL, Supabase) alongside real-world telecom IT operations—driven by curiosity to
-              explore emerging technologies and create impactful solutions.
+              BSc Computer Science and Engineering undergraduate at AIUB (Expected 2027) focused on
+              Full-Stack Web Development, applied AI/LLMs, computer vision, and data analysis. Built
+              10+ live web apps, AI tools, and desktop software (React.js, Next.js, TypeScript,
+              Node.js, Python, PyTorch, SQL, Supabase) alongside real-world telecom IT
+              operations—driven by curiosity to explore emerging technologies and create impactful
+              solutions.
             </p>
           </section>
 
