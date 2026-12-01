@@ -373,8 +373,19 @@ def build_docx(data: dict, photo_file: Path, with_photo: bool, out_path: Path):
         set_run_style(ps.add_run(f"{sk['category']}: "), size=8.7, bold=True, color=DARK_RGB)
         set_run_style(ps.add_run(sk["items"]), size=8.65, color=BODY_RGB)
 
-    # ---- SELECTED PROJECTS ----
-    add_section_heading(doc, "Selected Projects", space_before=5.5)
+    # ---- PROJECTS ----
+    p_proj_h = add_section_heading(doc, "Projects", space_before=5.5)
+    all_proj = data.get("projects_all_link")
+    if all_proj:
+        add_right_tab_stop(p_proj_h, usable_dxa)
+        set_run_style(p_proj_h.add_run("\t"), size=8.0, color=MUTED_RGB)
+        add_hyperlink(
+            p_proj_h,
+            f"{all_proj['label']} ↗",
+            all_proj["url"],
+            font_size=8.0,
+            color_hex=LINK_HEX,
+        )
     for idx, proj in enumerate(data["projects"]):
         p_p1 = doc.add_paragraph()
         p_p1.paragraph_format.space_before = Pt(0 if idx == 0 else 3.2)
@@ -553,6 +564,13 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
         for s in data["skills"]
     )
 
+    all_proj = data.get("projects_all_link")
+    all_proj_html = (
+        f'<a class="section-link" href="{esc(all_proj["url"])}" target="_blank" rel="noopener noreferrer">{esc(all_proj["label"])} ↗</a>'
+        if all_proj
+        else ""
+    )
+
     projects_html = []
     for p in data["projects"]:
         badge = f' <span class="proj-badge">({esc(p["badge"])})</span>' if p.get("badge") else ""
@@ -689,6 +707,21 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       margin-bottom: 4px;
       page-break-after: avoid;
       break-after: avoid;
+    }}
+    h2.heading-row {{
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }}
+    .section-link {{
+      font-size: 7.9pt;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+      color: #1d4e89;
+      white-space: nowrap;
+      flex-shrink: 0;
     }}
     .summary {{
       font-size: 8.45pt;
@@ -868,7 +901,7 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
   </section>
 
   <section>
-    <h2>Selected Projects</h2>
+    <h2 class="heading-row"><span>Projects</span>{all_proj_html}</h2>
     {"".join(projects_html)}
   </section>
 

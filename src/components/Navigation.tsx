@@ -27,14 +27,14 @@ const Navigation: React.FC<NavigationProps> = ({ onOpenCommandPalette }) => {
   const isAdminRoute = location.pathname.startsWith('/admin');
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 20);
+    let rafId = 0;
 
-      if (location.pathname !== '/') {
-        setActiveSection('');
-        return;
-      }
-      if (window.scrollY < 240) {
+    const updateScrollState = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      setScrolled(y > 20);
+
+      if (location.pathname !== '/' || y < 240) {
         setActiveSection('');
         return;
       }
@@ -47,9 +47,18 @@ const Navigation: React.FC<NavigationProps> = ({ onOpenCommandPalette }) => {
       }
     };
 
-    onScroll();
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateScrollState);
+      }
+    };
+
+    updateScrollState();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, [location.pathname]);
 
   useEffect(() => {

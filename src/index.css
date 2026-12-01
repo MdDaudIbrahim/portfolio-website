@@ -7,7 +7,7 @@
   :root {
     --bg: #faf7f4;
     --surface: #ffffff;
-    --surface-card: rgba(255, 255, 255, 0.92);
+    --surface-card: rgba(255, 255, 255, 0.95);
     --surface-hover: #f4eceb;
     --surface-muted: #f5efee;
     --border: rgba(20, 18, 19, 0.11);
@@ -35,7 +35,7 @@
   .dark {
     --bg: #0a0a0a;
     --surface: #111111;
-    --surface-card: rgba(15, 15, 15, 0.9);
+    --surface-card: rgba(15, 15, 15, 0.94);
     --surface-hover: #181818;
     --surface-muted: #141414;
     --border: rgba(255, 255, 255, 0.09);
@@ -95,11 +95,9 @@
   background-size: 64px 64px;
 }
 
-/* Hairline surface with subtle frost + warm editorial elevation in Light Mode */
+/* Hairline surface with crisp editorial elevation (no per-card backdrop-blur over animated canvas) */
 .card-surface {
   background-color: var(--surface-card);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   box-shadow: var(--card-shadow);
   transition: border-color 180ms ease, background-color 180ms ease, box-shadow 220ms ease,
@@ -170,34 +168,36 @@ html.light .editorial-italic {
   background-color: rgba(255, 255, 255, 0.98);
 }
 
-/* Smooth infinite tech stack marquee */
+/* Smooth GPU-composited infinite tech stack marquee */
 @keyframes marquee-left {
   0% {
-    transform: translateX(0%);
+    transform: translate3d(0%, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 @keyframes marquee-right {
   0% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
   100% {
-    transform: translateX(0%);
+    transform: translate3d(0%, 0, 0);
   }
 }
 
 .animate-marquee-left {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: marquee-left 34s linear infinite;
 }
 
 .animate-marquee-right {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: marquee-right 38s linear infinite;
 }
 

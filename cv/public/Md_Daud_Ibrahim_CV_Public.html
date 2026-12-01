@@ -100,6 +100,21 @@
       page-break-after: avoid;
       break-after: avoid;
     }
+    h2.heading-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .section-link {
+      font-size: 7.9pt;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+      color: #1d4e89;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
     .summary {
       font-size: 8.45pt;
       color: #2a2f37;
@@ -323,7 +338,7 @@
   </section>
 
   <section>
-    <h2>Selected Projects</h2>
+    <h2 class="heading-row"><span>Projects</span><a class="section-link" href="https://daudibrahim.com/projects" target="_blank" rel="noopener noreferrer">View More Projects ↗</a></h2>
     
             <div class="proj-entry">
               <div class="row-between">

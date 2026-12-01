@@ -85,6 +85,10 @@
       "items": "Git, GitHub, VS Code, Antigravity, Jupyter Notebook, Docker, MATLAB, Microsoft Excel"
     }
   ],
+  "projects_all_link": {
+    "label": "View More Projects",
+    "url": "https://daudibrahim.com/projects"
+  },
   "projects": [
     {
       "name": "PocketPerfumer — E-Commerce Platform",

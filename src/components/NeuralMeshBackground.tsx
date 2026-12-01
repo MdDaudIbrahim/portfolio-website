@@ -21,9 +21,9 @@ interface SynapsePulse {
 }
 
 /**
- * Soft, depth-of-field blurred monochrome neural mesh background.
- * Intentionally recessed and low-contrast so foreground typography and cards
- * hold 100% of the reader's visual focus while preserving subtle ambient AI depth.
+ * Lightweight, depth-blurred monochrome neural mesh background.
+ * Renders at 0.65x buffer scale and 30fps so intentionally soft ambient depth
+ * costs minimal GPU/CPU while foreground scrolling stays 60fps smooth.
  */
 const NeuralMeshBackground = memo(() => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -48,9 +48,13 @@ const NeuralMeshBackground = memo(() => {
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Intentional optical softness doesn't need 2x DPR; 0.65x cuts pixel fill by ~9x
+    const BUFFER_SCALE = 0.65;
+    const FRAME_INTERVAL_MS = 1000 / 30; // 30fps cap for slow ambient drift
+
     let animId = 0;
     let paused = document.hidden;
+    let lastDrawTime = 0;
 
     const pointer = {
       x: -9999,
@@ -58,6 +62,7 @@ const NeuralMeshBackground = memo(() => {
       smoothX: -9999,
       smoothY: -9999,
       active: false,
+      spotVisible: false,
     };
 
     let smoothScrollY = window.scrollY;
@@ -65,7 +70,7 @@ const NeuralMeshBackground = memo(() => {
 
     const createNodes = (w: number, h: number): NeuralNode[] => {
       const isMobile = w < 768;
-      const count = isMobile ? 26 : 52;
+      const count = isMobile ? 18 : 34;
       const nodes: NeuralNode[] = [];
 
       const cols = Math.ceil(Math.sqrt(count * (w / Math.max(h, 1))));
@@ -78,9 +83,9 @@ const NeuralMeshBackground = memo(() => {
         const row = Math.floor(i / cols);
         const z = 0.3 + Math.random() * 0.7;
         const angle = Math.random() * Math.PI * 2;
-        // Calm, barely perceptible ambient drift
-        const speed = (0.04 + Math.random() * 0.08) * z;
-        const isHub = i % 7 === 0;
+        // Compensate gentle drift speed for 30fps cadence
+        const speed = (0.08 + Math.random() * 0.14) * z;
+        const isHub = i % 6 === 0;
 
         nodes.push({
           x: (col + 0.15 + Math.random() * 0.7) * cellW,
@@ -88,7 +93,7 @@ const NeuralMeshBackground = memo(() => {
           z,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          radius: (isHub ? 1.85 : 1.05) + z * 0.85,
+          radius: (isHub ? 1.9 : 1.1) + z * 0.85,
           phase: Math.random() * Math.PI * 2,
           isHub,
           activation: 0,
@@ -104,14 +109,13 @@ const NeuralMeshBackground = memo(() => {
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
+      canvas.width = Math.max(1, Math.floor(width * BUFFER_SCALE));
+      canvas.height = Math.max(1, Math.floor(height * BUFFER_SCALE));
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.setTransform(BUFFER_SCALE, 0, 0, BUFFER_SCALE, 0, 0);
 
-      const targetCount = width < 768 ? 26 : 52;
+      const targetCount = width < 768 ? 18 : 34;
       if (nodes.length !== targetCount) {
         nodes = createNodes(width, height);
         pulses = [];
@@ -126,80 +130,82 @@ const NeuralMeshBackground = memo(() => {
     resize();
 
     const getRenderY = (n: NeuralNode): number => {
-      const shifted = n.y - smoothScrollY * 0.09 * n.z;
+      const shifted = n.y - smoothScrollY * 0.08 * n.z;
       const pad = 40;
       const span = height + pad * 2;
       return ((((shifted + pad) % span) + span) % span) - pad;
     };
 
-    const spawnPulse = (adj: Map<number, number[]>, preferredFrom?: number) => {
-      const maxPulses = width < 768 ? 2 : 5;
+    const spawnPulse = (adj: number[][], preferredFrom?: number) => {
+      const maxPulses = width < 768 ? 2 : 4;
       if (pulses.length >= maxPulses) return;
 
       let fromIdx = preferredFrom;
       if (fromIdx === undefined) {
-        const candidates = Array.from(adj.keys());
+        const candidates: number[] = [];
+        for (let i = 0; i < adj.length; i++) {
+          if (adj[i].length > 0) candidates.push(i);
+        }
         if (candidates.length === 0) return;
         fromIdx = candidates[Math.floor(Math.random() * candidates.length)];
       }
-      const neighbors = adj.get(fromIdx);
+      const neighbors = adj[fromIdx];
       if (!neighbors || neighbors.length === 0) return;
       const toIdx = neighbors[Math.floor(Math.random() * neighbors.length)];
 
-      if (pulses.some((p) => p.from === fromIdx && p.to === toIdx)) return;
+      for (const p of pulses) {
+        if (p.from === fromIdx && p.to === toIdx) return;
+      }
 
       pulses.push({
         from: fromIdx,
         to: toIdx,
         t: 0,
-        speed: 0.0055 + Math.random() * 0.004,
+        speed: 0.011 + Math.random() * 0.008,
       });
+    };
+
+    const updateSpotlight = () => {
+      if (!finePointer || !spotlightRef.current) return;
+      if (pointer.active) {
+        if (pointer.smoothX < -1000) {
+          pointer.smoothX = pointer.x;
+          pointer.smoothY = pointer.y;
+        } else {
+          pointer.smoothX += (pointer.x - pointer.smoothX) * 0.16;
+          pointer.smoothY += (pointer.y - pointer.smoothY) * 0.16;
+        }
+        spotlightRef.current.style.transform = `translate3d(${(pointer.smoothX - 270).toFixed(1)}px, ${(pointer.smoothY - 270).toFixed(1)}px, 0)`;
+        if (!pointer.spotVisible) {
+          spotlightRef.current.style.opacity = '1';
+          pointer.spotVisible = true;
+        }
+      } else if (pointer.spotVisible) {
+        spotlightRef.current.style.opacity = '0';
+        pointer.spotVisible = false;
+      }
     };
 
     const drawFrame = (timestamp: number, animate: boolean) => {
       const isDark = themeRef.current === 'dark';
       const ink = meshInkRef.current;
-      const maxDist = width < 768 ? 135 : 175;
+      const maxDist = width < 768 ? 145 : 195;
       const maxDistSq = maxDist * maxDist;
 
       ctx.clearRect(0, 0, width, height);
 
-      smoothScrollY += (targetScrollY - smoothScrollY) * 0.07;
+      smoothScrollY += (targetScrollY - smoothScrollY) * 0.12;
 
-      // Smoothly ease cursor spotlight position (GPU transform, zero React re-renders)
-      if (finePointer && spotlightRef.current) {
-        if (pointer.active) {
-          if (pointer.smoothX < -1000) {
-            pointer.smoothX = pointer.x;
-            pointer.smoothY = pointer.y;
-          } else {
-            pointer.smoothX += (pointer.x - pointer.smoothX) * 0.14;
-            pointer.smoothY += (pointer.y - pointer.smoothY) * 0.14;
-          }
-          spotlightRef.current.style.transform = `translate3d(${pointer.smoothX - 270}px, ${pointer.smoothY - 270}px, 0)`;
-          spotlightRef.current.style.opacity = '1';
-        } else {
-          spotlightRef.current.style.opacity = '0';
-        }
-      }
+      const nLen = nodes.length;
+      const renderX = new Float32Array(nLen);
+      const renderY = new Float32Array(nLen);
+      const renderFocus = new Float32Array(nLen);
+      const adj: number[][] = Array.from({ length: nLen }, () => []);
 
-      // Whisper-soft radial aura on canvas to subtly wake nearby blurred neural nodes
-      if (finePointer && pointer.active) {
-        const sx = pointer.smoothX > -1000 ? pointer.smoothX : pointer.x;
-        const sy = pointer.smoothY > -1000 ? pointer.smoothY : pointer.y;
-        const spot = ctx.createRadialGradient(sx, sy, 0, sx, sy, 250);
-        spot.addColorStop(0, `rgba(${ink}, ${isDark ? 0.02 : 0.014})`);
-        spot.addColorStop(0.55, `rgba(${ink}, ${isDark ? 0.007 : 0.005})`);
-        spot.addColorStop(1, `rgba(${ink}, 0)`);
-        ctx.fillStyle = spot;
-        ctx.fillRect(sx - 250, sy - 250, 500, 500);
-      }
-
-      const renderPos: Array<{ x: number; y: number; focus: number }> = new Array(nodes.length);
-      const pointerRadius = 190;
+      const pointerRadius = 185;
       const pointerRadiusSq = pointerRadius * pointerRadius;
 
-      for (let i = 0; i < nodes.length; i++) {
+      for (let i = 0; i < nLen; i++) {
         const n = nodes[i];
         if (animate) {
           n.x += n.vx;
@@ -212,7 +218,7 @@ const NeuralMeshBackground = memo(() => {
           if (n.y > height + pad) n.y = -pad;
 
           if (n.activation > 0.005) {
-            n.activation *= 0.95;
+            n.activation *= 0.92;
           } else {
             n.activation = 0;
           }
@@ -229,81 +235,62 @@ const NeuralMeshBackground = memo(() => {
             const dist = Math.sqrt(distSq);
             focus = 1 - dist / pointerRadius;
             if (animate && dist > 22) {
-              n.x += (dx / dist) * 0.045 * focus * n.z;
-              n.y += (dy / dist) * 0.045 * focus * n.z;
+              n.x += (dx / dist) * 0.07 * focus * n.z;
+              n.y += (dy / dist) * 0.07 * focus * n.z;
             }
           }
         }
 
-        renderPos[i] = { x: n.x, y: ry, focus };
+        renderX[i] = n.x;
+        renderY[i] = ry;
+        renderFocus[i] = focus;
       }
 
       // Draw recessed synapse edges
-      const adj = new Map<number, number[]>();
       ctx.lineCap = 'round';
-
-      for (let i = 0; i < nodes.length; i++) {
+      for (let i = 0; i < nLen; i++) {
         const a = nodes[i];
-        const pa = renderPos[i];
+        const ax = renderX[i];
+        const ay = renderY[i];
+        const af = renderFocus[i];
 
-        for (let j = i + 1; j < nodes.length; j++) {
+        for (let j = i + 1; j < nLen; j++) {
           const b = nodes[j];
-          if (Math.abs(a.z - b.z) > 0.44) continue;
+          if (Math.abs(a.z - b.z) > 0.48) continue;
 
-          const pb = renderPos[j];
-          const dx = pa.x - pb.x;
-          const dy = pa.y - pb.y;
+          const dx = ax - renderX[j];
+          const dy = ay - renderY[j];
           const distSq = dx * dx + dy * dy;
           if (distSq > maxDistSq) continue;
 
           const dist = Math.sqrt(distSq);
-          const prox = Math.pow(1 - dist / maxDist, 1.4);
-          const depthWeight = 0.45 + ((a.z + b.z) * 0.5) * 0.55;
-          const focusBoost = Math.max(pa.focus, pb.focus) * (isDark ? 0.08 : 0.06);
-          const actBoost = Math.max(a.activation, b.activation) * 0.06;
+          const prox = 1 - dist / maxDist;
+          const depthWeight = 0.45 + (a.z + b.z) * 0.275;
+          const focusBoost = (af > renderFocus[j] ? af : renderFocus[j]) * (isDark ? 0.07 : 0.055);
+          const actBoost = (a.activation > b.activation ? a.activation : b.activation) * 0.05;
 
           const alpha =
-            prox * depthWeight * (isDark ? 0.095 : 0.08) + focusBoost * prox + actBoost * prox;
+            prox * prox * depthWeight * (isDark ? 0.1 : 0.085) +
+            focusBoost * prox +
+            actBoost * prox;
 
-          if (alpha > 0.006) {
+          if (alpha > 0.008) {
             ctx.beginPath();
-            ctx.moveTo(pa.x, pa.y);
-            ctx.lineTo(pb.x, pb.y);
-            ctx.strokeStyle = `rgba(${ink}, ${Math.min(alpha, isDark ? 0.19 : 0.15)})`;
-            ctx.lineWidth = 0.65 + depthWeight * 0.35;
+            ctx.moveTo(ax, ay);
+            ctx.lineTo(renderX[j], renderY[j]);
+            ctx.strokeStyle = `rgba(${ink}, ${Math.min(alpha, isDark ? 0.18 : 0.14)})`;
+            ctx.lineWidth = 0.7 + depthWeight * 0.35;
             ctx.stroke();
 
-            if (!adj.has(i)) adj.set(i, []);
-            if (!adj.has(j)) adj.set(j, []);
-            adj.get(i)!.push(j);
-            adj.get(j)!.push(i);
+            adj[i].push(j);
+            adj[j].push(i);
           }
         }
       }
 
-      // Soft cursor attention filaments (capped to nearest 4 nodes)
-      if (finePointer && pointer.active) {
-        const nearest: Array<{ idx: number; focus: number }> = [];
-        for (let i = 0; i < renderPos.length; i++) {
-          if (renderPos[i].focus > 0.18) {
-            nearest.push({ idx: i, focus: renderPos[i].focus });
-          }
-        }
-        nearest.sort((a, b) => b.focus - a.focus);
-        for (const item of nearest.slice(0, 4)) {
-          const p = renderPos[item.idx];
-          ctx.beginPath();
-          ctx.moveTo(pointer.x, pointer.y);
-          ctx.lineTo(p.x, p.y);
-          ctx.strokeStyle = `rgba(${ink}, ${item.focus * (isDark ? 0.1 : 0.08)})`;
-          ctx.lineWidth = 0.65;
-          ctx.stroke();
-        }
-      }
-
-      // Gentle, infrequent synaptic pulses (soft glow, never flashy)
+      // Gentle, infrequent synaptic pulses
       if (animate) {
-        const spawnInterval = width < 768 ? 1700 : 1100;
+        const spawnInterval = width < 768 ? 1800 : 1200;
         if (timestamp - lastPulseSpawn > spawnInterval) {
           spawnPulse(adj);
           lastPulseSpawn = timestamp;
@@ -312,42 +299,39 @@ const NeuralMeshBackground = memo(() => {
         const nextPulses: SynapsePulse[] = [];
         for (const pulse of pulses) {
           pulse.t += pulse.speed;
-          const pa = renderPos[pulse.from];
-          const pb = renderPos[pulse.to];
-          if (!pa || !pb) continue;
+          const ax = renderX[pulse.from];
+          const ay = renderY[pulse.from];
+          const bx = renderX[pulse.to];
+          const by = renderY[pulse.to];
 
-          const dx = pb.x - pa.x;
-          const dy = pb.y - pa.y;
+          const dx = bx - ax;
+          const dy = by - ay;
           if (dx * dx + dy * dy > maxDistSq * 1.4) continue;
 
           if (pulse.t >= 1) {
-            nodes[pulse.to].activation = 0.7;
-            if (Math.random() < 0.3) {
+            nodes[pulse.to].activation = 0.65;
+            if (Math.random() < 0.25) {
               spawnPulse(adj, pulse.to);
             }
             continue;
           }
 
-          const headX = pa.x + dx * pulse.t;
-          const headY = pa.y + dy * pulse.t;
+          const headX = ax + dx * pulse.t;
+          const headY = ay + dy * pulse.t;
           const tailT = Math.max(0, pulse.t - 0.24);
-          const tailX = pa.x + dx * tailT;
-          const tailY = pa.y + dy * tailT;
-
-          const grad = ctx.createLinearGradient(tailX, tailY, headX, headY);
-          grad.addColorStop(0, `rgba(${ink}, 0)`);
-          grad.addColorStop(1, `rgba(${ink}, ${isDark ? 0.34 : 0.26})`);
+          const tailX = ax + dx * tailT;
+          const tailY = ay + dy * tailT;
 
           ctx.beginPath();
           ctx.moveTo(tailX, tailY);
           ctx.lineTo(headX, headY);
-          ctx.strokeStyle = grad;
+          ctx.strokeStyle = `rgba(${ink}, ${isDark ? 0.28 : 0.22})`;
           ctx.lineWidth = 1.2;
           ctx.stroke();
 
           ctx.beginPath();
           ctx.arc(headX, headY, 1.6, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${ink}, ${isDark ? 0.44 : 0.34})`;
+          ctx.fillStyle = `rgba(${ink}, ${isDark ? 0.42 : 0.32})`;
           ctx.fill();
 
           nextPulses.push(pulse);
@@ -357,27 +341,27 @@ const NeuralMeshBackground = memo(() => {
 
       // Soft recessed neural nodes
       const timeSec = timestamp * 0.0009;
-      for (let i = 0; i < nodes.length; i++) {
+      for (let i = 0; i < nLen; i++) {
         const n = nodes[i];
-        const p = renderPos[i];
+        const px = renderX[i];
+        const py = renderY[i];
         const breathe = animate ? 0.88 + Math.sin(timeSec + n.phase) * 0.12 : 1;
         const baseAlpha = (isDark ? 0.1 + n.z * 0.18 : 0.08 + n.z * 0.15) * breathe;
-        const alpha = Math.min(baseAlpha + p.focus * 0.25 + n.activation * 0.2, 0.5);
+        const alpha = Math.min(baseAlpha + renderFocus[i] * 0.22 + n.activation * 0.18, 0.48);
 
         if (n.isHub || n.activation > 0.2) {
           const ringAlpha = n.isHub
-            ? Math.min(alpha * 0.38 + n.activation * 0.16, 0.26)
-            : n.activation * 0.2;
-          const ringRadius = n.radius + 3.8 + n.activation * 2.5;
+            ? Math.min(alpha * 0.38 + n.activation * 0.15, 0.24)
+            : n.activation * 0.18;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, ringRadius, 0, Math.PI * 2);
+          ctx.arc(px, py, n.radius + 3.8 + n.activation * 2.2, 0, Math.PI * 2);
           ctx.strokeStyle = `rgba(${ink}, ${ringAlpha})`;
           ctx.lineWidth = 0.7;
           ctx.stroke();
         }
 
         ctx.beginPath();
-        ctx.arc(p.x, p.y, n.radius + n.activation * 0.5, 0, Math.PI * 2);
+        ctx.arc(px, py, n.radius + n.activation * 0.5, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${ink}, ${alpha})`;
         ctx.fill();
       }
@@ -385,7 +369,11 @@ const NeuralMeshBackground = memo(() => {
 
     const tick = (timestamp: number) => {
       if (!paused) {
-        drawFrame(timestamp, true);
+        updateSpotlight();
+        if (timestamp - lastDrawTime >= FRAME_INTERVAL_MS) {
+          lastDrawTime = timestamp;
+          drawFrame(timestamp, true);
+        }
       }
       animId = window.requestAnimationFrame(tick);
     };
@@ -414,7 +402,7 @@ const NeuralMeshBackground = memo(() => {
     let resizeTimer = 0;
     const onResize = () => {
       window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(resize, 120);
+      resizeTimer = window.setTimeout(resize, 150);
     };
 
     window.addEventListener('resize', onResize, { passive: true });
@@ -451,13 +439,13 @@ const NeuralMeshBackground = memo(() => {
       className="fixed inset-0 z-0 pointer-events-none overflow-hidden no-print"
       aria-hidden="true"
     >
-      {/* Optical depth-of-field blur pushes the mesh cleanly behind foreground typography */}
+      {/* Low-cost 0.65x scaled canvas with gentle optical softness */}
       <canvas
         ref={canvasRef}
         className="block w-full h-full"
         style={{
-          filter: 'blur(2px)',
-          transform: 'scale(1.02)',
+          filter: 'blur(1.2px)',
+          transform: 'translateZ(0) scale(1.02)',
           opacity: 0.78,
         }}
       />
@@ -470,7 +458,7 @@ const NeuralMeshBackground = memo(() => {
           opacity: 0.42,
         }}
       />
-      {/* Interactive cursor spotlight (subtle sheen in Dark, delicate crimson tint in Light) */}
+      {/* Interactive cursor spotlight (GPU-composited transform, zero canvas overdraw) */}
       <div
         ref={spotlightRef}
         className="fixed top-0 left-0 w-[540px] h-[540px] rounded-full pointer-events-none will-change-transform transition-opacity duration-300"
