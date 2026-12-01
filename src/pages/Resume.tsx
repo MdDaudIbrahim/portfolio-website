@@ -70,6 +70,14 @@ const HIGHLIGHTED_PROJECTS = [
       'Browser-based conversational QR menu platform that turns restaurant tables into AI-powered voice ordering stations using Gemini API and Supabase without requiring dedicated hardware or native mobile app installation.',
   },
   {
+    name: 'Daily-Life-Tracker',
+    stack: 'React.js, TypeScript, Tailwind CSS, Supabase, Firebase, Recharts, OpenAI API',
+    linkLabel: 'daily-life-trackers.netlify.app',
+    linkUrl: 'https://daily-life-trackers.netlify.app/',
+    description:
+      'Responsive full-stack personal productivity and finance web app for organizing daily tasks, tracking expenses, and visualizing personal routines with Recharts and cloud sync.',
+  },
+  {
     name: 'DNet Meter for Windows',
     stack: 'Python, PyQt6, psutil, Windows Registry API, PyInstaller',
     linkLabel: 'github.com/MdDaudIbrahim/DNet-Meter',
@@ -78,28 +86,12 @@ const HIGHLIGHTED_PROJECTS = [
       'Lightweight real-time internet speed monitor and bandwidth tracker docked natively on the Windows 10/11 taskbar with custom PyQt6 overlays, analytics dashboard, and a self-contained .exe setup installer.',
   },
   {
-    name: 'Ultra-Visual Data Analysis',
-    stack: 'Python, Streamlit, Pandas, NumPy, Plotly, Seaborn, Matplotlib, Scikit-learn',
-    linkLabel: 'github.com/MdDaudIbrahim/Ultra-Visual-Data-Analysis',
-    linkUrl: 'https://github.com/MdDaudIbrahim/Ultra-Visual-Data-Analysis',
-    description:
-      'Interactive data analysis web application for CSV/Excel datasets supporting automated exploratory profiling, interactive statistical charts, and Scikit-learn modeling workflows.',
-  },
-  {
     name: 'AI README Generator',
     stack: 'React.js, TypeScript, Vite, Gemini / OpenAI / Anthropic APIs',
     linkLabel: 'ai-readme-generator-github.netlify.app',
     linkUrl: 'https://ai-readme-generator-github.netlify.app/',
     description:
       'Developer documentation tool that reads public GitHub repository URLs and generates structured Markdown README files using user-supplied Gemini, OpenAI, or Anthropic API keys kept strictly client-side.',
-  },
-  {
-    name: 'Daily-Life-Tracker',
-    stack: 'React.js, TypeScript, Tailwind CSS, Supabase, Firebase, Recharts, OpenAI API',
-    linkLabel: 'daily-life-trackers.netlify.app',
-    linkUrl: 'https://daily-life-trackers.netlify.app/',
-    description:
-      'Responsive full-stack personal productivity application for organizing daily tasks, tracking expenses, and visualizing personal routines with Recharts and cloud sync.',
   },
   {
     name: 'PDFs to Markdown Converter',

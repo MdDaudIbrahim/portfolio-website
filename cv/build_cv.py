@@ -198,16 +198,16 @@ def build_docx(data: dict, photo_file: Path, with_photo: bool, out_path: Path):
     section = doc.sections[0]
     section.page_width = Mm(210)
     section.page_height = Mm(297)
-    section.top_margin = Mm(11.0)
-    section.bottom_margin = Mm(10.5)
-    section.left_margin = Mm(14.0)
-    section.right_margin = Mm(14.0)
+    section.top_margin = Mm(9.0)
+    section.bottom_margin = Mm(8.5)
+    section.left_margin = Mm(13.0)
+    section.right_margin = Mm(13.0)
 
-    usable_dxa = 10318  # 182mm
+    usable_dxa = 10431  # 184mm
 
     normal = doc.styles["Normal"]
     normal.font.name = "Calibri"
-    normal.font.size = Pt(9.0)
+    normal.font.size = Pt(8.6)
     normal.font.color.rgb = RGBColor(*BODY_RGB)
 
     # ---- HEADER ----
@@ -374,33 +374,37 @@ def build_docx(data: dict, photo_file: Path, with_photo: bool, out_path: Path):
         set_run_style(ps.add_run(sk["items"]), size=8.65, color=BODY_RGB)
 
     # ---- SELECTED PROJECTS ----
-    add_section_heading(doc, "Selected Projects", space_before=7.0)
+    add_section_heading(doc, "Selected Projects", space_before=5.5)
     for idx, proj in enumerate(data["projects"]):
         p_p1 = doc.add_paragraph()
-        p_p1.paragraph_format.space_before = Pt(0 if idx == 0 else 4.5)
-        p_p1.paragraph_format.space_after = Pt(0.6)
+        p_p1.paragraph_format.space_before = Pt(0 if idx == 0 else 3.2)
+        p_p1.paragraph_format.space_after = Pt(0.5)
         p_p1.paragraph_format.keep_with_next = True
         add_right_tab_stop(p_p1, usable_dxa)
-        set_run_style(p_p1.add_run(proj["name"]), size=9.05, bold=True, color=DARK_RGB)
+        set_run_style(p_p1.add_run(proj["name"]), size=8.85, bold=True, color=DARK_RGB)
         if proj.get("badge"):
-            set_run_style(p_p1.add_run(f"  ({proj['badge']})"), size=8.2, italic=True, color=MUTED_RGB)
-        set_run_style(p_p1.add_run("\t"), size=8.4, color=MUTED_RGB)
-        add_hyperlink(p_p1, f"{proj['link_label']} ↗", proj["link_url"], font_size=8.5, color_hex=LINK_HEX)
+            set_run_style(p_p1.add_run(f"  ({proj['badge']})"), size=8.0, italic=True, color=MUTED_RGB)
+        set_run_style(p_p1.add_run("\t"), size=8.2, color=MUTED_RGB)
+        links = proj.get("links") or []
+        for l_idx, lk in enumerate(links):
+            if l_idx > 0:
+                set_run_style(p_p1.add_run("  |  "), size=8.1, color=MUTED_RGB)
+            add_hyperlink(p_p1, f"{lk['label']} ↗", lk["url"], font_size=8.25, color_hex=LINK_HEX)
 
         p_st = doc.add_paragraph()
         p_st.paragraph_format.space_before = Pt(0)
-        p_st.paragraph_format.space_after = Pt(1.4)
+        p_st.paragraph_format.space_after = Pt(1.0)
         p_st.paragraph_format.keep_with_next = True
-        set_run_style(p_st.add_run(proj["stack"]), size=8.2, italic=True, color=MUTED_RGB)
+        set_run_style(p_st.add_run(proj["stack"]), size=8.0, italic=True, color=MUTED_RGB)
 
         for b in proj["bullets"]:
             pb = doc.add_paragraph()
-            pb.paragraph_format.left_indent = Mm(3.2)
+            pb.paragraph_format.left_indent = Mm(3.0)
             pb.paragraph_format.space_before = Pt(0)
-            pb.paragraph_format.space_after = Pt(1.2)
-            pb.paragraph_format.line_spacing = 1.14
-            set_run_style(pb.add_run("•  "), size=8.6, bold=True, color=NAVY_RGB)
-            set_run_style(pb.add_run(b), size=8.65, color=BODY_RGB)
+            pb.paragraph_format.space_after = Pt(0.9)
+            pb.paragraph_format.line_spacing = 1.11
+            set_run_style(pb.add_run("•  "), size=8.4, bold=True, color=NAVY_RGB)
+            set_run_style(pb.add_run(b), size=8.45, color=BODY_RGB)
 
     # ---- ACTIVITIES & INTERESTS ----
     add_section_heading(doc, "Activities & Interests", space_before=7.0)
@@ -552,6 +556,11 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
     projects_html = []
     for p in data["projects"]:
         badge = f' <span class="proj-badge">({esc(p["badge"])})</span>' if p.get("badge") else ""
+        links = p.get("links") or []
+        links_html = '<span class="link-sep">|</span>'.join(
+            f'<a class="proj-link" href="{esc(lk["url"])}">{esc(lk["label"])} ↗</a>'
+            for lk in links
+        )
         bullets = "".join(
             f'<div class="bullet-line"><span class="dot">•</span><span>{esc(b)}</span></div>'
             for b in p["bullets"]
@@ -561,7 +570,7 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
             <div class="proj-entry">
               <div class="row-between">
                 <div class="entry-title">{esc(p["name"])}{badge}</div>
-                <a class="proj-link" href="{esc(p["link_url"])}">{esc(p["link_label"])} ↗</a>
+                <div class="proj-links">{links_html}</div>
               </div>
               <div class="proj-stack">{esc(p["stack"])}</div>
               {bullets}
@@ -587,7 +596,7 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
   <style>
     @page {{
       size: A4 portrait;
-      margin: 11mm 14mm 10.5mm 14mm;
+      margin: 9mm 13mm 8.5mm 13mm;
     }}
     * {{
       box-sizing: border-box;
@@ -598,8 +607,8 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       font-family: "Calibri", "Segoe UI", -apple-system, BlinkMacSystemFont, "Arial", sans-serif;
       color: #2a2f37;
       background: #ffffff;
-      font-size: 8.95pt;
-      line-height: 1.38;
+      font-size: 8.6pt;
+      line-height: 1.32;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }}
@@ -610,7 +619,7 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       text-decoration-thickness: 0.7px;
     }}
     .header {{
-      margin-bottom: 11px;
+      margin-bottom: 8px;
     }}
     .header-centered {{
       text-align: center;
@@ -626,8 +635,8 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       min-width: 0;
     }}
     .photo {{
-      width: 21.5mm;
-      height: 25.8mm;
+      width: 20.5mm;
+      height: 24.6mm;
       object-fit: cover;
       object-position: top center;
       border: 0.8px solid #d1d5db;
@@ -636,55 +645,55 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       flex-shrink: 0;
     }}
     h1 {{
-      font-size: 20.5pt;
+      font-size: 19.5pt;
       font-weight: 700;
       letter-spacing: -0.015em;
       color: #111827;
-      line-height: 1.08;
-      margin-bottom: 3px;
+      line-height: 1.06;
+      margin-bottom: 2.5px;
     }}
     .headline {{
-      font-size: 9.4pt;
+      font-size: 9.2pt;
       font-weight: 500;
       color: #526071;
-      margin-bottom: 3px;
+      margin-bottom: 2.5px;
     }}
     .contact-bar {{
-      font-size: 8.65pt;
+      font-size: 8.45pt;
       color: #1f2937;
-      margin-bottom: 2.5px;
+      margin-bottom: 2px;
     }}
     .sep {{
       color: #94a3b8;
       margin: 0 5px;
     }}
     .availability {{
-      font-size: 8.25pt;
+      font-size: 8.05pt;
       font-style: italic;
       color: #606a78;
     }}
     section {{
-      margin-bottom: 11px;
+      margin-bottom: 8.5px;
     }}
     section:last-child {{
       margin-bottom: 0;
     }}
     h2 {{
-      font-size: 9.2pt;
+      font-size: 8.95pt;
       font-weight: 700;
       letter-spacing: 0.065em;
       text-transform: uppercase;
       color: #1e3a5f;
-      padding-bottom: 2.5px;
+      padding-bottom: 2px;
       border-bottom: 1.1px solid #1e3a5f;
-      margin-bottom: 5.5px;
+      margin-bottom: 4.5px;
       page-break-after: avoid;
       break-after: avoid;
     }}
     .summary {{
-      font-size: 8.9pt;
+      font-size: 8.55pt;
       color: #2a2f37;
-      line-height: 1.42;
+      line-height: 1.36;
     }}
     .row-between {{
       display: flex;
@@ -693,33 +702,33 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       gap: 10px;
     }}
     .entry-title {{
-      font-size: 9.1pt;
+      font-size: 8.85pt;
       font-weight: 700;
       color: #111827;
     }}
     .entry-meta {{
-      font-size: 8.4pt;
+      font-size: 8.15pt;
       color: #606a78;
       white-space: nowrap;
       flex-shrink: 0;
     }}
     .entry-sub {{
-      font-size: 8.5pt;
+      font-size: 8.25pt;
       color: #606a78;
     }}
     .entry-org {{
-      font-size: 8.6pt;
+      font-size: 8.35pt;
       font-style: italic;
       color: #526071;
       margin-top: 0.5px;
-      margin-bottom: 3px;
+      margin-bottom: 2.5px;
     }}
     .edu-entry {{
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }}
     .edu-compact {{
-      margin-top: 2.5px;
-      font-size: 8.55pt;
+      margin-top: 2px;
+      font-size: 8.3pt;
     }}
     .edu-compact-deg {{
       font-weight: 700;
@@ -728,12 +737,12 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
     .bullet-line {{
       display: flex;
       align-items: baseline;
-      gap: 6px;
-      padding-left: 4px;
-      margin-top: 2px;
-      font-size: 8.7pt;
+      gap: 5.5px;
+      padding-left: 3.5px;
+      margin-top: 1.5px;
+      font-size: 8.4pt;
       color: #2a2f37;
-      line-height: 1.38;
+      line-height: 1.32;
     }}
     .dot {{
       color: #1e3a5f;
@@ -741,9 +750,9 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       flex-shrink: 0;
     }}
     .skill-row {{
-      font-size: 8.7pt;
-      margin-bottom: 2.6px;
-      line-height: 1.38;
+      font-size: 8.45pt;
+      margin-bottom: 2px;
+      line-height: 1.32;
     }}
     .skill-row:last-child {{
       margin-bottom: 0;
@@ -756,7 +765,7 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       color: #2a2f37;
     }}
     .proj-entry {{
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       page-break-inside: avoid;
       break-inside: avoid;
     }}
@@ -764,29 +773,40 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       margin-bottom: 0;
     }}
     .proj-badge {{
-      font-size: 8.1pt;
+      font-size: 7.9pt;
       font-weight: 500;
       font-style: italic;
       color: #606a78;
     }}
     .proj-stack {{
-      font-size: 8.2pt;
+      font-size: 7.95pt;
       font-style: italic;
       color: #64748b;
       margin-top: 0.5px;
-      margin-bottom: 2px;
+      margin-bottom: 1.5px;
+    }}
+    .proj-links {{
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }}
+    .link-sep {{
+      color: #94a3b8;
+      font-size: 7.8pt;
     }}
     .proj-link {{
-      font-size: 8.4pt;
+      font-size: 8.15pt;
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
     }}
     .act-line {{
-      font-size: 8.65pt;
+      font-size: 8.35pt;
       color: #2a2f37;
-      margin-bottom: 2.5px;
-      line-height: 1.38;
+      margin-bottom: 2px;
+      line-height: 1.32;
     }}
     .act-line:last-child {{
       margin-bottom: 0;
@@ -808,8 +828,8 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       border-left: 1px solid #cbd5e1;
     }}
     .lang-row, .soft-row {{
-      font-size: 8.65pt;
-      margin-bottom: 2px;
+      font-size: 8.35pt;
+      margin-bottom: 1.5px;
     }}
     .lang-name {{
       font-weight: 700;

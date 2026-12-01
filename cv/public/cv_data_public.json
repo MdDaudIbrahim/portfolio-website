@@ -90,47 +90,64 @@
       "name": "PocketPerfumer — E-Commerce Platform",
       "badge": "Client Project",
       "stack": "React.js, TypeScript, Tailwind CSS, Node.js (Express), Supabase, Three.js, Gemini API",
-      "link_label": "Live",
-      "link_url": "https://pocketperfumer.com/",
+      "links": [
+        { "label": "Live", "url": "https://pocketperfumer.com/" }
+      ],
       "bullets": [
-        "Built a production perfume decant storefront (5ml, 10ml, 15ml) with interactive 3D visuals, Express APIs, Supabase backend, and checkout supporting Dhaka delivery, nationwide COD, bKash, and Nagad."
+        "Built a commercial perfume decant storefront (5ml, 10ml, 15ml) with interactive 3D visuals, Express APIs, Supabase backend, and checkout for Dhaka delivery, nationwide COD, bKash, and Nagad."
       ]
     },
     {
       "name": "VoiceMenu — AI Voice Ordering QR Menu",
       "badge": "Client Project",
       "stack": "React.js, TypeScript, Tailwind CSS, Supabase (SQL), Gemini API, QR Code APIs",
-      "link_label": "Live",
-      "link_url": "https://voicemenu.app/",
+      "links": [
+        { "label": "Live", "url": "https://voicemenu.app/" }
+      ],
       "bullets": [
         "Engineered a browser-based QR dining platform using Gemini API and Supabase SQL to turn restaurant tables into conversational voice ordering stations without dedicated hardware or app installs."
+      ]
+    },
+    {
+      "name": "Daily-Life-Tracker — Productivity & Finance Web App",
+      "badge": "",
+      "stack": "React.js, TypeScript, Tailwind CSS, Supabase, Firebase, Recharts, OpenAI API",
+      "links": [
+        { "label": "Live", "url": "https://daily-life-trackers.netlify.app/" },
+        { "label": "GitHub", "url": "https://github.com/MdDaudIbrahim/Daily-Life-Tracker" }
+      ],
+      "bullets": [
+        "Built a full-stack daily task, expense, and routine tracking web app with Supabase/Firebase sync, interactive Recharts analytics dashboards, and AI-assisted insights."
       ]
     },
     {
       "name": "DNet Meter — Windows Taskbar Speed Monitor",
       "badge": "",
       "stack": "Python, PyQt6, psutil, Windows Registry API, PyInstaller",
-      "link_label": "GitHub",
-      "link_url": "https://github.com/MdDaudIbrahim/DNet-Meter",
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/MdDaudIbrahim/DNet-Meter" }
+      ],
       "bullets": [
-        "Developed a lightweight Windows 10/11 taskbar bandwidth monitor with custom PyQt6 overlays, real-time psutil telemetry, live analytics dashboard, and a zero-dependency standalone .exe installer."
+        "Developed a lightweight Windows 10/11 taskbar bandwidth monitor with custom PyQt6 overlays, real-time psutil telemetry, live analytics dashboard, and a standalone .exe setup installer."
       ]
     },
     {
-      "name": "Ultra-Visual Data Analysis — Interactive EDA & ML Studio",
+      "name": "AI README Generator — Multi-LLM GitHub Docs Tool",
       "badge": "",
-      "stack": "Python, Streamlit, Pandas, NumPy, Plotly, Seaborn, Matplotlib, Scikit-learn",
-      "link_label": "GitHub",
-      "link_url": "https://github.com/MdDaudIbrahim/Ultra-Visual-Data-Analysis",
+      "stack": "React.js, TypeScript, Vite, Gemini / OpenAI / Anthropic APIs",
+      "links": [
+        { "label": "Live", "url": "https://ai-readme-generator-github.netlify.app/" },
+        { "label": "GitHub", "url": "https://github.com/MdDaudIbrahim/AI-README-Generator" }
+      ],
       "bullets": [
-        "Created an interactive data analytics web app for CSV/Excel datasets supporting automated exploratory profiling, interactive Plotly/Seaborn charts, and Scikit-learn modeling workflows."
+        "Created a client-side developer tool that inspects public GitHub repositories and generates structured Markdown README files using user-supplied LLM API keys kept strictly in-browser."
       ]
     }
   ],
   "activities": [
     {
       "label": "Open Source",
-      "text": "Maintains 30+ public repositories & tools on GitHub (DNet Meter, Ultra-Visual Data Analysis, PDF-to-Markdown)."
+      "text": "Maintains 30+ public repositories & developer utilities on GitHub (DNet Meter, Daily-Life-Tracker, AI README Generator, PDF-to-Markdown)."
     },
     {
       "label": "Leadership & Community",
