@@ -485,7 +485,7 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       <h1>{esc(data["name"])}</h1>
       <div class="headline">{esc(data["headline"])}</div>
       <div class="contact-bar">
-        <span>{esc(data["phone"])}</span><span class="sep">|</span><a href="mailto:{esc(data["email"])}">{esc(data["email"])}</a><span class="sep">|</span><a href="{esc(data["website"]["url"])}">{esc(data["website"]["label"])}</a><span class="sep">|</span><a href="{esc(data["github"]["url"])}">{esc(data["github"]["label"])}</a><span class="sep">|</span><a href="{esc(data["linkedin"]["url"])}">{esc(data["linkedin"]["label"])}</a>
+        <span>{esc(data["phone"])}</span><span class="sep">|</span><a href="mailto:{esc(data["email"])}">{esc(data["email"])}</a><span class="sep">|</span><a href="{esc(data["website"]["url"])}" target="_blank" rel="noopener noreferrer">{esc(data["website"]["label"])}</a><span class="sep">|</span><a href="{esc(data["github"]["url"])}" target="_blank" rel="noopener noreferrer">{esc(data["github"]["label"])}</a><span class="sep">|</span><a href="{esc(data["linkedin"]["url"])}" target="_blank" rel="noopener noreferrer">{esc(data["linkedin"]["label"])}</a>
       </div>
       <div class="availability">{esc(data["location"])} · {esc(data["availability"])}</div>
     </div>
@@ -498,7 +498,7 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
     <h1>{esc(data["name"])}</h1>
     <div class="headline">{esc(data["headline"])}</div>
     <div class="contact-bar">
-      <span>{esc(data["phone"])}</span><span class="sep">|</span><a href="mailto:{esc(data["email"])}">{esc(data["email"])}</a><span class="sep">|</span><a href="{esc(data["website"]["url"])}">{esc(data["website"]["label"])}</a><span class="sep">|</span><a href="{esc(data["github"]["url"])}">{esc(data["github"]["label"])}</a><span class="sep">|</span><a href="{esc(data["linkedin"]["url"])}">{esc(data["linkedin"]["label"])}</a>
+      <span>{esc(data["phone"])}</span><span class="sep">|</span><a href="mailto:{esc(data["email"])}">{esc(data["email"])}</a><span class="sep">|</span><a href="{esc(data["website"]["url"])}" target="_blank" rel="noopener noreferrer">{esc(data["website"]["label"])}</a><span class="sep">|</span><a href="{esc(data["github"]["url"])}" target="_blank" rel="noopener noreferrer">{esc(data["github"]["label"])}</a><span class="sep">|</span><a href="{esc(data["linkedin"]["url"])}" target="_blank" rel="noopener noreferrer">{esc(data["linkedin"]["label"])}</a>
     </div>
     <div class="availability">{esc(data["location"])} · {esc(data["availability"])}</div>
   </header>
@@ -558,7 +558,7 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
         badge = f' <span class="proj-badge">({esc(p["badge"])})</span>' if p.get("badge") else ""
         links = p.get("links") or []
         links_html = '<span class="link-sep">|</span>'.join(
-            f'<a class="proj-link" href="{esc(lk["url"])}">{esc(lk["label"])} ↗</a>'
+            f'<a class="proj-link" href="{esc(lk["url"])}" target="_blank" rel="noopener noreferrer">{esc(lk["label"])} ↗</a>'
             for lk in links
         )
         bullets = "".join(
