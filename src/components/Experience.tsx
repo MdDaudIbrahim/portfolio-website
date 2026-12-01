@@ -53,7 +53,7 @@ const EDUCATION_ITEMS: BackgroundItem[] = [
   },
   {
     id: 'school',
-    period: '2011 — 2019',
+    period: '2017 — 2019',
     title: 'Secondary School Certificate (SSC)',
     organization: 'Siddhirganj Reboti Mohan Pilot School and College',
     location: 'Narayangonj, Bangladesh',

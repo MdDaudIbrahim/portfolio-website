@@ -453,7 +453,7 @@ const Resume = memo(() => {
                     Siddhirganj Reboti Mohan Pilot School and College, Narayangonj · GPA 4.83 / 5.00
                   </p>
                 </div>
-                <span className="font-mono text-xs text-fg-muted tabular-nums">2011 — 2019</span>
+                <span className="font-mono text-xs text-fg-muted tabular-nums">2017 — 2019</span>
               </div>
             </div>
           </section>
