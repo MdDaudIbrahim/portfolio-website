@@ -49,6 +49,7 @@ const MARQUEE_ROW_2: TechItem[] = [
   { name: 'Firebase', icon: `${DEVICON}/firebase/firebase-original.svg` },
   { name: 'Oracle', icon: `${DEVICON}/oracle/oracle-original.svg` },
   { name: 'Docker', icon: `${DEVICON}/docker/docker-original.svg` },
+  { name: 'Linux', icon: `${DEVICON}/linux/linux-original.svg` },
   { name: 'Git', icon: `${DEVICON}/git/git-original.svg` },
   { name: 'MATLAB', icon: `${DEVICON}/matlab/matlab-original.svg` },
 ];
@@ -59,6 +60,7 @@ const STACK_CATEGORIES: StackCategory[] = [
     subtitle: 'Core languages across software engineering, databases, and statistical computing',
     icon: Terminal,
     items: [
+      { name: 'C', icon: `${DEVICON}/c/c-original.svg` },
       { name: 'C++', icon: `${DEVICON}/cplusplus/cplusplus-original.svg` },
       { name: 'Java', icon: `${DEVICON}/java/java-original.svg` },
       { name: 'Python', icon: `${DEVICON}/python/python-original.svg` },
@@ -133,6 +135,7 @@ const STACK_CATEGORIES: StackCategory[] = [
     items: [
       { name: 'Git', icon: `${DEVICON}/git/git-original.svg` },
       { name: 'GitHub', icon: `${DEVICON}/github/github-original.svg`, invertInDark: true },
+      { name: 'Linux', icon: `${DEVICON}/linux/linux-original.svg` },
       { name: 'VS Code', icon: `${DEVICON}/vscode/vscode-original.svg` },
       { name: 'Antigravity' },
       { name: 'Jupyter Notebook', icon: `${DEVICON}/jupyter/jupyter-original.svg` },

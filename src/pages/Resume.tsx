@@ -28,7 +28,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 const SKILL_GROUPS = [
   {
     label: 'Programming Languages',
-    items: 'C++, Java, Python, R, JavaScript, TypeScript, SQL, PL/SQL',
+    items: 'C, C++, Java, Python, R, JavaScript, TypeScript, SQL, PL/SQL',
   },
   {
     label: 'Web Development',
@@ -48,7 +48,7 @@ const SKILL_GROUPS = [
   },
   {
     label: 'Tools & Platforms',
-    items: 'Git, GitHub, VS Code, Antigravity, Jupyter Notebook, Docker, MATLAB, Microsoft Excel',
+    items: 'Git, GitHub, Linux, VS Code, Antigravity, Jupyter Notebook, Docker, MATLAB, Microsoft Excel',
   },
 ];
 

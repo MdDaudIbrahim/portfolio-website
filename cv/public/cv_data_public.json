@@ -62,7 +62,7 @@
   "skills": [
     {
       "category": "Programming Languages",
-      "items": "C++, Java, Python, R, JavaScript, TypeScript, SQL, PL/SQL"
+      "items": "C, C++, Java, Python, R, JavaScript, TypeScript, SQL, PL/SQL"
     },
     {
       "category": "Web Development",
@@ -82,7 +82,7 @@
     },
     {
       "category": "Tools & Platforms",
-      "items": "Git, GitHub, VS Code, Antigravity, Jupyter Notebook, Docker, MATLAB, Microsoft Excel"
+      "items": "Git, GitHub, Linux, VS Code, Antigravity, Jupyter Notebook, Docker, MATLAB, Microsoft Excel"
     }
   ],
   "projects_all_link": {
