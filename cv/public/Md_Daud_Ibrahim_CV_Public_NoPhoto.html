@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Md. Daud Ibrahim — Curriculum Vitae</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 7mm 11.5mm 6.5mm 11.5mm;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Calibri", "Segoe UI", -apple-system, BlinkMacSystemFont, "Arial", sans-serif;
+      color: #262b33;
+      background: #ffffff;
+      font-size: 8.15pt;
+      line-height: 1.24;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    a {
+      color: #1d4e89;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 0.7px;
+    }
+    .header {
+      margin-bottom: 5.5px;
+    }
+    .header-centered {
+      text-align: center;
+    }
+    .header-photo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-left {
+      flex: 1;
+      min-width: 0;
+    }
+    .photo {
+      width: 19.5mm;
+      height: 23.4mm;
+      object-fit: cover;
+      object-position: top center;
+      border: 0.8px solid #cbd5e1;
+      border-radius: 3px;
+      display: block;
+      flex-shrink: 0;
+    }
+    h1 {
+      font-size: 18.5pt;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #111827;
+      line-height: 1.05;
+      margin-bottom: 2px;
+    }
+    .headline {
+      font-size: 8.85pt;
+      font-weight: 500;
+      color: #526071;
+      margin-bottom: 2px;
+    }
+    .contact-bar {
+      font-size: 8.2pt;
+      color: #1f2937;
+      margin-bottom: 1.5px;
+    }
+    .sep {
+      color: #94a3b8;
+      margin: 0 5px;
+    }
+    .availability {
+      font-size: 7.8pt;
+      font-style: italic;
+      color: #5c6674;
+    }
+    section {
+      margin-bottom: 6.0px;
+    }
+    section:last-child {
+      margin-bottom: 0;
+    }
+    h2 {
+      font-size: 8.65pt;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1e3a5f;
+      padding-bottom: 1.5px;
+      border-bottom: 1.1px solid #1e3a5f;
+      margin-bottom: 3px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .summary {
+      font-size: 8.1pt;
+      color: #262b33;
+      line-height: 1.28;
+    }
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .entry-title {
+      font-size: 8.45pt;
+      font-weight: 700;
+      color: #111827;
+    }
+    .entry-meta {
+      font-size: 7.9pt;
+      color: #5c6674;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .entry-sub {
+      font-size: 7.85pt;
+      color: #5c6674;
+      margin-top: 0px;
+    }
+    .edu-entry {
+      margin-bottom: 1.8px;
+    }
+    .edu-entry:last-child {
+      margin-bottom: 0;
+    }
+    .exp-entry .entry-sub {
+      font-style: italic;
+      margin-bottom: 1.5px;
+    }
+    .bullet-line {
+      display: flex;
+      align-items: baseline;
+      gap: 4.5px;
+      padding-left: 3px;
+      margin-top: 1px;
+      font-size: 8.0pt;
+      color: #262b33;
+      line-height: 1.23;
+    }
+    .chev {
+      color: #1e3a5f;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .impact-line {
+      display: flex;
+      align-items: baseline;
+      gap: 4.5px;
+      padding-left: 3px;
+      margin-top: 1px;
+      font-size: 7.9pt;
+      font-weight: 700;
+      color: #1e3a5f;
+      line-height: 1.22;
+    }
+    .dia {
+      font-size: 6.8pt;
+      color: #1e3a5f;
+      flex-shrink: 0;
+    }
+    .skill-row {
+      font-size: 8.05pt;
+      margin-bottom: 1.2px;
+      line-height: 1.23;
+    }
+    .skill-row:last-child {
+      margin-bottom: 0;
+    }
+    .skill-cat {
+      font-weight: 700;
+      color: #111827;
+    }
+    .skill-items {
+      color: #262b33;
+    }
+    .proj-entry {
+      margin-bottom: 4.4px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .proj-entry:last-child {
+      margin-bottom: 0;
+    }
+    .proj-stack {
+      font-size: 7.65pt;
+      font-style: italic;
+      color: #64748b;
+      margin-top: 0px;
+      margin-bottom: 1px;
+    }
+    .proj-link {
+      font-size: 7.9pt;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .act-line {
+      font-size: 7.95pt;
+      color: #262b33;
+      margin-bottom: 1.5px;
+      line-height: 1.23;
+    }
+    .act-line:last-child {
+      margin-bottom: 0;
+    }
+    .act-lbl {
+      font-weight: 700;
+      color: #111827;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 36% 64%;
+      align-items: start;
+    }
+    .footer-left {
+      padding-right: 10px;
+    }
+    .footer-right {
+      padding-left: 12px;
+      border-left: 1px solid #cbd5e1;
+    }
+    .lang-row, .soft-row {
+      font-size: 7.95pt;
+      margin-bottom: 1px;
+    }
+    .lang-name {
+      font-weight: 700;
+      color: #111827;
+      display: inline-block;
+      min-width: 52px;
+    }
+    .lang-lvl {
+      color: #5c6674;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header header-centered">
+    <h1>Md. Daud Ibrahim</h1>
+    <div class="headline">Software Engineer  |  Full-Stack Developer  |  AI / ML &amp; Data Analysis</div>
+    <div class="contact-bar">
+      <span>+880 1600-004544</span><span class="sep">|</span><a href="mailto:ur.daudibrahim@gmail.com">ur.daudibrahim@gmail.com</a><span class="sep">|</span><a href="https://daudibrahim.com">Portfolio</a><span class="sep">|</span><a href="https://github.com/MdDaudIbrahim">GitHub</a><span class="sep">|</span><a href="https://www.linkedin.com/in/mddaudibrahim">LinkedIn</a>
+    </div>
+    <div class="availability">Dhaka, Bangladesh · Available for Internship / Job Opportunities from January 2027</div>
+  </header>
+
+  <section>
+    <h2>Professional Summary</h2>
+    <p class="summary">BSc Computer Science &amp; Engineering undergraduate at AIUB (Expected 2027) specializing in full-stack web engineering, applied AI/LLMs, computer vision, and data analysis. Built and shipped 10+ production web apps, AI utilities, and Windows desktop software using React.js, Next.js, TypeScript, Node.js, Python, PyTorch, SQL, and Supabase—backed by real-world IT operations and hourly Excel reporting experience.</p>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    
+            <div class="edu-entry">
+              <div class="row-between">
+                <div class="entry-title">BSc in Computer Science and Engineering</div>
+                <div class="entry-meta">Sep 2022 – Expected 2027</div>
+              </div>
+              <div class="entry-sub">American International University-Bangladesh (AIUB) · CGPA 3.30 / 4.00</div>
+            </div>
+            
+            <div class="edu-entry">
+              <div class="row-between">
+                <div class="entry-title">Higher Secondary Certificate (HSC), Science</div>
+                <div class="entry-meta">2019 – 2021</div>
+              </div>
+              <div class="entry-sub">Giasuddin Islamic Model College, Narayangonj · GPA 5.00 / 5.00</div>
+            </div>
+            
+            <div class="edu-entry">
+              <div class="row-between">
+                <div class="entry-title">Secondary School Certificate (SSC), Science</div>
+                <div class="entry-meta">2011 – 2019</div>
+              </div>
+              <div class="entry-sub">Siddhirganj Reboti Mohan Pilot School and College · GPA 4.83 / 5.00</div>
+            </div>
+            
+  </section>
+
+  <section>
+    <h2>Work Experience</h2>
+    
+            <div class="exp-entry">
+              <div class="row-between">
+                <div class="entry-title">IT Operations &amp; Reporting Associate (Part-Time)</div>
+                <div class="entry-meta">Dhaka, Bangladesh</div>
+              </div>
+              <div class="entry-sub">Dada Trading House (Official Distributor of Robi Axiata Limited)</div>
+              <div class="bullet-line"><span class="chev">›</span><span>Extract technical distribution datasets from web portals, clean and structure spreadsheets in Microsoft Excel, and deliver hourly performance summaries across daily 12-hour operational cycles.</span></div><div class="bullet-line"><span class="chev">›</span><span>Support telecom distribution marketing campaigns through promotional poster design, structured report generation, routine IT system checks, and technical troubleshooting.</span></div>
+            </div>
+            
+  </section>
+
+  <section>
+    <h2>Technical Skills</h2>
+    <div class="skill-row"><span class="skill-cat">Programming Languages:</span> <span class="skill-items">C++ · Java · Python · R · JavaScript · TypeScript · SQL · PL/SQL</span></div><div class="skill-row"><span class="skill-cat">Web Development:</span> <span class="skill-items">React.js · Next.js · Node.js · REST APIs · JWT · HTML · CSS · Tailwind CSS</span></div><div class="skill-row"><span class="skill-cat">Databases:</span> <span class="skill-items">MongoDB · MySQL · Supabase · Firebase · Oracle</span></div><div class="skill-row"><span class="skill-cat">ML, Data Science &amp; Computer Vision:</span> <span class="skill-items">PyTorch · Torchvision · OpenCV · Pandas · NumPy · Matplotlib · Seaborn · ggplot2 · RStudio</span></div><div class="skill-row"><span class="skill-cat">AI &amp; Generative AI:</span> <span class="skill-items">LLMs · Prompt Engineering · RAG · AI API Integration · Hugging Face · Ollama · LM Studio</span></div><div class="skill-row"><span class="skill-cat">Tools &amp; Platforms:</span> <span class="skill-items">Git · GitHub · VS Code · Antigravity · Jupyter Notebook · Docker · MATLAB · Microsoft Excel</span></div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    
+            <div class="proj-entry">
+              <div class="row-between">
+                <div class="entry-title">PocketPerfumer — Full-Stack E-Commerce Platform (Client Project)</div>
+                <a class="proj-link" href="https://pocketperfumer.com/">Live ↗</a>
+              </div>
+              <div class="proj-stack">React.js · TypeScript · Tailwind CSS · Node.js (Express) · Supabase · Three.js · Gemini API</div>
+              <div class="bullet-line"><span class="chev">›</span><span>Built a commercial perfume decant storefront (5ml, 10ml, 15ml) with interactive 3D visuals, Supabase backend, Express APIs, and checkout for Dhaka delivery, nationwide COD, bKash, and Nagad.</span></div>
+              <div class="impact-line"><span class="dia">◆</span><span>Shipped a live client e-commerce platform serving customers across Bangladesh (private repo).</span></div>
+            </div>
+            
+            <div class="proj-entry">
+              <div class="row-between">
+                <div class="entry-title">VoiceMenu — AI-Powered Conversational QR Menu (Client Project)</div>
+                <a class="proj-link" href="https://voicemenu.app/">Live ↗</a>
+              </div>
+              <div class="proj-stack">React.js · TypeScript · Tailwind CSS · Supabase (SQL) · Gemini API · QR Code APIs</div>
+              <div class="bullet-line"><span class="chev">›</span><span>Engineered a browser-based QR dining platform integrating Gemini API, Supabase SQL schemas, and QR scanning to convert restaurant tables into conversational voice ordering stations.</span></div>
+              <div class="impact-line"><span class="dia">◆</span><span>Eliminated dedicated hardware and native app installs by running voice ordering in mobile browsers.</span></div>
+            </div>
+            
+            <div class="proj-entry">
+              <div class="row-between">
+                <div class="entry-title">DNet Meter — Windows Taskbar Speed &amp; Bandwidth Monitor</div>
+                <a class="proj-link" href="https://github.com/MdDaudIbrahim/DNet-Meter">GitHub ↗</a>
+              </div>
+              <div class="proj-stack">Python · PyQt6 · psutil · Windows Registry API · PyInstaller</div>
+              <div class="bullet-line"><span class="chev">›</span><span>Developed a native Windows 10/11 taskbar bandwidth monitor with custom PyQt6 QPainter overlays, psutil telemetry, startup registry integration, analytics dashboard, and a standalone .exe setup installer.</span></div>
+              <div class="impact-line"><span class="dia">◆</span><span>Packaged as a lightweight, zero-dependency Windows desktop utility requiring no Python runtime.</span></div>
+            </div>
+            
+            <div class="proj-entry">
+              <div class="row-between">
+                <div class="entry-title">Ultra-Visual Data Analysis — Interactive EDA &amp; ML Web App</div>
+                <a class="proj-link" href="https://github.com/MdDaudIbrahim/Ultra-Visual-Data-Analysis">GitHub ↗</a>
+              </div>
+              <div class="proj-stack">Python · Streamlit · Pandas · NumPy · Plotly · Seaborn · Matplotlib · Scikit-learn</div>
+              <div class="bullet-line"><span class="chev">›</span><span>Created an interactive data analytics application for CSV/Excel datasets featuring automated exploratory profiling, interactive Plotly/Seaborn visualizations, and Scikit-learn modeling workflows.</span></div>
+              <div class="impact-line"><span class="dia">◆</span><span>Streamlined dataset exploration and visual report generation without writing boilerplate scripts.</span></div>
+            </div>
+            
+            <div class="proj-entry">
+              <div class="row-between">
+                <div class="entry-title">AI README Generator — Multi-LLM Documentation Tool</div>
+                <a class="proj-link" href="https://ai-readme-generator-github.netlify.app/">Live ↗</a>
+              </div>
+              <div class="proj-stack">React.js · TypeScript · Vite · Gemini / OpenAI / Anthropic APIs</div>
+              <div class="bullet-line"><span class="chev">›</span><span>Built a client-side developer tool that inspects public GitHub repositories and generates structured Markdown READMEs using user-supplied Gemini, OpenAI, or Anthropic API keys kept strictly in-browser.</span></div>
+              <div class="impact-line"><span class="dia">◆</span><span>Automated technical repository documentation with zero server-side API key exposure.</span></div>
+            </div>
+            
+  </section>
+
+  <section>
+    <h2>Activities &amp; Interests</h2>
+    <div class="act-line"><span class="act-lbl">Open Source</span> — Maintains 30+ public repositories &amp; developer tools on GitHub (DNet Meter, Ultra-Visual Data Analysis, PDF-to-Markdown).</div><div class="act-line"><span class="act-lbl">Leadership &amp; Community</span> — Active Member at ESAB AIUB, Former IEEE Member, and volunteer at university technical events &amp; workshops.</div>
+  </section>
+
+  <section>
+    <h2>Languages &amp; Soft Skills</h2>
+    <div class="footer-grid">
+      <div class="footer-left"><div class="lang-row"><span class="lang-name">Bangla</span> <span class="lang-lvl">Native</span></div><div class="lang-row"><span class="lang-name">English</span> <span class="lang-lvl">Professional</span></div></div>
+      <div class="footer-right"><div class="soft-row">Problem-Solving · Analytical Thinking · Quick Learner</div><div class="soft-row">Attention to Detail · Team Collaboration · Adaptability</div></div>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,45 +1,45 @@
 {
   "name": "Md. Daud Ibrahim",
-  "headline": "Software Engineer | Full-Stack & Frontend Developer | AI/ML & Data Analysis",
+  "headline": "Software Engineer  |  Full-Stack Developer  |  AI / ML & Data Analysis",
   "availability": "Available for Internship / Job Opportunities from January 2027",
   "location": "Dhaka, Bangladesh",
   "email": "ur.daudibrahim@gmail.com",
   "phone": "+880 1600-004544",
+  "photo_path": "public/assets/cv-photo.jpg",
   "website": {
-    "label": "daudibrahim.com",
+    "label": "Portfolio",
     "url": "https://daudibrahim.com"
   },
   "github": {
-    "label": "github.com/MdDaudIbrahim",
+    "label": "GitHub",
     "url": "https://github.com/MdDaudIbrahim"
   },
   "linkedin": {
-    "label": "linkedin.com/in/mddaudibrahim",
+    "label": "LinkedIn",
     "url": "https://www.linkedin.com/in/mddaudibrahim"
   },
-  "photo_path": "public/assets/cv-photo.jpg",
-  "summary": "Computer Science & Engineering undergraduate at AIUB (Expected 2027) focused on Software Engineering, Full-Stack & Frontend Web Development, and AI/ML & Data Analysis. Built and deployed 10+ web applications, AI-powered tools, and desktop utilities using React.js, Next.js, TypeScript, Node.js, NestJS, Python, SQL, and Supabase. Experienced in IT operations, technical support, and structured hourly operational reporting using Microsoft Excel.",
+  "summary": "BSc Computer Science & Engineering undergraduate at AIUB (Expected 2027) specializing in full-stack web engineering, applied AI/LLMs, computer vision, and data analysis. Built and shipped 10+ production web apps, AI utilities, and Windows desktop software using React.js, Next.js, TypeScript, Node.js, Python, PyTorch, SQL, and Supabase—backed by real-world IT operations and hourly Excel reporting experience.",
   "education": [
     {
       "institution": "American International University-Bangladesh (AIUB)",
-      "degree": "Bachelor of Science (BSc) in Computer Science & Engineering",
+      "degree": "BSc in Computer Science and Engineering",
       "location": "Dhaka, Bangladesh",
-      "period": "2022 (Sep) – Expected 2027",
-      "details": "CGPA: 3.30 / 4.00  |  Focus: Software Engineering, Full-Stack Web Development, Machine Learning, Data Analysis"
+      "period": "Sep 2022 – Expected 2027",
+      "details": "CGPA 3.30 / 4.00"
     },
     {
-      "institution": "Giasuddin Islamic Model College",
+      "institution": "Giasuddin Islamic Model College, Narayangonj",
       "degree": "Higher Secondary Certificate (HSC), Science",
-      "location": "Narayangonj, Bangladesh",
+      "location": "Narayangonj",
       "period": "2019 – 2021",
-      "details": "GPA: 5.00 / 5.00"
+      "details": "GPA 5.00 / 5.00"
     },
     {
       "institution": "Siddhirganj Reboti Mohan Pilot School and College",
       "degree": "Secondary School Certificate (SSC), Science",
-      "location": "Narayangonj, Bangladesh",
+      "location": "Narayangonj",
       "period": "2011 – 2019",
-      "details": "GPA: 4.83 / 5.00"
+      "details": "GPA 4.83 / 5.00"
     }
   ],
   "research": null,
@@ -49,111 +49,107 @@
       "type": "Part-Time",
       "organization": "Dada Trading House (Official Distributor of Robi Axiata Limited)",
       "location": "Dhaka, Bangladesh",
-      "period": "Part-Time",
+      "period": "Part-Time · Present",
       "bullets": [
-        "Manage end-to-end operational data reporting by extracting technical datasets from distribution web portals, cleaning, sorting, and structuring spreadsheets in Microsoft Excel, and delivering hourly performance summaries across daily 12-hour cycles.",
-        "Support telecom distribution marketing campaigns through promotional poster design, structured report generation, and timely operational visibility.",
-        "Maintain day-to-day IT operations, routine system checks, and technical troubleshooting to keep distribution workflows running reliably."
+        "Extract technical distribution datasets from web portals, clean and structure spreadsheets in Microsoft Excel, and deliver hourly performance summaries across daily 12-hour operational cycles.",
+        "Support telecom distribution marketing campaigns through promotional poster design, structured report generation, routine IT system checks, and technical troubleshooting."
       ]
     }
   ],
   "skills": [
     {
-      "category": "Languages",
-      "items": "C, C++, Java, Python, JavaScript, TypeScript, SQL"
+      "category": "Programming Languages",
+      "items": "C++ · Java · Python · R · JavaScript · TypeScript · SQL · PL/SQL"
     },
     {
-      "category": "Frontend",
-      "items": "React.js, Next.js, HTML, CSS, Tailwind CSS"
-    },
-    {
-      "category": "Backend",
-      "items": "Node.js, NestJS"
+      "category": "Web Development",
+      "items": "React.js · Next.js · Node.js · REST APIs · JWT · HTML · CSS · Tailwind CSS"
     },
     {
       "category": "Databases",
-      "items": "Supabase, Firebase"
+      "items": "MongoDB · MySQL · Supabase · Firebase · Oracle"
     },
     {
-      "category": "AI / ML, Data & Tools",
-      "items": "Machine Learning, Data Analysis, Explainable AI, MATLAB, Git, GitHub"
+      "category": "ML, Data Science & Computer Vision",
+      "items": "PyTorch · Torchvision · OpenCV · Pandas · NumPy · Matplotlib · Seaborn · ggplot2 · RStudio"
+    },
+    {
+      "category": "AI & Generative AI",
+      "items": "LLMs · Prompt Engineering · RAG · AI API Integration · Hugging Face · Ollama · LM Studio"
+    },
+    {
+      "category": "Tools & Platforms",
+      "items": "Git · GitHub · VS Code · Antigravity · Jupyter Notebook · Docker · MATLAB · Microsoft Excel"
     }
   ],
   "projects": [
     {
-      "name": "PocketPerfumer",
-      "link_label": "pocketperfumer.com",
+      "name": "PocketPerfumer — Full-Stack E-Commerce Platform (Client Project)",
+      "stack": "React.js · TypeScript · Tailwind CSS · Node.js (Express) · Supabase · Three.js · Gemini API",
+      "link_label": "Live",
       "link_url": "https://pocketperfumer.com/",
-      "stack": "Web E-Commerce",
-      "description": "Online storefront for authentic designer and niche perfume decants (5ml, 10ml, 15ml) in Bangladesh, featuring catalog browsing and checkout support for Dhaka delivery, nationwide COD, bKash, and Nagad."
+      "bullets": [
+        "Built a commercial perfume decant storefront (5ml, 10ml, 15ml) with interactive 3D visuals, Supabase backend, Express APIs, and checkout for Dhaka delivery, nationwide COD, bKash, and Nagad."
+      ],
+      "impact": "Shipped a live client e-commerce platform serving customers across Bangladesh (private repo)."
     },
     {
-      "name": "VoiceMenu",
-      "link_label": "voicemenu.app",
+      "name": "VoiceMenu — AI-Powered Conversational QR Menu (Client Project)",
+      "stack": "React.js · TypeScript · Tailwind CSS · Supabase (SQL) · Gemini API · QR Code APIs",
+      "link_label": "Live",
       "link_url": "https://voicemenu.app/",
-      "stack": "AI-Powered Voice Ordering Web App",
-      "description": "Browser-based conversational QR menu platform that turns restaurant tables into AI-powered voice ordering stations without requiring dedicated hardware or mobile app installation."
+      "bullets": [
+        "Engineered a browser-based QR dining platform integrating Gemini API, Supabase SQL schemas, and QR scanning to convert restaurant tables into conversational voice ordering stations."
+      ],
+      "impact": "Eliminated dedicated hardware and native app installs by running voice ordering in mobile browsers."
     },
     {
-      "name": "Chef's Rooftop",
-      "link_label": "chefs-rooftop.netlify.app",
-      "link_url": "https://chefs-rooftop.netlify.app/",
-      "stack": "Responsive Web Application",
-      "description": "Responsive restaurant web application designed to present rooftop dining menus, visual ambiance, and brand experience across desktop and mobile devices."
-    },
-    {
-      "name": "DNet Meter for Windows",
-      "link_label": "github.com/MdDaudIbrahim/DNet-Meter",
+      "name": "DNet Meter — Windows Taskbar Speed & Bandwidth Monitor",
+      "stack": "Python · PyQt6 · psutil · Windows Registry API · PyInstaller",
+      "link_label": "GitHub",
       "link_url": "https://github.com/MdDaudIbrahim/DNet-Meter",
-      "stack": "Windows 10/11 Desktop Utility",
-      "description": "Lightweight real-time internet speed monitor and bandwidth tracker docked directly on the Windows taskbar, built as a free desktop utility for Windows 10 and 11."
+      "bullets": [
+        "Developed a native Windows 10/11 taskbar bandwidth monitor with custom PyQt6 QPainter overlays, psutil telemetry, startup registry integration, analytics dashboard, and a standalone .exe setup installer."
+      ],
+      "impact": "Packaged as a lightweight, zero-dependency Windows desktop utility requiring no Python runtime."
     },
     {
-      "name": "Daily-Life-Tracker",
-      "link_label": "daily-life-trackers.netlify.app",
-      "link_url": "https://daily-life-trackers.netlify.app/",
-      "stack": "TypeScript, HTML, CSS, JavaScript",
-      "description": "Responsive web application for organizing daily tasks, tracking expenses, and monitoring personal routines with clean client-side interaction."
+      "name": "Ultra-Visual Data Analysis — Interactive EDA & ML Web App",
+      "stack": "Python · Streamlit · Pandas · NumPy · Plotly · Seaborn · Matplotlib · Scikit-learn",
+      "link_label": "GitHub",
+      "link_url": "https://github.com/MdDaudIbrahim/Ultra-Visual-Data-Analysis",
+      "bullets": [
+        "Created an interactive data analytics application for CSV/Excel datasets featuring automated exploratory profiling, interactive Plotly/Seaborn visualizations, and Scikit-learn modeling workflows."
+      ],
+      "impact": "Streamlined dataset exploration and visual report generation without writing boilerplate scripts."
     },
     {
-      "name": "Generate Professional Medical Documents (BMDS)",
-      "link_label": "bd-medical-document-generator.netlify.app",
-      "link_url": "https://bd-medical-document-generator.netlify.app/",
-      "stack": "Web Application",
-      "description": "Bilingual medical prescription documentation generator tailored for Bangladeshi healthcare professionals, offering structured templates and smart auto-fill for 20+ common medical conditions."
-    },
-    {
-      "name": "Movie-Anime-Picker",
-      "link_label": "mddaudibrahim.github.io/Movie-Anime-Picker",
-      "link_url": "https://mddaudibrahim.github.io/Movie-Anime-Picker/",
-      "stack": "TypeScript, JavaScript",
-      "description": "Interactive mood-based movie and anime selector web application that recommends titles based on user preferences."
-    },
-    {
-      "name": "AI README Generator",
-      "link_label": "ai-readme-generator-github.netlify.app",
+      "name": "AI README Generator — Multi-LLM Documentation Tool",
+      "stack": "React.js · TypeScript · Vite · Gemini / OpenAI / Anthropic APIs",
+      "link_label": "Live",
       "link_url": "https://ai-readme-generator-github.netlify.app/",
-      "stack": "React, TypeScript, LLM APIs (Gemini, OpenAI, Anthropic)",
-      "description": "Developer documentation tool that reads public GitHub repository URLs and generates structured Markdown README files using user-supplied Gemini, OpenAI, or Anthropic API keys kept strictly client-side."
-    },
-    {
-      "name": "Excel Data Filter Report Tool",
-      "link_label": "excle-data-management.netlify.app",
-      "link_url": "https://excle-data-management.netlify.app/",
-      "stack": "HTML, JavaScript",
-      "description": "Mobile-friendly browser utility for filtering and copying Excel report data directly on smartphones without needing to open the native Excel application."
-    },
-    {
-      "name": "PDFs to Markdown Converter",
-      "link_label": "pdf-to-markdown.netlify.app",
-      "link_url": "https://pdf-to-markdown.netlify.app/",
-      "stack": "HTML, CSS, JavaScript, Python, PDF.js",
-      "description": "100% client-side offline PDF-to-Markdown converter that extracts text, detects headings, formats lists, and reconstructs tables inside the browser for LLM and note-taking workflows."
+      "bullets": [
+        "Built a client-side developer tool that inspects public GitHub repositories and generates structured Markdown READMEs using user-supplied Gemini, OpenAI, or Anthropic API keys kept strictly in-browser."
+      ],
+      "impact": "Automated technical repository documentation with zero server-side API key exposure."
     }
   ],
   "activities": [
-    "Active Member — Engineering Students Association of Bangladesh (ESAB AIUB)",
-    "Former Member — Institute of Electrical and Electronics Engineers (IEEE)",
-    "Volunteer at university technical events and engineering workshops"
+    {
+      "label": "Open Source",
+      "text": "Maintains 30+ public repositories & developer tools on GitHub (DNet Meter, Ultra-Visual Data Analysis, PDF-to-Markdown)."
+    },
+    {
+      "label": "Leadership & Community",
+      "text": "Active Member at ESAB AIUB, Former IEEE Member, and volunteer at university technical events & workshops."
+    }
+  ],
+  "languages": [
+    { "name": "Bangla", "level": "Native" },
+    { "name": "English", "level": "Professional" }
+  ],
+  "soft_skills": [
+    "Problem-Solving · Analytical Thinking · Quick Learner",
+    "Attention to Detail · Team Collaboration · Adaptability"
   ]
 }

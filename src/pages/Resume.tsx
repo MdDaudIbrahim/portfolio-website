@@ -27,107 +27,119 @@ import { usePageMeta } from '../hooks/usePageMeta';
 
 const SKILL_GROUPS = [
   {
-    label: 'Languages',
-    items: 'C, C++, Java, Python, JavaScript, TypeScript, SQL',
+    label: 'Programming Languages',
+    items: 'C++, Java, Python, R, JavaScript, TypeScript, SQL, PL/SQL',
   },
   {
-    label: 'Frontend',
-    items: 'React.js, Next.js, HTML, CSS, Tailwind CSS',
-  },
-  {
-    label: 'Backend',
-    items: 'Node.js, NestJS',
+    label: 'Web Development',
+    items: 'React.js, Next.js, Node.js, REST APIs, JWT, HTML, CSS, Tailwind CSS',
   },
   {
     label: 'Databases',
-    items: 'Supabase, Firebase',
+    items: 'MongoDB, MySQL, Supabase, Firebase, Oracle',
   },
   {
-    label: 'AI / ML, Data & Tools',
-    items: 'Machine Learning, Data Analysis, Explainable AI, MATLAB, Git, GitHub',
+    label: 'ML, Data Science & Computer Vision',
+    items: 'PyTorch, Torchvision, OpenCV, Pandas, NumPy, Matplotlib, Seaborn, ggplot2, RStudio',
+  },
+  {
+    label: 'AI & Generative AI',
+    items: 'LLMs, Prompt Engineering, RAG, AI API Integration, Hugging Face, Ollama, LM Studio',
+  },
+  {
+    label: 'Tools & Platforms',
+    items: 'Git, GitHub, VS Code, Antigravity, Jupyter Notebook, Docker, MATLAB, Microsoft Excel',
   },
 ];
 
 const HIGHLIGHTED_PROJECTS = [
   {
-    name: 'PocketPerfumer',
-    stack: 'Web E-Commerce',
+    name: 'PocketPerfumer (Client Project)',
+    stack: 'React.js, TypeScript, Tailwind CSS, Node.js (Express), Supabase, Three.js, Gemini API',
     linkLabel: 'pocketperfumer.com',
     linkUrl: 'https://pocketperfumer.com/',
     description:
-      'Online storefront for authentic designer and niche perfume decants (5ml, 10ml, 15ml) in Bangladesh, featuring catalog browsing and checkout support for Dhaka delivery, nationwide COD, bKash, and Nagad.',
+      'Commercial online storefront for authentic designer and niche perfume decants (5ml, 10ml, 15ml) in Bangladesh, featuring interactive 3D visuals, Supabase backend, Express APIs, and checkout for Dhaka delivery, nationwide COD, bKash, and Nagad.',
   },
   {
-    name: 'VoiceMenu',
-    stack: 'AI-Powered Voice Ordering Web App',
+    name: 'VoiceMenu (Client Project)',
+    stack: 'React.js, TypeScript, Tailwind CSS, Supabase (SQL), Gemini API, QR Code APIs',
     linkLabel: 'voicemenu.app',
     linkUrl: 'https://voicemenu.app/',
     description:
-      'Browser-based conversational QR menu platform that turns restaurant tables into AI-powered voice ordering stations without requiring dedicated hardware or mobile app installation.',
-  },
-  {
-    name: "Chef's Rooftop",
-    stack: 'Responsive Web Application',
-    linkLabel: 'chefs-rooftop.netlify.app',
-    linkUrl: 'https://chefs-rooftop.netlify.app/',
-    description:
-      'Responsive restaurant web application designed to present rooftop dining menus, visual ambiance, and brand experience across desktop and mobile devices.',
+      'Browser-based conversational QR menu platform that turns restaurant tables into AI-powered voice ordering stations using Gemini API and Supabase without requiring dedicated hardware or native mobile app installation.',
   },
   {
     name: 'DNet Meter for Windows',
-    stack: 'Windows 10/11 Desktop Utility',
+    stack: 'Python, PyQt6, psutil, Windows Registry API, PyInstaller',
     linkLabel: 'github.com/MdDaudIbrahim/DNet-Meter',
     linkUrl: 'https://github.com/MdDaudIbrahim/DNet-Meter',
     description:
-      'Lightweight real-time internet speed monitor and bandwidth tracker docked directly on the Windows taskbar, built as a free desktop utility for Windows 10 and 11.',
+      'Lightweight real-time internet speed monitor and bandwidth tracker docked natively on the Windows 10/11 taskbar with custom PyQt6 overlays, analytics dashboard, and a self-contained .exe setup installer.',
   },
   {
-    name: 'Daily-Life-Tracker',
-    stack: 'TypeScript, HTML, CSS, JavaScript',
-    linkLabel: 'daily-life-trackers.netlify.app',
-    linkUrl: 'https://daily-life-trackers.netlify.app/',
+    name: 'Ultra-Visual Data Analysis',
+    stack: 'Python, Streamlit, Pandas, NumPy, Plotly, Seaborn, Matplotlib, Scikit-learn',
+    linkLabel: 'github.com/MdDaudIbrahim/Ultra-Visual-Data-Analysis',
+    linkUrl: 'https://github.com/MdDaudIbrahim/Ultra-Visual-Data-Analysis',
     description:
-      'Responsive web application for organizing daily tasks, tracking expenses, and monitoring personal routines with clean client-side interaction.',
-  },
-  {
-    name: 'Generate Professional Medical Documents (BMDS)',
-    stack: 'Web Application',
-    linkLabel: 'bd-medical-document-generator.netlify.app',
-    linkUrl: 'https://bd-medical-document-generator.netlify.app/',
-    description:
-      'Bilingual medical prescription documentation generator tailored for Bangladeshi healthcare professionals, offering structured templates and smart auto-fill for 20+ common medical conditions.',
-  },
-  {
-    name: 'Movie-Anime-Picker',
-    stack: 'TypeScript, JavaScript',
-    linkLabel: 'mddaudibrahim.github.io/Movie-Anime-Picker',
-    linkUrl: 'https://mddaudibrahim.github.io/Movie-Anime-Picker/',
-    description:
-      'Interactive mood-based movie and anime selector web application that recommends titles based on user preferences.',
+      'Interactive data analysis web application for CSV/Excel datasets supporting automated exploratory profiling, interactive statistical charts, and Scikit-learn modeling workflows.',
   },
   {
     name: 'AI README Generator',
-    stack: 'React, TypeScript, LLM APIs (Gemini, OpenAI, Anthropic)',
+    stack: 'React.js, TypeScript, Vite, Gemini / OpenAI / Anthropic APIs',
     linkLabel: 'ai-readme-generator-github.netlify.app',
     linkUrl: 'https://ai-readme-generator-github.netlify.app/',
     description:
       'Developer documentation tool that reads public GitHub repository URLs and generates structured Markdown README files using user-supplied Gemini, OpenAI, or Anthropic API keys kept strictly client-side.',
   },
   {
-    name: 'Excel Data Filter Report Tool',
-    stack: 'HTML, JavaScript',
-    linkLabel: 'excle-data-management.netlify.app',
-    linkUrl: 'https://excle-data-management.netlify.app/',
+    name: 'Daily-Life-Tracker',
+    stack: 'React.js, TypeScript, Tailwind CSS, Supabase, Firebase, Recharts, OpenAI API',
+    linkLabel: 'daily-life-trackers.netlify.app',
+    linkUrl: 'https://daily-life-trackers.netlify.app/',
     description:
-      'Mobile-friendly browser utility for filtering and copying Excel report data directly on smartphones without needing to open the native Excel application.',
+      'Responsive full-stack personal productivity application for organizing daily tasks, tracking expenses, and visualizing personal routines with Recharts and cloud sync.',
   },
   {
     name: 'PDFs to Markdown Converter',
-    stack: 'HTML, CSS, JavaScript, Python, PDF.js',
+    stack: 'JavaScript, HTML5, CSS3, PDF.js (WebAssembly), Python (MarkItDown)',
     linkLabel: 'pdf-to-markdown.netlify.app',
     linkUrl: 'https://pdf-to-markdown.netlify.app/',
     description:
       '100% client-side offline PDF-to-Markdown converter that extracts text, detects headings, formats lists, and reconstructs tables inside the browser for LLM and note-taking workflows.',
+  },
+  {
+    name: 'Generate Professional Medical Documents (BMDS)',
+    stack: 'HTML5, CSS3, Tailwind CSS, JavaScript',
+    linkLabel: 'bd-medical-document-generator.netlify.app',
+    linkUrl: 'https://bd-medical-document-generator.netlify.app/',
+    description:
+      'Bilingual medical prescription documentation generator tailored for Bangladeshi healthcare professionals, offering structured templates and smart auto-fill for 20+ common medical conditions.',
+  },
+  {
+    name: "Chef's Rooftop",
+    stack: 'HTML5, CSS3, JavaScript',
+    linkLabel: 'chefs-rooftop.netlify.app',
+    linkUrl: 'https://chefs-rooftop.netlify.app/',
+    description:
+      'Responsive restaurant web application designed to present rooftop dining menus, visual ambiance, and brand experience across desktop and mobile devices.',
+  },
+  {
+    name: 'Movie-Anime-Picker',
+    stack: 'React.js, TypeScript, Tailwind CSS, Framer Motion',
+    linkLabel: 'mddaudibrahim.github.io/Movie-Anime-Picker',
+    linkUrl: 'https://mddaudibrahim.github.io/Movie-Anime-Picker/',
+    description:
+      'Interactive mood-based movie and anime selector web application that recommends titles based on user preferences.',
+  },
+  {
+    name: 'Excel Data Filter Report Tool',
+    stack: 'HTML5, Tailwind CSS, JavaScript',
+    linkLabel: 'excle-data-management.netlify.app',
+    linkUrl: 'https://excle-data-management.netlify.app/',
+    description:
+      'Mobile-friendly browser utility for filtering and copying Excel report data directly on smartphones without needing to open the native Excel application.',
   },
 ];
 
@@ -398,12 +410,11 @@ const Resume = memo(() => {
               Professional Summary
             </h2>
             <p className="text-sm sm:text-[15px] text-fg-secondary leading-[1.75]">
-              Computer Science &amp; Engineering undergraduate at AIUB (Expected 2027) focused on
-              Software Engineering, Full-Stack &amp; Frontend Web Development, and AI/ML &amp; Data
-              Analysis. Built and deployed 10+ web applications, AI-powered tools, and desktop
-              utilities using React.js, Next.js, TypeScript, Node.js, NestJS, Python, SQL, and
-              Supabase. Experienced in IT operations, technical support, and structured hourly
-              operational reporting using Microsoft Excel.
+              BSc Computer Science &amp; Engineering undergraduate at AIUB (Expected 2027)
+              specializing in full-stack web engineering, applied AI/LLMs, computer vision, and
+              data analysis. Built and shipped 10+ production web apps, AI utilities, and Windows
+              desktop software using React.js, Next.js, TypeScript, Node.js, Python, PyTorch, SQL,
+              and Supabase—backed by real-world IT operations and hourly Excel reporting experience.
             </p>
           </section>
 
