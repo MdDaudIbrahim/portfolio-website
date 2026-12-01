@@ -73,7 +73,7 @@ const EXPERIENCE_ITEMS: BackgroundItem[] = [
   {
     id: 'dada-trading',
     period: 'Apr 2025 — Present',
-    title: 'IT Operations & Reporting Associate',
+    title: 'IT Assistant',
     organization: 'Dada Trading House · Official Distributor of Robi Axiata Limited',
     location: 'Dhaka, Bangladesh',
     badge: 'Part-Time Work',

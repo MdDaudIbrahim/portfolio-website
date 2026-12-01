@@ -466,7 +466,7 @@ const Resume = memo(() => {
             <div className="space-y-2">
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
                 <h3 className="font-display text-base sm:text-lg font-semibold text-fg">
-                  IT Operations &amp; Reporting Associate (Part-Time)
+                  IT Assistant (Part-Time)
                 </h3>
                 <span className="font-mono text-xs text-fg-muted tabular-nums">
                   Apr 2025 – Present
