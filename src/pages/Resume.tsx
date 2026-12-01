@@ -573,7 +573,7 @@ const Resume = memo(() => {
               <li>
                 · <span className="font-medium text-fg">Community &amp; Interests</span> — Active
                 Member at Engineering Students Association of Bangladesh (ESAB AIUB) · Interests:
-                Applied AI Tooling, Product Engineering &amp; Quantitative Finance.
+                Applied AI Tooling, Quantitative Finance &amp; Algorithmic Trading Research.
               </li>
             </ul>
           </section>
