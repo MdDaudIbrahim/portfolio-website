@@ -62,7 +62,7 @@
   "skills": [
     {
       "category": "Programming Languages",
-      "items": "C, C++, Java, Python, R, JavaScript, TypeScript, SQL, PL/SQL"
+      "items": "C++, Java, Python, R, JavaScript, TypeScript, SQL, PL/SQL"
     },
     {
       "category": "Web Development",

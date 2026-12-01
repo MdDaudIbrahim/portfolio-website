@@ -60,7 +60,6 @@ const STACK_CATEGORIES: StackCategory[] = [
     subtitle: 'Core languages across software engineering, databases, and statistical computing',
     icon: Terminal,
     items: [
-      { name: 'C', icon: `${DEVICON}/c/c-original.svg` },
       { name: 'C++', icon: `${DEVICON}/cplusplus/cplusplus-original.svg` },
       { name: 'Java', icon: `${DEVICON}/java/java-original.svg` },
       { name: 'Python', icon: `${DEVICON}/python/python-original.svg` },

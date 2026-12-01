@@ -28,7 +28,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 const SKILL_GROUPS = [
   {
     label: 'Programming Languages',
-    items: 'C, C++, Java, Python, R, JavaScript, TypeScript, SQL, PL/SQL',
+    items: 'C++, Java, Python, R, JavaScript, TypeScript, SQL, PL/SQL',
   },
   {
     label: 'Web Development',
