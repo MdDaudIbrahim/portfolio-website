@@ -373,9 +373,9 @@ def build_docx(data: dict, photo_file: Path, with_photo: bool, out_path: Path):
     for sk in data["skills"]:
         ps = doc.add_paragraph()
         ps.paragraph_format.space_before = Pt(0)
-        ps.paragraph_format.space_after = Pt(1.8)
-        ps.paragraph_format.line_spacing = 1.14
-        set_run_style(ps.add_run(f"{sk['category']}: "), size=8.7, bold=True, color=DARK_RGB)
+        ps.paragraph_format.space_after = Pt(3.0)
+        ps.paragraph_format.line_spacing = 1.2
+        set_run_style(ps.add_run(f"{sk['category']}:  "), size=8.7, bold=True, color=DARK_RGB)
         set_run_style(ps.add_run(sk["items"]), size=8.65, color=BODY_RGB)
 
     # ---- PROJECTS ----
@@ -792,8 +792,9 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
     }}
     .skill-row {{
       font-size: 8.35pt;
-      margin-bottom: 1.6px;
-      line-height: 1.3;
+      margin-bottom: 3.4px;
+      line-height: 1.38;
+      word-spacing: 0.06em;
     }}
     .skill-row:last-child {{
       margin-bottom: 0;
@@ -801,6 +802,7 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
     .skill-cat {{
       font-weight: 700;
       color: #111827;
+      margin-right: 3px;
     }}
     .skill-items {{
       color: #2a2f37;

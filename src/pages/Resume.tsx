@@ -510,14 +510,14 @@ const Resume = memo(() => {
               Technical Skills
             </h2>
 
-            <div className="space-y-2.5">
+            <div className="space-y-3.5">
               {SKILL_GROUPS.map((group) => (
                 <div
                   key={group.label}
-                  className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 text-sm"
+                  className="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-5 text-sm leading-relaxed"
                 >
-                  <div className="sm:col-span-3 font-medium text-fg">{group.label}</div>
-                  <div className="sm:col-span-9 text-fg-secondary">{group.items}</div>
+                  <div className="sm:col-span-4 font-medium text-fg">{group.label}</div>
+                  <div className="sm:col-span-8 text-fg-secondary">{group.items}</div>
                 </div>
               ))}
             </div>
@@ -566,9 +566,9 @@ const Resume = memo(() => {
             </h2>
             <ul className="space-y-1.5 text-sm text-fg-secondary">
               <li>
-                · <span className="font-medium text-fg">Activities</span> — Active Member at
-                Engineering Students Association of Bangladesh (ESAB AIUB) · Maintains 30+ public
-                repositories &amp; developer tools on GitHub.
+                · <span className="font-medium text-fg">Activities</span> — Member at Engineering
+                Students Association of Bangladesh (ESAB AIUB) · Maintains 30+ public repositories
+                &amp; developer tools on GitHub.
               </li>
               <li>
                 · <span className="font-medium text-fg">Interests</span> — Applied AI &amp; LLMs ·
