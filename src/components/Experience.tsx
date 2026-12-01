@@ -30,7 +30,7 @@ const EDUCATION_ITEMS: BackgroundItem[] = [
     highlights: [
       'Core coursework covering Data Structures, Algorithms, Object-Oriented Programming, Database Management Systems, and Software Engineering.',
       'Applying computer science fundamentals across full-stack React/Node.js applications, Python data analysis, and machine learning projects.',
-      'Involved in student engineering communities (ESAB AIUB) and university technical workshops.',
+      'Active member of the Engineering Students Association of Bangladesh (ESAB AIUB).',
     ],
     tags: ['Computer Science', 'DSA & OOP', 'DBMS', 'Software Engineering', 'Data Science & ML'],
     icon: 'education',
@@ -90,17 +90,17 @@ const EXPERIENCE_ITEMS: BackgroundItem[] = [
   {
     id: 'community',
     period: '2022 — Present',
-    title: 'Student Member & Event Volunteer',
-    organization: 'ESAB AIUB',
+    title: 'Active Student Member',
+    organization: 'Engineering Students Association of Bangladesh (ESAB AIUB)',
     location: 'AIUB, Dhaka',
     badge: 'Community',
     summary:
-      'Active member of ESAB AIUB and volunteer at university technical events and workshops.',
+      'Active student member of ESAB AIUB engaging with peer engineering initiatives alongside open-source software building.',
     highlights: [
       'Active member of the Engineering Students Association of Bangladesh (ESAB AIUB).',
-      'Volunteered at various university technical events and engineering workshops.',
+      'Maintain 30+ public repositories & developer tools on GitHub alongside ongoing engineering studies.',
     ],
-    tags: ['ESAB AIUB', 'Technical Workshops', 'Volunteering'],
+    tags: ['ESAB AIUB', 'Open Source', 'Engineering Community'],
     icon: 'community',
   },
 ];

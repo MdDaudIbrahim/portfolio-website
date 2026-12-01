@@ -571,9 +571,9 @@ const Resume = memo(() => {
                 AI README Generator, PDF-to-Markdown).
               </li>
               <li>
-                · <span className="font-medium text-fg">Leadership &amp; Community</span> — Active
-                Member at Engineering Students Association of Bangladesh (ESAB AIUB) and volunteer
-                at university technical events &amp; workshops.
+                · <span className="font-medium text-fg">Community &amp; Interests</span> — Active
+                Member at Engineering Students Association of Bangladesh (ESAB AIUB) · Interests:
+                Applied AI Tooling, Product Engineering &amp; Quantitative Finance.
               </li>
             </ul>
           </section>
