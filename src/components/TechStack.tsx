@@ -79,7 +79,6 @@ const STACK_CATEGORIES: StackCategory[] = [
       { name: 'Next.js', icon: `${DEVICON}/nextjs/nextjs-original.svg`, invertInDark: true },
       { name: 'Node.js', icon: `${DEVICON}/nodejs/nodejs-original.svg` },
       { name: 'REST APIs' },
-      { name: 'JWT' },
       { name: 'HTML5', icon: `${DEVICON}/html5/html5-original.svg` },
       { name: 'CSS3', icon: `${DEVICON}/css3/css3-original.svg` },
       { name: 'Tailwind CSS', icon: `${DEVICON}/tailwindcss/tailwindcss-original.svg` },

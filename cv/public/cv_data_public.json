@@ -67,7 +67,7 @@
     },
     {
       "category": "Web Development",
-      "items": "React.js, Next.js, Node.js, REST APIs, JWT, HTML, CSS, Tailwind CSS"
+      "items": "React.js, Next.js, Node.js, REST APIs, HTML, CSS, Tailwind CSS"
     },
     {
       "category": "Databases",
@@ -94,12 +94,12 @@
     {
       "name": "PocketPerfumer — E-Commerce Platform",
       "badge": "Client Project",
-      "stack": "React.js, TypeScript, Tailwind CSS, Node.js (Express), Supabase, Three.js, Gemini API",
+      "stack": "React.js, TypeScript, Tailwind CSS, Supabase, Three.js, Gemini API",
       "links": [
         { "label": "Live", "url": "https://pocketperfumer.com/" }
       ],
       "bullets": [
-        "Built a commercial perfume decant storefront (5ml, 10ml, 15ml) with interactive 3D visuals, Express APIs, Supabase backend, and checkout for Dhaka delivery, nationwide COD, bKash, and Nagad."
+        "Built a commercial perfume decant storefront (5ml, 10ml, 15ml) with interactive 3D visuals, Supabase backend, and checkout for Dhaka delivery, nationwide COD, bKash, and Nagad."
       ]
     },
     {

@@ -32,7 +32,7 @@ const SKILL_GROUPS = [
   },
   {
     label: 'Web Development',
-    items: 'React.js, Next.js, Node.js, REST APIs, JWT, HTML, CSS, Tailwind CSS',
+    items: 'React.js, Next.js, Node.js, REST APIs, HTML, CSS, Tailwind CSS',
   },
   {
     label: 'Databases',
@@ -55,11 +55,11 @@ const SKILL_GROUPS = [
 const HIGHLIGHTED_PROJECTS = [
   {
     name: 'PocketPerfumer (Client Project)',
-    stack: 'React.js, TypeScript, Tailwind CSS, Node.js (Express), Supabase, Three.js, Gemini API',
+    stack: 'React.js, TypeScript, Tailwind CSS, Supabase, Three.js, Gemini API',
     linkLabel: 'pocketperfumer.com',
     linkUrl: 'https://pocketperfumer.com/',
     description:
-      'Commercial online storefront for authentic designer and niche perfume decants (5ml, 10ml, 15ml) in Bangladesh, featuring interactive 3D visuals, Supabase backend, Express APIs, and checkout for Dhaka delivery, nationwide COD, bKash, and Nagad.',
+      'Commercial online storefront for authentic designer and niche perfume decants (5ml, 10ml, 15ml) in Bangladesh, featuring interactive 3D visuals, Supabase backend, and checkout for Dhaka delivery, nationwide COD, bKash, and Nagad.',
   },
   {
     name: 'VoiceMenu (Personal Project)',
