@@ -473,7 +473,9 @@ const Resume = memo(() => {
                 </span>
               </div>
               <p className="text-sm text-fg-secondary font-medium">
-                Dada Trading House (Official Distributor of Robi Axiata Limited) · Dhaka, Bangladesh
+                <strong className="font-semibold text-fg">Dada Trading House</strong> (Official
+                Distributor of <strong className="font-semibold text-fg">Robi Axiata Limited</strong>
+                ) · Dhaka, Bangladesh
               </p>
               <ul className="space-y-1.5 pt-1 text-sm text-fg-secondary">
                 <li className="flex items-start gap-2.5">

@@ -12,6 +12,7 @@ Design philosophy:
 import base64
 import html
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -58,6 +59,18 @@ VARIANTS = [
         "sync_to_website": False,
     },
 ]
+
+
+def split_highlighted(text: str, terms: list[str]) -> list[tuple[str, bool]]:
+    if not terms:
+        return [(text, False)]
+    pattern = re.compile("(" + "|".join(re.escape(t) for t in terms if t) + ")")
+    parts: list[tuple[str, bool]] = []
+    for chunk in pattern.split(text):
+        if not chunk:
+            continue
+        parts.append((chunk, chunk in terms))
+    return parts
 
 
 def prepare_photo(src: Path, dest: Path) -> Path:
@@ -352,8 +365,14 @@ def build_docx(data: dict, photo_file: Path, with_photo: bool, out_path: Path):
         p_x2 = doc.add_paragraph()
         p_x2.paragraph_format.space_before = Pt(0)
         p_x2.paragraph_format.space_after = Pt(2.0)
+        bold_terms = exp.get("bold_terms", [])
+        for chunk, is_bold in split_highlighted(exp["organization"], bold_terms):
+            if is_bold:
+                set_run_style(p_x2.add_run(chunk), size=8.6, bold=True, italic=False, color=DARK_RGB)
+            else:
+                set_run_style(p_x2.add_run(chunk), size=8.6, italic=True, color=MUTED_RGB)
         set_run_style(
-            p_x2.add_run(f"{exp['organization']}  ·  {exp['location']}"),
+            p_x2.add_run(f"  ·  {exp['location']}"),
             size=8.6,
             italic=True,
             color=MUTED_RGB,
@@ -550,6 +569,10 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
             f'<div class="bullet-line"><span class="dot">•</span><span>{esc(b)}</span></div>'
             for b in x["bullets"]
         )
+        org_rendered = "".join(
+            f'<span class="org-bold">{esc(chunk)}</span>' if is_bold else esc(chunk)
+            for chunk, is_bold in split_highlighted(x["organization"], x.get("bold_terms", []))
+        )
         exp_html.append(
             f"""
             <div class="exp-entry">
@@ -557,7 +580,7 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
                 <div class="entry-title">{esc(x["role"])} ({esc(x["type"])})</div>
                 <div class="entry-meta">{esc(x["period"])}</div>
               </div>
-              <div class="entry-org">{esc(x["organization"])} · {esc(x["location"])}</div>
+              <div class="entry-org">{org_rendered} · {esc(x["location"])}</div>
               {bullets}
             </div>
             """
@@ -760,6 +783,11 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       color: #526071;
       margin-top: 0.5px;
       margin-bottom: 2px;
+    }}
+    .org-bold {{
+      font-weight: 700;
+      font-style: normal;
+      color: #111827;
     }}
     .edu-entry {{
       margin-bottom: 2.5px;
