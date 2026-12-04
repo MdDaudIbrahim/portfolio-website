@@ -94,6 +94,7 @@
     {
       "name": "PocketPerfumer — E-Commerce Platform",
       "badge": "Client Project",
+      "badge_bold": true,
       "stack": "React.js, TypeScript, Tailwind CSS, Supabase, Three.js",
       "links": [
         { "label": "Live", "url": "https://pocketperfumer.com/" }

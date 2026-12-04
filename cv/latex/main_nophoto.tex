@@ -104,8 +104,19 @@
   }\par\vspace{\cvskillgap}%
 }
 
-% Project block header + italic stack
+% Project block header + italic stack (unbolded muted italic badge by default)
 \newcommand{\cvproject}[4]{%
+  \noindent{\fontsize{8.7pt}{10.8pt}\selectfont\bfseries\color{inkdark}#1}%
+  \if\relax\detokenize{#2}\relax\else%
+    \hspace{3pt}{\fontsize{7.9pt}{10.8pt}\selectfont\itshape\color{inkmuted}(#2)}%
+  \fi%
+  \hfill{\fontsize{8.15pt}{10.8pt}\selectfont\bfseries#3}\par
+  \vspace{0.5pt}%
+  \noindent{\fontsize{7.95pt}{10.2pt}\selectfont\itshape\color{inkstack}#4}\par
+}
+
+% Project block header with bold badge (used for Client Project)
+\newcommand{\cvprojectbold}[4]{%
   \noindent{\fontsize{8.7pt}{10.8pt}\selectfont\bfseries\color{inkdark}#1}%
   \if\relax\detokenize{#2}\relax\else%
     \hspace{3pt}{\fontsize{8.1pt}{10.8pt}\selectfont\bfseries\color{inkdark}(#2)}%
@@ -189,7 +200,7 @@ Computer Science \& Engineering undergraduate at AIUB (Expected 2027), focused o
 % ---- PROJECTS ----
 \cvsectionlink{Projects}{https://daudibrahim.com/projects}{View More Projects}
 
-\cvproject{PocketPerfumer --- E-Commerce Platform}{Client Project}{\cvextlink{https://pocketperfumer.com/}{Live}}{React.js, TypeScript, Tailwind CSS, Supabase, Three.js}
+\cvprojectbold{PocketPerfumer --- E-Commerce Platform}{Client Project}{\cvextlink{https://pocketperfumer.com/}{Live}}{React.js, TypeScript, Tailwind CSS, Supabase, Three.js}
 \begin{cvbullets}
   \item {\fontsize{8.3pt}{10.7pt}\selectfont\color{inkbody}Launched a commercial \hl{perfume decant storefront} (5ml, 10ml, 15ml) with interactive Three.js 3D visuals and a Scent Finder.}
   \item {\fontsize{8.3pt}{10.7pt}\selectfont\color{inkbody}Built \hl{Supabase} order/inventory management, admin analytics with live alerts, and checkout for bKash, Nagad (TrxID), and nationwide COD.}

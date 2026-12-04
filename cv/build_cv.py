@@ -430,7 +430,10 @@ def build_docx(data: dict, photo_file: Path, with_photo: bool, out_path: Path):
         add_right_tab_stop(p_p1, usable_dxa)
         set_run_style(p_p1.add_run(proj["name"]), size=8.85, bold=True, color=DARK_RGB)
         if proj.get("badge"):
-            set_run_style(p_p1.add_run(f"  ({proj['badge']})"), size=8.3, bold=True, color=DARK_RGB)
+            if proj.get("badge_bold"):
+                set_run_style(p_p1.add_run(f"  ({proj['badge']})"), size=8.3, bold=True, color=DARK_RGB)
+            else:
+                set_run_style(p_p1.add_run(f"  ({proj['badge']})"), size=8.0, italic=True, color=MUTED_RGB)
         set_run_style(p_p1.add_run("\t"), size=8.2, color=MUTED_RGB)
         links = proj.get("links") or []
         for l_idx, lk in enumerate(links):
@@ -619,7 +622,8 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
 
     projects_html = []
     for p in data["projects"]:
-        badge = f' <span class="proj-badge">({esc(p["badge"])})</span>' if p.get("badge") else ""
+        badge_cls = "proj-badge-bold" if p.get("badge_bold") else "proj-badge"
+        badge = f' <span class="{badge_cls}">({esc(p["badge"])})</span>' if p.get("badge") else ""
         links = p.get("links") or []
         links_html = '<span class="link-sep">|</span>'.join(
             f'<a class="proj-link" href="{esc(lk["url"])}" target="_blank" rel="noopener noreferrer">{esc(lk["label"])} ↗</a>'
@@ -871,6 +875,12 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       margin-bottom: 0;
     }}
     .proj-badge {{
+      font-size: 7.9pt;
+      font-weight: 500;
+      font-style: italic;
+      color: #606a78;
+    }}
+    .proj-badge-bold {{
       font-size: 8.1pt;
       font-weight: 700;
       font-style: normal;
