@@ -1,0 +1,241 @@
+% ==============================================================================
+% Md. Daud Ibrahim — 1-Page Modern ATS Curriculum Vitae (No-Photo Edition)
+% Overleaf-Ready LaTeX Source | Compiler: pdfLaTeX (Overleaf Default)
+% Exact visual replica of cv/public/Md_Daud_Ibrahim_CV_Public_NoPhoto.pdf
+% ==============================================================================
+\RequirePackage{fix-cm}
+\documentclass[a4paper,10pt]{article}
+
+% --- Encoding & Crisp Vector Typography (Carlito = Metric-Compatible Calibri) ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[sfdefault]{carlito}
+\usepackage[protrusion=true,expansion=true,tracking=true]{microtype}
+
+% --- Exact A4 Gallery Page Geometry (Strict 1-Page Fit) ---
+\usepackage[a4paper, top=8mm, bottom=7.5mm, left=13mm, right=13mm]{geometry}
+
+% --- Colors, Layout, Symbols & Links ---
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[normalem]{ulem}
+\usepackage[
+  hidelinks,
+  pdfauthor={Md. Daud Ibrahim},
+  pdftitle={Md. Daud Ibrahim - Curriculum Vitae (ATS)},
+  pdfsubject={Full-Stack Developer | AI/ML Engineer | Data Analysis},
+  pdfcreator={LaTeX (Overleaf pdfLaTeX)}
+]{hyperref}
+
+% --- Color Palette (Matches Web & HTML/PDF CV) ---
+\definecolor{navy}{HTML}{1E3A5F}
+\definecolor{linkblue}{HTML}{1D4E89}
+\definecolor{inkdark}{HTML}{111827}
+\definecolor{inkbody}{HTML}{2A2F37}
+\definecolor{inksub}{HTML}{526071}
+\definecolor{inkmuted}{HTML}{606A78}
+\definecolor{inkstack}{HTML}{64748B}
+\definecolor{sepgray}{HTML}{94A3B8}
+\definecolor{bordergray}{HTML}{CBD5E1}
+
+% --- Global Reset & Fine Spacing Knobs ---
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\renewcommand{\ULdepth}{1.5pt}
+\renewcommand{\ULthickness}{0.55pt}
+
+% Quick tuning knobs (if you ever add/remove lines later):
+\newcommand{\cvsecgap}{6.2pt}
+\newcommand{\cvprojgap}{4.4pt}
+\newcommand{\cvskillgap}{2.6pt}
+
+% --- Typography & Inline Helpers ---
+\newcommand{\cvbodyfont}{\fontsize{8.45pt}{11pt}\selectfont\color{inkbody}}
+\newcommand{\hl}[1]{{\bfseries\color{inkdark}#1}}
+\newcommand{\middot}{\,\textperiodcentered\,}
+\newcommand{\hdrsep}{\hspace{4.5pt}\textcolor{sepgray}{|}\hspace{4.5pt}}
+\newcommand{\linksep}{\hspace{3.5pt}\textcolor{sepgray}{\fontsize{7.8pt}{9pt}\selectfont|}\hspace{3.5pt}}
+
+% Clickable underlined link (ATS-safe, crisp PDF annotation)
+\newcommand{\cvlink}[2]{%
+  \href{#1}{\textcolor{linkblue}{\uline{\mbox{#2}}}}%
+}
+
+% Clickable underlined external link with subtle north-east arrow
+\newcommand{\cvextlink}[2]{%
+  \href{#1}{\textcolor{linkblue}{\uline{\mbox{#2\,\raisebox{0.08ex}{\scriptsize$\nearrow$}}}}}%
+}
+
+% Standard section heading with steel-navy hairline rule
+\newcommand{\cvsection}[1]{%
+  \vspace{\cvsecgap}%
+  \noindent{\fontsize{8.85pt}{10.5pt}\selectfont\bfseries\color{navy}\textls[65]{\MakeUppercase{#1}}}%
+  \par\nointerlineskip\vspace{1.8pt}%
+  \noindent{\color{navy}\rule{\linewidth}{0.85pt}}%
+  \par\vspace{3.8pt}%
+}
+
+% Section heading with right-aligned link (used for PROJECTS -> View More Projects)
+\newcommand{\cvsectionlink}[3]{%
+  \vspace{\cvsecgap}%
+  \noindent{\fontsize{8.85pt}{10.5pt}\selectfont\bfseries\color{navy}\textls[65]{\MakeUppercase{#1}}}%
+  \hfill{\fontsize{8.15pt}{10.5pt}\selectfont\bfseries\cvextlink{#2}{#3}}%
+  \par\nointerlineskip\vspace{1.8pt}%
+  \noindent{\color{navy}\rule{\linewidth}{0.85pt}}%
+  \par\vspace{3.8pt}%
+}
+
+% Education entry
+\newcommand{\cvedu}[3]{%
+  \noindent{\fontsize{8.7pt}{10.8pt}\selectfont\bfseries\color{inkdark}#1}%
+  \hfill{\fontsize{8.1pt}{10.8pt}\selectfont\color{inkmuted}#2}\par
+  \noindent{\fontsize{8.15pt}{10.4pt}\selectfont\color{inkmuted}#3}\par
+}
+
+% Technical skill row
+\newcommand{\cvskill}[2]{%
+  \noindent{\fontsize{8.35pt}{11.3pt}\selectfont%
+    {\bfseries\color{inkdark}#1:}\hspace{3pt}{\color{inkbody}#2}%
+  }\par\vspace{\cvskillgap}%
+}
+
+% Project block header + italic stack
+\newcommand{\cvproject}[4]{%
+  \noindent{\fontsize{8.7pt}{10.8pt}\selectfont\bfseries\color{inkdark}#1}%
+  \if\relax\detokenize{#2}\relax\else%
+    \hspace{3pt}{\fontsize{7.9pt}{10.8pt}\selectfont\itshape\color{inkmuted}(#2)}%
+  \fi%
+  \hfill{\fontsize{8.15pt}{10.8pt}\selectfont\bfseries#3}\par
+  \vspace{0.5pt}%
+  \noindent{\fontsize{7.95pt}{10.2pt}\selectfont\itshape\color{inkstack}#4}\par
+}
+
+% Compact bullet environment
+\newlist{cvbullets}{itemize}{1}
+\setlist[cvbullets]{%
+  leftmargin=10.5pt,
+  labelsep=4.5pt,
+  itemsep=0.8pt,
+  topsep=1.2pt,
+  parsep=0pt,
+  partopsep=0pt,
+  label={\textcolor{navy}{\textbf{\textbullet}}}
+}
+
+% Language row helper
+\newcommand{\langrow}[2]{%
+  \makebox[15.5mm][l]{\bfseries\color{inkdark}#1}{\color{inkmuted}#2}%
+}
+
+% ==============================================================================
+\begin{document}
+\cvbodyfont
+
+% ---- CENTERED HEADER (NO-PHOTO ATS EDITION) ----
+\begin{center}
+  {\fontsize{19pt}{21pt}\selectfont\bfseries\color{inkdark}Md. Daud Ibrahim}\\[2.2pt]
+  {\fontsize{9.1pt}{11pt}\selectfont\color{inksub}Full-Stack Developer \hdrsep AI/ML Engineer \hdrsep Data Analysis}\\[2.2pt]
+  {\fontsize{8.4pt}{10.4pt}\selectfont\color{inkdark}%
+    +880 1600-004544\hdrsep%
+    \cvlink{mailto:ur.daudibrahim@gmail.com}{ur.daudibrahim@gmail.com}\hdrsep%
+    \cvlink{https://daudibrahim.com}{Portfolio}\hdrsep%
+    \cvlink{https://github.com/MdDaudIbrahim}{GitHub}\hdrsep%
+    \cvlink{https://www.linkedin.com/in/mddaudibrahim}{LinkedIn}%
+  }\\[1.8pt]
+  {\fontsize{8pt}{10pt}\selectfont\itshape\color{inkmuted}Dhaka, Bangladesh \middot Available for Internship / Job Opportunities from January 2027}
+\end{center}
+\vspace{-4pt}
+
+% ---- PROFESSIONAL SUMMARY ----
+\cvsection{Professional Summary}
+\noindent{\fontsize{8.45pt}{11.3pt}\selectfont\color{inkbody}%
+Computer Science \& Engineering undergraduate at AIUB (Expected 2027), focused on Full-Stack Web Development, Applied AI/LLMs, Computer Vision, and Data Analysis. Built and deployed 10+ web applications, AI-powered tools, and desktop utilities using React.js, Next.js, TypeScript, Node.js, Python, PyTorch, SQL, and Supabase, alongside hands-on experience in telecom IT operations.\par}
+
+% ---- EDUCATION ----
+\cvsection{Education}
+\cvedu{BSc in Computer Science and Engineering}{Sep 2022 -- Expected 2027}{American International University-Bangladesh (AIUB) \middot CGPA 3.30 / 4.00}
+\vspace{2.4pt}
+\cvedu{Higher Secondary Certificate (HSC)}{2019 -- 2021}{Giasuddin Islamic Model College, Narayangonj \middot Science \middot GPA 5.00 / 5.00}
+\vspace{2.4pt}
+\cvedu{Secondary School Certificate (SSC)}{2017 -- 2019}{Siddhirganj Reboti Mohan Pilot School \& College \middot Science \middot GPA 4.83 / 5.00}
+
+% ---- WORK EXPERIENCE ----
+\cvsection{Work Experience}
+\noindent{\fontsize{8.7pt}{10.8pt}\selectfont\bfseries\color{inkdark}IT Assistant (Part-Time)}%
+\hfill{\fontsize{8.1pt}{10.8pt}\selectfont\color{inkmuted}Apr 2025 -- Present}\par
+\vspace{0.6pt}
+\noindent{\fontsize{8.25pt}{10.5pt}\selectfont\itshape\color{inksub}%
+  {\bfseries\upshape\color{inkdark}Dada Trading House} (Official Distributor of {\bfseries\upshape\color{inkdark}Robi Axiata Limited}) \middot Siddhirganj, Narayanganj, Bangladesh%
+}\par
+\begin{cvbullets}
+  \item {\fontsize{8.3pt}{10.8pt}\selectfont\color{inkbody}Extract technical distribution datasets from web portals, structure spreadsheets in Microsoft Excel, and deliver hourly performance reports across daily 12-hour operational cycles.}
+  \item {\fontsize{8.3pt}{10.8pt}\selectfont\color{inkbody}Support telecom marketing campaigns with promotional poster design, structured reporting, routine IT maintenance, and troubleshooting.}
+\end{cvbullets}
+
+% ---- TECHNICAL SKILLS ----
+\cvsection{Technical Skills}
+\cvskill{Programming Languages}{C++, Java, Python, R, JavaScript, TypeScript, SQL, PL/SQL}
+\cvskill{Web Development}{React.js, Next.js, Node.js, REST APIs, HTML, CSS, Tailwind CSS}
+\cvskill{Databases}{MongoDB, MySQL, Supabase, Firebase, Oracle}
+\cvskill{ML, Data Science \& Computer Vision}{PyTorch, Torchvision, OpenCV, Pandas, NumPy, Matplotlib, Seaborn, ggplot2, RStudio}
+\cvskill{AI \& Generative AI}{LLMs, Prompt Engineering, RAG, AI API Integration, Hugging Face, Ollama, LM Studio}
+\noindent{\fontsize{8.35pt}{11.3pt}\selectfont{\bfseries\color{inkdark}Tools \& Platforms:}\hspace{3pt}{\color{inkbody}Git, GitHub, VS Code, Linux, Jupyter Notebook, Docker, MATLAB, Microsoft Excel, Antigravity}}\par
+
+% ---- PROJECTS ----
+\cvsectionlink{Projects}{https://daudibrahim.com/projects}{View More Projects}
+
+\cvproject{PocketPerfumer --- E-Commerce Platform}{Client Project}{\cvextlink{https://pocketperfumer.com/}{Live}}{React.js, TypeScript, Tailwind CSS, Supabase, Three.js, Gemini API}
+\begin{cvbullets}
+  \item {\fontsize{8.3pt}{10.7pt}\selectfont\color{inkbody}Launched a commercial \hl{perfume decant storefront} (5ml, 10ml, 15ml) with interactive \hl{Three.js 3D visuals} and an \hl{AI Scent Finder}.}
+  \item {\fontsize{8.3pt}{10.7pt}\selectfont\color{inkbody}Built \hl{Supabase} order/inventory management, \hl{admin analytics \& live alerts}, and checkout for \hl{bKash, Nagad, and nationwide COD}.}
+\end{cvbullets}
+\vspace{\cvprojgap}
+
+\cvproject{VoiceMenu --- AI Voice Ordering QR Menu}{Personal Project}{\cvextlink{https://voicemenu.app/}{Live}}{React.js, TypeScript, Tailwind CSS, Supabase (SQL), Gemini API, QR Code APIs}
+\begin{cvbullets}
+  \item {\fontsize{8.3pt}{10.7pt}\selectfont\color{inkbody}Engineered a \hl{browser-based QR dining platform} using \hl{Gemini Live API} for conversational voice ordering without app installs.}
+  \item {\fontsize{8.3pt}{10.7pt}\selectfont\color{inkbody}Built multi-table \hl{QR menu routing}, a real-time \hl{owner dashboard \& menu editor}, and \hl{Supabase SQL} order \& analytics tracking.}
+\end{cvbullets}
+\vspace{\cvprojgap}
+
+\cvproject{Daily-Life-Tracker --- Productivity \& Finance Web App}{}{\cvextlink{https://daily-life-trackers.netlify.app/}{Live}\linksep\cvextlink{https://github.com/MdDaudIbrahim/Daily-Life-Tracker}{GitHub}}{React.js, TypeScript, Tailwind CSS, Firebase Auth, Supabase (PostgreSQL), Recharts, OpenAI API}
+\begin{cvbullets}
+  \item {\fontsize{8.3pt}{10.7pt}\selectfont\color{inkbody}Architected a full-stack task, budget, course, and routine tracker pairing \hl{Firebase Auth} with a \hl{Supabase PostgreSQL} backend.}
+  \item {\fontsize{8.3pt}{10.7pt}\selectfont\color{inkbody}Built interactive \hl{Recharts expense analytics}, CSV/report exports, and \hl{OpenAI-powered} daily productivity insights.}
+\end{cvbullets}
+\vspace{\cvprojgap}
+
+\cvproject{DNet Meter --- Windows Taskbar Speed Monitor}{}{\cvextlink{https://github.com/MdDaudIbrahim/DNet-Meter}{GitHub}}{Python, PyQt6, psutil, Windows Registry API, PyInstaller}
+\begin{cvbullets}
+  \item {\fontsize{8.3pt}{10.7pt}\selectfont\color{inkbody}Built a lightweight Windows 10/11 taskbar bandwidth monitor with \hl{PyQt6 frameless overlays}, tray controls, and \hl{psutil telemetry}.}
+  \item {\fontsize{8.3pt}{10.7pt}\selectfont\color{inkbody}Added \hl{live usage analytics}, \hl{Windows Registry auto-start}, and packaged a standalone \hl{.exe setup installer}.}
+\end{cvbullets}
+\vspace{\cvprojgap}
+
+\cvproject{AI README Generator --- Multi-LLM GitHub Docs Tool}{}{\cvextlink{https://ai-readme-generator-github.netlify.app/}{Live}\linksep\cvextlink{https://github.com/MdDaudIbrahim/AI-README-Generator}{GitHub}}{React.js, TypeScript, Vite, Gemini / OpenAI / Anthropic APIs}
+\begin{cvbullets}
+  \item {\fontsize{8.3pt}{10.7pt}\selectfont\color{inkbody}Built a \hl{client-side GitHub docs generator} that inspects public repositories to produce structured \hl{Markdown READMEs}.}
+  \item {\fontsize{8.3pt}{10.7pt}\selectfont\color{inkbody}Integrated \hl{multi-LLM provider support} (\hl{Gemini, OpenAI, Anthropic}) with user-supplied API keys kept strictly in-browser.}
+\end{cvbullets}
+
+% ---- ACTIVITIES & INTERESTS ----
+\cvsection{Activities \& Interests}
+\noindent{\fontsize{8.35pt}{11pt}\selectfont\color{inkbody}{\bfseries\color{inkdark}Activities} --- Member at ESAB AIUB \middot Maintains 30+ public repositories \& developer tools on GitHub.}\par
+\vspace{1.8pt}
+\noindent{\fontsize{8.35pt}{11pt}\selectfont\color{inkbody}{\bfseries\color{inkdark}Interests} --- Applied AI \& LLMs \middot Full-Stack Development \middot Computer Vision \middot Stock Market Analysis \& Trading \middot Quantitative Finance \middot Open-Source Development}\par
+
+% ---- LANGUAGES & SOFT SKILLS ----
+\cvsection{Languages \& Soft Skills}
+\noindent{\fontsize{8.35pt}{11pt}\selectfont\color{inkbody}%
+\begin{tabular}{@{}p{0.34\linewidth}@{\hspace{10pt}}!{\color{bordergray}\vrule width 0.75pt}@{\hspace{14pt}}p{\dimexpr0.66\linewidth - 24.75pt\relax}@{}}
+  \langrow{Bangla}{Native} & Problem-Solving \middot Analytical Thinking \middot Quick Learner \\[1.5pt]
+  \langrow{English}{Professional} & Attention to Detail \middot Team Collaboration \middot Adaptability \\[1.5pt]
+  \langrow{Hindi}{Conversational} & \\
+\end{tabular}}
+
+\end{document}

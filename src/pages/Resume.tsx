@@ -59,7 +59,7 @@ const HIGHLIGHTED_PROJECTS = [
     linkLabel: 'pocketperfumer.com',
     linkUrl: 'https://pocketperfumer.com/',
     description:
-      'Commercial online storefront for authentic designer and niche perfume decants (5ml, 10ml, 15ml) in Bangladesh, featuring interactive 3D visuals, Supabase backend, and checkout for Dhaka delivery, nationwide COD, bKash, and Nagad.',
+      'Commercial perfume decant storefront (5ml, 10ml, 15ml) featuring interactive Three.js 3D visuals, an AI Scent Finder, Supabase order/inventory management with admin analytics and live alerts, and checkout for bKash, Nagad, and nationwide COD.',
   },
   {
     name: 'VoiceMenu (Personal Project)',
@@ -67,15 +67,16 @@ const HIGHLIGHTED_PROJECTS = [
     linkLabel: 'voicemenu.app',
     linkUrl: 'https://voicemenu.app/',
     description:
-      'Browser-based conversational QR menu platform that turns restaurant tables into AI-powered voice ordering stations using Gemini API and Supabase without requiring dedicated hardware or native mobile app installation.',
+      'Browser-based QR dining platform powered by Gemini Live API for conversational voice ordering without app installs, complete with multi-table QR routing, a real-time owner dashboard and menu editor, and Supabase SQL order tracking.',
   },
   {
     name: 'Daily-Life-Tracker',
-    stack: 'React.js, TypeScript, Tailwind CSS, Supabase, Firebase, Recharts, OpenAI API',
+    stack:
+      'React.js, TypeScript, Tailwind CSS, Firebase Auth, Supabase (PostgreSQL), Recharts, OpenAI API',
     linkLabel: 'daily-life-trackers.netlify.app',
     linkUrl: 'https://daily-life-trackers.netlify.app/',
     description:
-      'Responsive full-stack personal productivity and finance web app for organizing daily tasks, tracking expenses, and visualizing personal routines with Recharts and cloud sync.',
+      'Full-stack task, budget, course, and routine tracker pairing Firebase Auth with a Supabase PostgreSQL backend, interactive Recharts expense analytics, CSV/report exports, and OpenAI-powered daily productivity insights.',
   },
   {
     name: 'DNet Meter for Windows',
@@ -83,7 +84,7 @@ const HIGHLIGHTED_PROJECTS = [
     linkLabel: 'github.com/MdDaudIbrahim/DNet-Meter',
     linkUrl: 'https://github.com/MdDaudIbrahim/DNet-Meter',
     description:
-      'Lightweight real-time internet speed monitor and bandwidth tracker docked natively on the Windows 10/11 taskbar with custom PyQt6 overlays, analytics dashboard, and a self-contained .exe setup installer.',
+      'Lightweight Windows 10/11 taskbar bandwidth monitor with PyQt6 frameless overlays, tray controls, real-time psutil telemetry, live usage analytics, Windows Registry auto-start, and a standalone .exe setup installer.',
   },
   {
     name: 'AI README Generator',
@@ -91,7 +92,7 @@ const HIGHLIGHTED_PROJECTS = [
     linkLabel: 'ai-readme-generator-github.netlify.app',
     linkUrl: 'https://ai-readme-generator-github.netlify.app/',
     description:
-      'Developer documentation tool that reads public GitHub repository URLs and generates structured Markdown README files using user-supplied Gemini, OpenAI, or Anthropic API keys kept strictly client-side.',
+      'Client-side GitHub docs generator that inspects public repositories to produce structured Markdown READMEs with multi-LLM provider support (Gemini, OpenAI, Anthropic) and user-supplied API keys kept strictly in-browser.',
   },
   {
     name: 'PDFs to Markdown Converter',

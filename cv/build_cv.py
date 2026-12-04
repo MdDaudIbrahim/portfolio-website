@@ -73,6 +73,18 @@ def split_highlighted(text: str, terms: list[str]) -> list[tuple[str, bool]]:
     return parts
 
 
+def split_markdown_bold(text: str) -> list[tuple[str, bool]]:
+    parts: list[tuple[str, bool]] = []
+    for chunk in re.split(r"(\*\*[^*]+\*\*)", text):
+        if not chunk:
+            continue
+        if chunk.startswith("**") and chunk.endswith("**") and len(chunk) > 4:
+            parts.append((chunk[2:-2], True))
+        else:
+            parts.append((chunk, False))
+    return parts
+
+
 def prepare_photo(src: Path, dest: Path) -> Path:
     im = Image.open(src)
     im = ImageOps.exif_transpose(im).convert("RGB")
@@ -439,7 +451,13 @@ def build_docx(data: dict, photo_file: Path, with_photo: bool, out_path: Path):
             pb.paragraph_format.space_after = Pt(0.9)
             pb.paragraph_format.line_spacing = 1.11
             set_run_style(pb.add_run("•  "), size=8.4, bold=True, color=NAVY_RGB)
-            set_run_style(pb.add_run(b), size=8.45, color=BODY_RGB)
+            for chunk, is_bold in split_markdown_bold(b):
+                set_run_style(
+                    pb.add_run(chunk),
+                    size=8.45,
+                    bold=is_bold,
+                    color=DARK_RGB if is_bold else BODY_RGB,
+                )
 
     # ---- ACTIVITIES & INTERESTS ----
     add_section_heading(doc, "Activities & Interests", space_before=7.0)
@@ -608,7 +626,12 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
             for lk in links
         )
         bullets = "".join(
-            f'<div class="bullet-line"><span class="dot">•</span><span>{esc(b)}</span></div>'
+            '<div class="bullet-line"><span class="dot">•</span><span>'
+            + "".join(
+                f'<strong class="b-hl">{esc(chunk)}</strong>' if is_bold else esc(chunk)
+                for chunk, is_bold in split_markdown_bold(b)
+            )
+            + "</span></div>"
             for b in p["bullets"]
         )
         projects_html.append(
@@ -817,6 +840,10 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       color: #1e3a5f;
       font-weight: 700;
       flex-shrink: 0;
+    }}
+    .b-hl {{
+      font-weight: 600;
+      color: #111827;
     }}
     .skill-row {{
       font-size: 8.35pt;

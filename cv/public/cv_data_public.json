@@ -99,7 +99,8 @@
         { "label": "Live", "url": "https://pocketperfumer.com/" }
       ],
       "bullets": [
-        "Built a commercial perfume decant storefront (5ml, 10ml, 15ml) with interactive 3D visuals, Supabase backend, and checkout for Dhaka delivery, nationwide COD, bKash, and Nagad."
+        "Launched a commercial **perfume decant storefront** (5ml, 10ml, 15ml) with interactive **Three.js 3D visuals** and an **AI Scent Finder**.",
+        "Built **Supabase** order/inventory management, **admin analytics & live alerts**, and checkout for **bKash, Nagad, and nationwide COD**."
       ]
     },
     {
@@ -110,19 +111,21 @@
         { "label": "Live", "url": "https://voicemenu.app/" }
       ],
       "bullets": [
-        "Engineered a browser-based QR dining platform using Gemini API and Supabase SQL to turn restaurant tables into conversational voice ordering stations without dedicated hardware or app installs."
+        "Engineered a **browser-based QR dining platform** using **Gemini Live API** for conversational voice ordering without app installs.",
+        "Built multi-table **QR menu routing**, a real-time **owner dashboard & menu editor**, and **Supabase SQL** order & analytics tracking."
       ]
     },
     {
       "name": "Daily-Life-Tracker — Productivity & Finance Web App",
       "badge": "",
-      "stack": "React.js, TypeScript, Tailwind CSS, Supabase, Firebase, Recharts, OpenAI API",
+      "stack": "React.js, TypeScript, Tailwind CSS, Firebase Auth, Supabase (PostgreSQL), Recharts, OpenAI API",
       "links": [
         { "label": "Live", "url": "https://daily-life-trackers.netlify.app/" },
         { "label": "GitHub", "url": "https://github.com/MdDaudIbrahim/Daily-Life-Tracker" }
       ],
       "bullets": [
-        "Built a full-stack daily task, expense, and routine tracking web app with Supabase/Firebase sync, interactive Recharts analytics dashboards, and AI-assisted insights."
+        "Architected a full-stack task, budget, course, and routine tracker pairing **Firebase Auth** with a **Supabase PostgreSQL** backend.",
+        "Built interactive **Recharts expense analytics**, CSV/report exports, and **OpenAI-powered** daily productivity insights."
       ]
     },
     {
@@ -133,7 +136,8 @@
         { "label": "GitHub", "url": "https://github.com/MdDaudIbrahim/DNet-Meter" }
       ],
       "bullets": [
-        "Developed a lightweight Windows 10/11 taskbar bandwidth monitor with custom PyQt6 overlays, real-time psutil telemetry, live analytics dashboard, and a standalone .exe setup installer."
+        "Built a lightweight Windows 10/11 taskbar bandwidth monitor with **PyQt6 frameless overlays**, tray controls, and **psutil telemetry**.",
+        "Added **live usage analytics**, **Windows Registry auto-start**, and packaged a standalone **.exe setup installer**."
       ]
     },
     {
@@ -145,7 +149,8 @@
         { "label": "GitHub", "url": "https://github.com/MdDaudIbrahim/AI-README-Generator" }
       ],
       "bullets": [
-        "Created a client-side developer tool that inspects public GitHub repositories and generates structured Markdown README files using user-supplied LLM API keys kept strictly in-browser."
+        "Built a **client-side GitHub docs generator** that inspects public repositories to produce structured **Markdown READMEs**.",
+        "Integrated **multi-LLM provider support** (**Gemini, OpenAI, Anthropic**) with user-supplied API keys kept strictly in-browser."
       ]
     }
   ],
