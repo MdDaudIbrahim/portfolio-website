@@ -62,7 +62,7 @@ const HIGHLIGHTED_PROJECTS = [
       'Commercial perfume decant storefront (5ml, 10ml, 15ml) featuring interactive Three.js 3D visuals, a Scent Finder, Supabase order/inventory management with admin analytics and live alerts, and checkout for bKash, Nagad (TrxID), and nationwide COD.',
   },
   {
-    name: 'VoiceMenu',
+    name: 'VoiceMenu (Personal Project)',
     stack: 'React.js, TypeScript, Tailwind CSS, Supabase (SQL), Gemini API, QR Code APIs',
     linkLabel: 'voicemenu.app',
     linkUrl: 'https://voicemenu.app/',

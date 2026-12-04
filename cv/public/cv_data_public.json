@@ -105,7 +105,7 @@
     },
     {
       "name": "VoiceMenu — AI Voice Ordering QR Menu",
-      "badge": "",
+      "badge": "Personal Project",
       "stack": "React.js, TypeScript, Tailwind CSS, Supabase (SQL), Gemini API, QR Code APIs",
       "links": [
         { "label": "Live", "url": "https://voicemenu.app/" }
