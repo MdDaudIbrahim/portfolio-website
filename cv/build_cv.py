@@ -430,7 +430,7 @@ def build_docx(data: dict, photo_file: Path, with_photo: bool, out_path: Path):
         add_right_tab_stop(p_p1, usable_dxa)
         set_run_style(p_p1.add_run(proj["name"]), size=8.85, bold=True, color=DARK_RGB)
         if proj.get("badge"):
-            set_run_style(p_p1.add_run(f"  ({proj['badge']})"), size=8.0, italic=True, color=MUTED_RGB)
+            set_run_style(p_p1.add_run(f"  ({proj['badge']})"), size=8.3, bold=True, color=DARK_RGB)
         set_run_style(p_p1.add_run("\t"), size=8.2, color=MUTED_RGB)
         links = proj.get("links") or []
         for l_idx, lk in enumerate(links):
@@ -871,10 +871,10 @@ def build_html_and_pdf(data: dict, photo_file: Path, with_photo: bool, html_path
       margin-bottom: 0;
     }}
     .proj-badge {{
-      font-size: 7.9pt;
-      font-weight: 500;
-      font-style: italic;
-      color: #606a78;
+      font-size: 8.1pt;
+      font-weight: 700;
+      font-style: normal;
+      color: #111827;
     }}
     .proj-stack {{
       font-size: 7.95pt;
