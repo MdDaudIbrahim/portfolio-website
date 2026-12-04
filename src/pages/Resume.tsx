@@ -55,11 +55,11 @@ const SKILL_GROUPS = [
 const HIGHLIGHTED_PROJECTS = [
   {
     name: 'PocketPerfumer (Client Project)',
-    stack: 'React.js, TypeScript, Tailwind CSS, Supabase, Three.js, Gemini API',
+    stack: 'React.js, TypeScript, Tailwind CSS, Supabase, Three.js',
     linkLabel: 'pocketperfumer.com',
     linkUrl: 'https://pocketperfumer.com/',
     description:
-      'Commercial perfume decant storefront (5ml, 10ml, 15ml) featuring interactive Three.js 3D visuals, an AI Scent Finder, Supabase order/inventory management with admin analytics and live alerts, and checkout for bKash, Nagad, and nationwide COD.',
+      'Commercial perfume decant storefront (5ml, 10ml, 15ml) featuring interactive Three.js 3D visuals, a Scent Finder, Supabase order/inventory management with admin analytics and live alerts, and checkout for bKash, Nagad (TrxID), and nationwide COD.',
   },
   {
     name: 'VoiceMenu (Personal Project)',
@@ -72,11 +72,11 @@ const HIGHLIGHTED_PROJECTS = [
   {
     name: 'Daily-Life-Tracker',
     stack:
-      'React.js, TypeScript, Tailwind CSS, Firebase Auth, Supabase (PostgreSQL), Recharts, OpenAI API',
+      'React.js, TypeScript, Tailwind CSS, Firebase Auth, Supabase (PostgreSQL), Recharts',
     linkLabel: 'daily-life-trackers.netlify.app',
     linkUrl: 'https://daily-life-trackers.netlify.app/',
     description:
-      'Full-stack task, budget, course, and routine tracker pairing Firebase Auth with a Supabase PostgreSQL backend, interactive Recharts expense analytics, CSV/report exports, and OpenAI-powered daily productivity insights.',
+      'Full-stack task, budget, course, and routine tracker pairing Firebase Auth with a Supabase PostgreSQL backend, interactive Recharts expense analytics, CSV/report exports, and live weather & tech-news dashboard widgets.',
   },
   {
     name: 'DNet Meter for Windows',
@@ -92,7 +92,7 @@ const HIGHLIGHTED_PROJECTS = [
     linkLabel: 'ai-readme-generator-github.netlify.app',
     linkUrl: 'https://ai-readme-generator-github.netlify.app/',
     description:
-      'Client-side GitHub docs generator that inspects public repositories to produce structured Markdown READMEs with multi-LLM provider support (Gemini, OpenAI, Anthropic) and user-supplied API keys kept strictly in-browser.',
+      'Web tool that reads public GitHub repositories via GitHub API and generates structured Markdown README files with multi-AI provider support (Gemini, OpenAI, Anthropic), custom model selection, and API keys kept strictly in-browser.',
   },
   {
     name: 'PDFs to Markdown Converter',

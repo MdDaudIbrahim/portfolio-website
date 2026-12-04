@@ -94,13 +94,13 @@
     {
       "name": "PocketPerfumer — E-Commerce Platform",
       "badge": "Client Project",
-      "stack": "React.js, TypeScript, Tailwind CSS, Supabase, Three.js, Gemini API",
+      "stack": "React.js, TypeScript, Tailwind CSS, Supabase, Three.js",
       "links": [
         { "label": "Live", "url": "https://pocketperfumer.com/" }
       ],
       "bullets": [
-        "Launched a commercial **perfume decant storefront** (5ml, 10ml, 15ml) with interactive **Three.js 3D visuals** and an **AI Scent Finder**.",
-        "Built **Supabase** order/inventory management, **admin analytics & live alerts**, and checkout for **bKash, Nagad, and nationwide COD**."
+        "Launched a commercial **perfume decant storefront** (5ml, 10ml, 15ml) with interactive Three.js 3D visuals and a Scent Finder.",
+        "Built **Supabase** order/inventory management, admin analytics with live alerts, and checkout for bKash, Nagad (TrxID), and nationwide COD."
       ]
     },
     {
@@ -112,20 +112,20 @@
       ],
       "bullets": [
         "Engineered a **browser-based QR dining platform** using **Gemini Live API** for conversational voice ordering without app installs.",
-        "Built multi-table **QR menu routing**, a real-time **owner dashboard & menu editor**, and **Supabase SQL** order & analytics tracking."
+        "Built multi-table QR menu routing, a real-time **owner dashboard & menu editor**, and Supabase SQL order & analytics tracking."
       ]
     },
     {
       "name": "Daily-Life-Tracker — Productivity & Finance Web App",
       "badge": "",
-      "stack": "React.js, TypeScript, Tailwind CSS, Firebase Auth, Supabase (PostgreSQL), Recharts, OpenAI API",
+      "stack": "React.js, TypeScript, Tailwind CSS, Firebase Auth, Supabase (PostgreSQL), Recharts",
       "links": [
         { "label": "Live", "url": "https://daily-life-trackers.netlify.app/" },
         { "label": "GitHub", "url": "https://github.com/MdDaudIbrahim/Daily-Life-Tracker" }
       ],
       "bullets": [
         "Architected a full-stack task, budget, course, and routine tracker pairing **Firebase Auth** with a **Supabase PostgreSQL** backend.",
-        "Built interactive **Recharts expense analytics**, CSV/report exports, and **OpenAI-powered** daily productivity insights."
+        "Built interactive **Recharts expense analytics**, CSV/report exports, and live weather & tech-news dashboard widgets."
       ]
     },
     {
@@ -136,12 +136,12 @@
         { "label": "GitHub", "url": "https://github.com/MdDaudIbrahim/DNet-Meter" }
       ],
       "bullets": [
-        "Built a lightweight Windows 10/11 taskbar bandwidth monitor with **PyQt6 frameless overlays**, tray controls, and **psutil telemetry**.",
-        "Added **live usage analytics**, **Windows Registry auto-start**, and packaged a standalone **.exe setup installer**."
+        "Built a lightweight **Windows 10/11 taskbar bandwidth monitor** with PyQt6 frameless overlays, tray controls, and psutil telemetry.",
+        "Added live usage analytics, Windows Registry auto-start, and packaged a standalone **.exe setup installer**."
       ]
     },
     {
-      "name": "AI README Generator — Multi-LLM GitHub Docs Tool",
+      "name": "AI README Generator — Multi-LLM Markdown README Tool",
       "badge": "",
       "stack": "React.js, TypeScript, Vite, Gemini / OpenAI / Anthropic APIs",
       "links": [
@@ -149,8 +149,8 @@
         { "label": "GitHub", "url": "https://github.com/MdDaudIbrahim/AI-README-Generator" }
       ],
       "bullets": [
-        "Built a **client-side GitHub docs generator** that inspects public repositories to produce structured **Markdown READMEs**.",
-        "Integrated **multi-LLM provider support** (**Gemini, OpenAI, Anthropic**) with user-supplied API keys kept strictly in-browser."
+        "Created a web tool that reads public GitHub repositories via GitHub API and generates structured **Markdown README** files.",
+        "Added **multi-AI provider support** (Gemini, OpenAI, Anthropic) with custom model selection and API keys kept strictly in-browser."
       ]
     }
   ],
