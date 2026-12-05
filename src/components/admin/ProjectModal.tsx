@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Image as ImageIcon, Plus } from 'lucide-react';
+import { X, Image as ImageIcon, Plus, Trash2, Upload } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 
 interface EditableProject {
@@ -26,10 +26,11 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
   onClose,
   onSave,
 }) => {
+  const originalImageUrl = project?.image_url || '';
   const [formData, setFormData] = useState({
     title: project?.title || '',
     description: project?.description || '',
-    image_url: project?.image_url || '',
+    image_url: originalImageUrl,
     tags: project?.tags || ([] as string[]),
     demo_link: project?.demo_link || '',
     code_link: project?.code_link || '',
@@ -38,6 +39,20 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
   const [uploading, setUploading] = useState(false);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [newTag, setNewTag] = useState('');
+
+  const removeReplacedStorageImage = async (oldUrl: string, newUrl: string) => {
+    if (!oldUrl || oldUrl === newUrl) return;
+    const marker = '/storage/v1/object/public/images/';
+    const idx = oldUrl.indexOf(marker);
+    if (idx === -1) return;
+    const storagePath = decodeURIComponent(oldUrl.slice(idx + marker.length).split('?')[0]);
+    if (!storagePath) return;
+    try {
+      await supabase.storage.from('images').remove([storagePath]);
+    } catch {
+      // Ignore storage cleanup errors so saving the project always succeeds
+    }
+  };
 
   const uploadImage = async (file: File) => {
     setUploading(true);
@@ -76,6 +91,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
           .update(projectData)
           .eq('id', project.id);
         if (error) throw error;
+        await removeReplacedStorageImage(originalImageUrl, imageUrl);
       } else {
         const payload =
           typeof nextDisplayOrder === 'number'
@@ -94,8 +110,14 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
     }
   };
 
+  const handleRemoveImage = () => {
+    setImageFile(null);
+    setFormData((prev) => ({ ...prev, image_url: '' }));
+  };
+
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
     if (file.size > 5 * 1024 * 1024) {
       alert('Image size should be less than 5MB');
@@ -172,22 +194,45 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
                 <span className="text-xs text-fg-secondary">Click to upload (PNG, JPG, WebP)</span>
               </label>
             ) : (
-              <div className="relative">
-                <img
-                  src={formData.image_url}
-                  alt="Preview"
-                  className="w-full h-44 object-cover rounded-xl border border-subtle"
-                />
-                <button
-                  type="button"
-                  onClick={() => {
-                    setImageFile(null);
-                    setFormData({ ...formData, image_url: '' });
-                  }}
-                  className="absolute top-2 right-2 p-1.5 rounded-lg bg-bg/90 border border-subtle text-fg"
-                >
-                  <X className="w-4 h-4" />
-                </button>
+              <div className="space-y-2.5">
+                <div className="relative rounded-xl border border-subtle bg-bg overflow-hidden">
+                  <img
+                    src={formData.image_url}
+                    alt="Preview"
+                    className="w-full max-h-52 object-contain mx-auto block"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleRemoveImage}
+                    title="Delete current image"
+                    aria-label="Delete current image"
+                    className="absolute top-2.5 right-2.5 w-8 h-8 inline-flex items-center justify-center rounded-lg bg-neutral-950/85 hover:bg-red-600 text-white border border-white/25 shadow-md transition-colors"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label className="cursor-pointer min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-subtle bg-bg hover:bg-surface-hover text-xs font-mono text-fg transition-colors">
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>Replace Image</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageChange}
+                      className="hidden"
+                    />
+                  </label>
+
+                  <button
+                    type="button"
+                    onClick={handleRemoveImage}
+                    className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-500/35 bg-red-500/10 hover:bg-red-500/20 text-xs font-mono text-red-400 transition-colors"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span>Delete Image</span>
+                  </button>
+                </div>
               </div>
             )}
           </div>
