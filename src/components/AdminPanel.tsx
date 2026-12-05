@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   Settings,
   LogOut,
@@ -18,6 +18,11 @@ import {
   RotateCcw,
   CheckCircle2,
   AlertCircle,
+  GripVertical,
+  ArrowUp,
+  ArrowDown,
+  Loader2,
+  Database,
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useNavigate, Link } from 'react-router-dom';
@@ -30,6 +35,11 @@ import {
   type ActiveCVInfo,
 } from '../services/cvService';
 import { usePageMeta } from '../hooks/usePageMeta';
+import {
+  hasDisplayOrderColumn,
+  PROJECT_ORDER_SQL,
+  sortProjectsByDisplayOrder,
+} from '../utils/projectOrder';
 
 interface Project {
   id: number;
@@ -40,6 +50,7 @@ interface Project {
   demo_link: string;
   code_link: string;
   created_at: string;
+  display_order?: number | null;
 }
 
 interface Blog {
@@ -84,6 +95,19 @@ const AdminPanel = () => {
   const [editingBlog, setEditingBlog] = useState<Partial<Blog> | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [authChecking, setAuthChecking] = useState(true);
+  const [projectOrderSupported, setProjectOrderSupported] = useState(true);
+  const [orderSaving, setOrderSaving] = useState(false);
+  const [orderStatus, setOrderStatus] = useState<{
+    type: 'success' | 'error' | 'info';
+    text: string;
+  } | null>(null);
+  const [sqlCopied, setSqlCopied] = useState(false);
+  const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
+  const [dropTarget, setDropTarget] = useState<{
+    index: number;
+    position: 'above' | 'below';
+  } | null>(null);
+  const orderSaveQueueRef = useRef<Promise<void>>(Promise.resolve());
 
   useEffect(() => {
     const checkAuthentication = () => {
@@ -137,7 +161,12 @@ const AdminPanel = () => {
         getActiveCV(),
       ]);
 
-      if (projectsData.data) setProjects(projectsData.data);
+      if (projectsData.data) {
+        setProjectOrderSupported(
+          projectsData.data.length === 0 || hasDisplayOrderColumn(projectsData.data)
+        );
+        setProjects(sortProjectsByDisplayOrder(projectsData.data));
+      }
       if (blogsData.data) setBlogs(blogsData.data);
       if (messagesData.data) setMessages(messagesData.data);
       setCvInfo(activeCv);
@@ -151,6 +180,132 @@ const AdminPanel = () => {
   useEffect(() => {
     if (isAuthenticated) fetchData();
   }, [isAuthenticated, fetchData]);
+
+  const persistProjectOrder = useCallback(
+    (nextProjects: Project[], previousProjects: Project[]) => {
+      const normalized = nextProjects.map((proj, idx) => ({
+        ...proj,
+        display_order: idx + 1,
+      }));
+      setProjects(normalized);
+
+      if (!projectOrderSupported) {
+        setOrderStatus({
+          type: 'info',
+          text: 'Preview reordered locally — run the one-time SQL setup above in Supabase to save this order live.',
+        });
+        return;
+      }
+
+      const prevOrderById = new Map(previousProjects.map((p) => [p.id, p.display_order]));
+      const updates = normalized.filter((p) => prevOrderById.get(p.id) !== p.display_order);
+      if (updates.length === 0) return;
+
+      orderSaveQueueRef.current = orderSaveQueueRef.current.then(async () => {
+        setOrderSaving(true);
+        try {
+          const results = await Promise.all(
+            updates.map((proj) =>
+              supabase
+                .from('projects')
+                .update({ display_order: proj.display_order })
+                .eq('id', proj.id)
+            )
+          );
+          const failed = results.find((r) => r.error);
+          if (failed?.error) throw failed.error;
+
+          setOrderStatus({
+            type: 'success',
+            text: 'Order saved — Homepage (Top 4) and /projects now match this sequence.',
+          });
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : String(err);
+          if (msg.toLowerCase().includes('display_order')) {
+            setProjectOrderSupported(false);
+            setOrderStatus({
+              type: 'info',
+              text: 'Database column missing — run the one-time SQL above in Supabase to persist project order.',
+            });
+          } else {
+            setOrderStatus({
+              type: 'error',
+              text: `Could not save project order (${msg}).`,
+            });
+          }
+        } finally {
+          setOrderSaving(false);
+        }
+      });
+    },
+    [projectOrderSupported]
+  );
+
+  const reorderProjects = useCallback(
+    (fromIndex: number, toIndex: number) => {
+      if (fromIndex === toIndex || fromIndex < 0 || toIndex < 0) return;
+      if (fromIndex >= projects.length || toIndex >= projects.length) return;
+      const previous = projects;
+      const reordered = [...projects];
+      const [moved] = reordered.splice(fromIndex, 1);
+      reordered.splice(toIndex, 0, moved);
+      persistProjectOrder(reordered, previous);
+    },
+    [projects, persistProjectOrder]
+  );
+
+  const handleRowDragStart = (e: React.DragEvent<HTMLDivElement>, index: number) => {
+    const target = e.target as HTMLElement | null;
+    if (target?.closest('button')) {
+      e.preventDefault();
+      return;
+    }
+    setDraggedIndex(index);
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', String(projects[index].id));
+  };
+
+  const handleRowDragOver = (e: React.DragEvent<HTMLDivElement>, index: number) => {
+    if (draggedIndex === null) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    const rect = e.currentTarget.getBoundingClientRect();
+    const position: 'above' | 'below' = e.clientY < rect.top + rect.height / 2 ? 'above' : 'below';
+    setDropTarget((prev) =>
+      prev && prev.index === index && prev.position === position ? prev : { index, position }
+    );
+  };
+
+  const handleRowDrop = (e: React.DragEvent<HTMLDivElement>, index: number) => {
+    e.preventDefault();
+    if (draggedIndex === null) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const position: 'above' | 'below' = e.clientY < rect.top + rect.height / 2 ? 'above' : 'below';
+    let targetIndex = position === 'above' ? index : index + 1;
+    if (draggedIndex < targetIndex) targetIndex -= 1;
+    const sourceIndex = draggedIndex;
+    setDraggedIndex(null);
+    setDropTarget(null);
+    reorderProjects(sourceIndex, targetIndex);
+  };
+
+  const handleRowDragEnd = () => {
+    setDraggedIndex(null);
+    setDropTarget(null);
+  };
+
+  const handleCopyOrderSql = async () => {
+    try {
+      await navigator.clipboard.writeText(PROJECT_ORDER_SQL);
+      setSqlCopied(true);
+      setTimeout(() => setSqlCopied(false), 2500);
+    } catch {
+      setOrderStatus({
+        type: 'info',
+        text: `Copy this SQL manually: ${PROJECT_ORDER_SQL}`,
+      });
+    }
+  };
 
   const handleSignOut = () => {
     localStorage.removeItem('isAdmin');
@@ -349,61 +504,200 @@ const AdminPanel = () => {
             <div className="py-12 text-center font-mono text-xs text-fg-muted">Loading...</div>
           ) : activeTab === 'projects' ? (
             <div className="space-y-5">
-              <div className="flex items-center justify-between gap-4">
-                <h2 className="font-display text-lg font-semibold">Projects</h2>
-                <button
-                  onClick={() => setEditingProject({})}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-fg text-bg text-xs font-medium hover:opacity-85 transition-opacity"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                  <span>Add Project</span>
-                </button>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h2 className="font-display text-lg font-semibold">Projects</h2>
+                  <p className="text-xs text-fg-muted mt-0.5">
+                    Drag any row up or down (or use ↑ / ↓) to set the live order shown on Home
+                    (top 4) and <span className="font-mono text-fg">/projects</span>.
+                  </p>
+                </div>
+                <div className="flex items-center gap-3 shrink-0">
+                  {orderSaving && (
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-fg-muted">
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <span>Saving order...</span>
+                    </span>
+                  )}
+                  <button
+                    onClick={() => setEditingProject({})}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-fg text-bg text-xs font-medium hover:opacity-85 transition-opacity"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Add Project</span>
+                  </button>
+                </div>
               </div>
 
-              <div className="divide-y divide-[var(--border)]">
-                {projects.map((project) => (
-                  <div
-                    key={project.id}
-                    className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                  >
-                    <div className="flex items-center gap-4 min-w-0">
-                      {project.image_url ? (
-                        <img
-                          src={project.image_url}
-                          alt={project.title}
-                          className="w-16 h-12 rounded-lg object-cover border border-subtle shrink-0"
-                        />
-                      ) : (
-                        <div className="w-16 h-12 rounded-lg border border-subtle bg-surface-muted flex items-center justify-center text-fg-muted shrink-0">
-                          <ImageIcon className="w-4 h-4" />
-                        </div>
-                      )}
-                      <div className="min-w-0">
-                        <h3 className="font-medium text-sm text-fg truncate">{project.title}</h3>
-                        <p className="text-xs text-fg-muted line-clamp-1 mt-0.5">
-                          {project.description}
-                        </p>
-                      </div>
+              {!projectOrderSupported && (
+                <div className="rounded-xl border border-amber-500/35 bg-amber-500/10 p-4 space-y-2.5 text-xs">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 font-medium text-fg">
+                      <Database className="w-4 h-4 text-amber-400 shrink-0" />
+                      <span>One-time database column needed to save project order permanently</span>
                     </div>
-
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex items-center gap-2">
                       <button
-                        onClick={() => setEditingProject(project)}
-                        className="p-2 rounded-lg border border-subtle bg-bg hover:bg-surface-hover text-fg-secondary hover:text-fg"
-                        title="Edit project"
+                        type="button"
+                        onClick={handleCopyOrderSql}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-subtle bg-bg hover:bg-surface-hover font-mono text-[11px] text-fg"
                       >
-                        <Edit3 className="w-4 h-4" />
+                        <Copy className="w-3 h-3" />
+                        <span>{sqlCopied ? 'Copied SQL!' : 'Copy SQL'}</span>
                       </button>
                       <button
-                        onClick={() => handleDeleteProject(project.id)}
-                        className="p-2 rounded-lg border border-subtle bg-bg hover:bg-surface-hover text-fg-secondary hover:text-red-400"
-                        title="Delete project"
+                        type="button"
+                        onClick={() => fetchData()}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-subtle bg-bg hover:bg-surface-hover font-mono text-[11px] text-fg"
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <RotateCcw className="w-3 h-3" />
+                        <span>Recheck</span>
                       </button>
                     </div>
                   </div>
-                ))}
+                  <pre className="p-2.5 rounded-lg bg-bg border border-subtle font-mono text-[11px] text-fg-secondary overflow-x-auto">
+                    {PROJECT_ORDER_SQL}
+                  </pre>
+                </div>
+              )}
+
+              {orderStatus && (
+                <div
+                  className={`flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs ${
+                    orderStatus.type === 'success'
+                      ? 'border-emerald-500/30 bg-emerald-500/10 text-fg'
+                      : orderStatus.type === 'error'
+                        ? 'border-red-500/30 bg-red-500/10 text-fg'
+                        : 'border-subtle bg-surface-muted text-fg-secondary'
+                  }`}
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    {orderStatus.type === 'success' ? (
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    ) : (
+                      <AlertCircle
+                        className={`w-4 h-4 shrink-0 ${
+                          orderStatus.type === 'error' ? 'text-red-400' : 'text-fg-muted'
+                        }`}
+                      />
+                    )}
+                    <span>{orderStatus.text}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setOrderStatus(null)}
+                    className="font-mono text-[11px] text-fg-muted hover:text-fg shrink-0"
+                  >
+                    Dismiss
+                  </button>
+                </div>
+              )}
+
+              <div className="divide-y divide-[var(--border)]">
+                {projects.map((project, index) => {
+                  const isDragging = draggedIndex === index;
+                  const showDropAbove =
+                    dropTarget?.index === index &&
+                    dropTarget.position === 'above' &&
+                    draggedIndex !== index;
+                  const showDropBelow =
+                    dropTarget?.index === index &&
+                    dropTarget.position === 'below' &&
+                    draggedIndex !== index;
+
+                  return (
+                    <div
+                      key={project.id}
+                      draggable
+                      onDragStart={(e) => handleRowDragStart(e, index)}
+                      onDragOver={(e) => handleRowDragOver(e, index)}
+                      onDrop={(e) => handleRowDrop(e, index)}
+                      onDragEnd={handleRowDragEnd}
+                      className={`relative py-3.5 px-2 -mx-2 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 cursor-grab active:cursor-grabbing transition-all select-none ${
+                        isDragging
+                          ? 'opacity-40 bg-surface-hover scale-[0.99]'
+                          : 'hover:bg-surface-hover/50'
+                      } ${showDropAbove ? 'border-t-2 border-t-fg' : ''} ${
+                        showDropBelow ? 'border-b-2 border-b-fg' : ''
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="flex items-center gap-1.5 shrink-0 text-fg-muted">
+                          <GripVertical className="w-4 h-4" />
+                          <span className="font-mono text-[11px] w-5 text-right tabular-nums">
+                            {String(index + 1).padStart(2, '0')}
+                          </span>
+                        </div>
+
+                        {project.image_url ? (
+                          <img
+                            src={project.image_url}
+                            alt={project.title}
+                            draggable={false}
+                            className="w-16 h-12 rounded-lg object-cover border border-subtle shrink-0"
+                          />
+                        ) : (
+                          <div className="w-16 h-12 rounded-lg border border-subtle bg-surface-muted flex items-center justify-center text-fg-muted shrink-0">
+                            <ImageIcon className="w-4 h-4" />
+                          </div>
+                        )}
+
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <h3 className="font-medium text-sm text-fg truncate">{project.title}</h3>
+                            {index < 4 && (
+                              <span className="px-1.5 py-0.5 rounded border border-subtle bg-bg font-mono text-[10px] text-fg-secondary shrink-0">
+                                Home
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-fg-muted line-clamp-1 mt-0.5">
+                            {project.description}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+                        <button
+                          type="button"
+                          onClick={() => reorderProjects(index, index - 1)}
+                          disabled={index === 0}
+                          className="p-2 rounded-lg border border-subtle bg-bg hover:bg-surface-hover text-fg-secondary hover:text-fg disabled:opacity-30 disabled:pointer-events-none"
+                          title="Move up"
+                          aria-label={`Move ${project.title} up`}
+                        >
+                          <ArrowUp className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => reorderProjects(index, index + 1)}
+                          disabled={index === projects.length - 1}
+                          className="p-2 rounded-lg border border-subtle bg-bg hover:bg-surface-hover text-fg-secondary hover:text-fg disabled:opacity-30 disabled:pointer-events-none"
+                          title="Move down"
+                          aria-label={`Move ${project.title} down`}
+                        >
+                          <ArrowDown className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setEditingProject(project)}
+                          className="p-2 rounded-lg border border-subtle bg-bg hover:bg-surface-hover text-fg-secondary hover:text-fg"
+                          title="Edit project"
+                        >
+                          <Edit3 className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteProject(project.id)}
+                          className="p-2 rounded-lg border border-subtle bg-bg hover:bg-surface-hover text-fg-secondary hover:text-red-400"
+                          title="Delete project"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           ) : activeTab === 'blogs' ? (
@@ -702,6 +996,11 @@ const AdminPanel = () => {
       {editingProject && (
         <ProjectModal
           project={editingProject}
+          nextDisplayOrder={
+            projectOrderSupported
+              ? Math.min(1, ...projects.map((p) => p.display_order ?? 1)) - 1
+              : undefined
+          }
           onClose={() => setEditingProject(null)}
           onSave={async () => {
             await fetchData();

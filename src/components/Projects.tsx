@@ -12,6 +12,7 @@ import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { FALLBACK_FEATURED_PROJECTS, runWithRetry } from '../data/fallbackContent';
 import { ScrollReveal, SectionHeading } from './ScrollReveal';
+import { sortProjectsByDisplayOrder } from '../utils/projectOrder';
 
 export interface ProjectItem {
   id: number;
@@ -22,6 +23,7 @@ export interface ProjectItem {
   demo_link: string;
   code_link: string;
   created_at?: string;
+  display_order?: number | null;
 }
 
 const getDisplayHost = (project: ProjectItem): string => {
@@ -300,10 +302,9 @@ const Projects = memo(() => {
           const { data: rows, error } = await supabase
             .from('projects')
             .select('*')
-            .order('created_at', { ascending: false })
-            .limit(4);
+            .order('created_at', { ascending: false });
           if (error) throw error;
-          return rows || [];
+          return sortProjectsByDisplayOrder(rows || []).slice(0, 4);
         });
         if (active) setProjects(data.length > 0 ? data : FALLBACK_FEATURED_PROJECTS);
       } catch {

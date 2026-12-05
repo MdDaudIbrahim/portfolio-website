@@ -27,6 +27,7 @@ CREATE TABLE IF NOT EXISTS public.projects (
   tags text[] DEFAULT '{}'::text[],
   demo_link text,
   code_link text,
+  display_order integer,
   created_at timestamptz NOT NULL DEFAULT timezone('utc'::text, now()),
   updated_at timestamptz NOT NULL DEFAULT timezone('utc'::text, now())
 );
@@ -60,6 +61,7 @@ CREATE TABLE IF NOT EXISTS public.site_settings (
 ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS tags text[] DEFAULT '{}'::text[];
 ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS demo_link text;
 ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS code_link text;
+ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS display_order integer;
 ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS updated_at timestamptz NOT NULL DEFAULT timezone('utc'::text, now());
 
 ALTER TABLE public.blogs ADD COLUMN IF NOT EXISTS excerpt text;
@@ -100,6 +102,7 @@ CREATE TRIGGER trg_site_settings_updated_at
 -- 3. INDEXES -----------------------------------------------------------------
 
 CREATE INDEX IF NOT EXISTS projects_created_at_idx ON public.projects (created_at DESC);
+CREATE INDEX IF NOT EXISTS projects_display_order_idx ON public.projects (display_order ASC NULLS LAST, created_at DESC);
 CREATE INDEX IF NOT EXISTS projects_tags_gin_idx ON public.projects USING GIN (tags);
 CREATE INDEX IF NOT EXISTS blogs_created_at_idx ON public.blogs (created_at DESC);
 CREATE INDEX IF NOT EXISTS contact_messages_created_at_idx ON public.contact_messages (created_at DESC);

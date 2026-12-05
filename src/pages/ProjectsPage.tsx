@@ -10,6 +10,7 @@ import {
 } from '../components/Projects';
 import { ScrollProgressBar, ScrollReveal } from '../components/ScrollReveal';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { sortProjectsByDisplayOrder } from '../utils/projectOrder';
 
 const normalizeTag = (raw: string): string => {
   const cleaned = raw.trim();
@@ -30,7 +31,7 @@ const ProjectsPage = memo(() => {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedTag, setSelectedTag] = useState('');
-  const [sortBy, setSortBy] = useState<'newest' | 'oldest' | 'name'>('newest');
+  const [sortBy, setSortBy] = useState<'order' | 'newest' | 'oldest' | 'name'>('order');
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
 
   usePageMeta({
@@ -91,6 +92,10 @@ const ProjectsPage = memo(() => {
         p.tags?.some((t) => normalizeTag(t).toLowerCase() === selectedTag.toLowerCase());
       return matchesSearch && matchesTag;
     });
+
+    if (sortBy === 'order') {
+      return sortProjectsByDisplayOrder(list);
+    }
 
     return [...list].sort((a, b) => {
       if (sortBy === 'oldest') {
@@ -154,7 +159,7 @@ const ProjectsPage = memo(() => {
             </div>
 
             <div className="inline-flex rounded-lg border border-subtle bg-surface p-1 self-start">
-              {(['newest', 'oldest', 'name'] as const).map((option) => (
+              {(['order', 'newest', 'oldest', 'name'] as const).map((option) => (
                 <button
                   key={option}
                   onClick={() => setSortBy(option)}
@@ -164,7 +169,7 @@ const ProjectsPage = memo(() => {
                       : 'text-fg-muted hover:text-fg'
                   }`}
                 >
-                  {option === 'name' ? 'A–Z' : option}
+                  {option === 'order' ? 'Featured' : option === 'name' ? 'A–Z' : option}
                 </button>
               ))}
             </div>

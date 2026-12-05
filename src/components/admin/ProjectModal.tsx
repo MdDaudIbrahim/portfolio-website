@@ -10,15 +10,22 @@ interface EditableProject {
   tags?: string[];
   demo_link?: string;
   code_link?: string;
+  display_order?: number | null;
 }
 
 interface ProjectModalProps {
   project: EditableProject;
+  nextDisplayOrder?: number;
   onClose: () => void;
   onSave: () => void | Promise<void>;
 }
 
-const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, onSave }) => {
+const ProjectModal: React.FC<ProjectModalProps> = ({
+  project,
+  nextDisplayOrder,
+  onClose,
+  onSave,
+}) => {
   const [formData, setFormData] = useState({
     title: project?.title || '',
     description: project?.description || '',
@@ -70,7 +77,11 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, onSave })
           .eq('id', project.id);
         if (error) throw error;
       } else {
-        const { error } = await supabase.from('projects').insert([projectData]);
+        const payload =
+          typeof nextDisplayOrder === 'number'
+            ? { ...projectData, display_order: nextDisplayOrder }
+            : projectData;
+        const { error } = await supabase.from('projects').insert([payload]);
         if (error) throw error;
       }
 
